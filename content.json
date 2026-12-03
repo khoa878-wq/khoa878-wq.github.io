@@ -24,7 +24,7 @@
   {
    "time": "10–11/2026",
    "title": "Giường Tủ Đẹp",
-   "text": "Quay và dựng video sản phẩm nội thất cho YouTube, TikTok, Facebook và website: lên ý tưởng theo xu hướng phục vụ bán hàng online, cắt ghép, thêm hiệu ứng, âm thanh, caption; phối hợp team marketing tối ưu nội dung và hỗ trợ chụp, quay tại cửa hàng.",
+   "text": "63 video sản phẩm nội thất từ 28/10 đến 23/11/2026 (43 video ngắn 9:16, 20 video dài) cho TikTok, YouTube, Facebook và website. Quay tại cửa hàng và nhà khách, dựng toàn bộ bằng CapCut PC, làm thumbnail, lên ý tưởng theo xu hướng cùng team marketing.",
    "link": "https://www.facebook.com/giuongtudep.vn",
    "linkText": "Facebook Giường Tủ Đẹp",
    "role": "Video editor"
@@ -32,7 +32,7 @@
   {
    "time": "01–09/2026",
    "title": "Việt Phát · Wan2Care",
-   "text": "Thiết kế nội dung hình ảnh cho Wan2Care, dịch vụ dọn nhà tại khu vực Toronto, Canada: bài đăng, banner, video và ứng dụng AI trong sản xuất nội dung.",
+   "text": "Nội dung tiếng Anh cho Wan2Care, dịch vụ dọn nhà tại Toronto, Canada, trên Facebook và website: chiến dịch World Cup 2026 (9 tuần, 27 bài), bài đăng theo mùa và ngày lễ, banner tuyển cộng tác viên và giới thiệu ứng dụng. Thiết kế theo brief và hệ nhận diện, đề xuất ý tưởng chiến dịch, viết caption và headline tiếng Anh, tạo hình ảnh bằng AI.",
    "link": "https://www.facebook.com/wan2care.ca",
    "linkText": "Facebook Wan2Care",
    "role": "Graphic designer"
@@ -106,273 +106,6 @@
  ],
  "projects": [
   {
-   "slug": "wan2care-social",
-   "title": "Bài đăng mạng xã hội",
-   "brand": "Việt Phát · Wan2Care",
-   "groups": [
-    "Mạng xã hội & Banner"
-   ],
-   "mark": "Wan2Care",
-   "colors": [
-    "#d4ee79",
-    "#22281b"
-   ],
-   "description": "Bài đăng cho dịch vụ dọn nhà Wan2Care tại Toronto: chủ đề dọn dẹp theo mùa, Lễ Tạ ơn, Tết, Black Friday, World Cup và các ngày lễ Canada. Có ứng dụng AI trong sản xuất hình ảnh.",
-   "scope": [
-    "Bài đăng",
-    "Ấn phẩm theo mùa",
-    "Hình ảnh AI"
-   ],
-   "hidden": false,
-   "cover": 6,
-   "images": [
-    {
-     "src": "work/wan2care-social/01.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/02.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/03.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/04.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/05.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/06.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/07.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/08.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/09.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/10.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/11.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/12.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/13.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/14.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/15.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/16.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/17.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/18.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/wan2care-social/19.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/wan2care-social/20.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/21.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/22.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/23.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/24.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/25.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/26.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/27.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/28.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/29.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/30.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/31.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/32.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/33.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/34.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/35.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/36.jpg",
-     "ratio": 1,
-     "n": 3
-    },
-    {
-     "src": "work/wan2care-social/37.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/38.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/39.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/40.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/41.jpg",
-     "ratio": 1,
-     "n": 2
-    },
-    {
-     "src": "work/wan2care-social/42.jpg",
-     "ratio": 1,
-     "n": 2
-    },
-    {
-     "src": "work/wan2care-social/43.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/44.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/45.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/46.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/47.jpg",
-     "ratio": 1,
-     "n": 3
-    },
-    {
-     "src": "work/wan2care-social/48.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/49.jpg",
-     "ratio": 1,
-     "n": 4
-    },
-    {
-     "src": "work/wan2care-social/50.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-social/51.jpg",
-     "ratio": 1
-    }
-   ],
-   "video": "video/wan2care-social.mp4",
-   "bannerImage": "banners/wan2care-social-a.jpg",
-   "socials": [
-    {
-     "name": "Website",
-     "url": "https://www.wan2care.ca"
-    },
-    {
-     "name": "Facebook",
-     "url": "https://www.facebook.com/wan2care.ca"
-    }
-   ]
-  },
-  {
    "slug": "wan2care-worldcup",
    "title": "Chiến dịch World Cup 2026",
    "brand": "Việt Phát · Wan2Care",
@@ -385,12 +118,13 @@
     "#d4ee79",
     "#22281b"
    ],
-   "description": "Thiết kế bài đăng và ấn phẩm quảng bá dịch vụ dọn nhà trong mùa World Cup. Bộ nội dung gồm bài khởi động, thử thách dự đoán, tỷ số các trận đấu và ưu đãi Winners’ Week.",
+   "description": "Mục tiêu: tận dụng mùa World Cup 2026 (Canada đồng chủ nhà) để tăng độ nhận biết fanpage Wan2Care, dịch vụ dọn nhà tại Toronto, và kéo khách đặt dịch vụ.\nVai trò: graphic designer, thiết kế ấn phẩm Facebook theo brief và hệ nhận diện xanh lá với linh vật nhân viên dọn dẹp; đề xuất ý tưởng, viết caption và headline tiếng Anh; tạo hình ảnh bằng AI rồi chỉnh và ghép bố cục.\nẤn phẩm: bài khởi động, minigame theo dõi fanpage, cập nhật trận đấu, kêu gọi đặt dịch vụ và ưu đãi Winners’ Week.\nKết quả: 9 tuần, 27 bài đăng; 80+ lượt đặt dịch vụ (kết quả chung của chiến dịch, không riêng phần thiết kế).",
    "scope": [
-    "Bài đăng",
-    "Poster",
-    "Tỷ số trận đấu",
-    "Minigame"
+    "Ý tưởng chiến dịch",
+    "Bài đăng Facebook",
+    "Caption tiếng Anh",
+    "Minigame",
+    "Hình ảnh AI"
    ],
    "hidden": false,
    "cover": 0,
@@ -400,11 +134,19 @@
      "ratio": 1
     },
     {
-     "src": "work/wan2care-worldcup/02.jpg",
+     "src": "work/wan2care-worldcup/10.jpg",
      "ratio": 1
     },
     {
      "src": "work/wan2care-worldcup/03.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-worldcup/11.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-worldcup/02.jpg",
      "ratio": 1
     },
     {
@@ -430,14 +172,6 @@
     {
      "src": "work/wan2care-worldcup/09.jpg",
      "ratio": 1
-    },
-    {
-     "src": "work/wan2care-worldcup/10.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-worldcup/11.jpg",
-     "ratio": 1
     }
    ],
    "video": "video/wan2care-worldcup.mp4",
@@ -455,152 +189,6 @@
    ]
   },
   {
-   "slug": "wan2care-tuyen-dung",
-   "title": "Banner tuyển cộng tác viên",
-   "brand": "Việt Phát · Wan2Care",
-   "groups": [
-    "Mạng xã hội & Banner"
-   ],
-   "image": "images/banner-tuyen-dung.jpg",
-   "mark": "Wan2Care",
-   "colors": [
-    "#cbd7fa",
-    "#1d3263"
-   ],
-   "description": "Thiết kế banner cho chiến dịch tuyển người làm dịch vụ dọn dẹp và giới thiệu ứng dụng Wan2Care. Phát triển nội dung tuyển dụng dựa trên hệ thống hình ảnh của thương hiệu.",
-   "scope": [
-    "Banner",
-    "Bài tuyển dụng",
-    "Banner ứng dụng"
-   ],
-   "hidden": false,
-   "cover": 0,
-   "images": [
-    {
-     "src": "work/wan2care-tuyen-dung/01.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-tuyen-dung/02.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-tuyen-dung/03.jpg",
-     "ratio": 2.505
-    },
-    {
-     "src": "work/wan2care-tuyen-dung/04.jpg",
-     "ratio": 2.505
-    },
-    {
-     "src": "work/wan2care-tuyen-dung/05.jpg",
-     "ratio": 2.505
-    },
-    {
-     "src": "work/wan2care-tuyen-dung/06.jpg",
-     "ratio": 2.505
-    },
-    {
-     "src": "work/wan2care-tuyen-dung/07.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-tuyen-dung/08.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-tuyen-dung/09.jpg",
-     "ratio": 1
-    },
-    {
-     "src": "work/wan2care-tuyen-dung/10.jpg",
-     "ratio": 2.111
-    },
-    {
-     "src": "work/wan2care-tuyen-dung/11.jpg",
-     "ratio": 2.111
-    }
-   ],
-   "video": "video/wan2care-tuyen-dung.mp4",
-   "bannerImage": "banners/wan2care-tuyen-dung-a.jpg",
-   "socials": [
-    {
-     "name": "Website",
-     "url": "https://www.wan2care.ca"
-    },
-    {
-     "name": "Facebook",
-     "url": "https://www.facebook.com/wan2care.ca"
-    }
-   ]
-  },
-  {
-   "slug": "vicci-bao-bi",
-   "title": "Bao bì VICCI · Vietcan Fresh",
-   "brand": "Việt Phát · Wan2Care",
-   "groups": [
-    "Thương hiệu & Bao bì"
-   ],
-   "mark": "VICCI",
-   "colors": [
-    "#f6c35b",
-    "#5a1d10"
-   ],
-   "description": "Thiết kế bao bì cho các dòng sản phẩm VICCI: nem nướng, nem nướng phô mai, chả giò gà, chả giò heo và chả giò chay, cùng name card.",
-   "scope": [
-    "Bao bì",
-    "Name card",
-    "Banner sản phẩm"
-   ],
-   "hidden": false,
-   "cover": 0,
-   "images": [
-    {
-     "src": "work/vicci-bao-bi/01.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/vicci-bao-bi/02.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/vicci-bao-bi/03.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/vicci-bao-bi/04.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/vicci-bao-bi/05.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/vicci-bao-bi/06.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/vicci-bao-bi/07.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/vicci-bao-bi/08.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/vicci-bao-bi/09.jpg",
-     "ratio": 1.778
-    },
-    {
-     "src": "work/vicci-bao-bi/10.jpg",
-     "ratio": 1.778
-    }
-   ],
-   "video": "video/vicci-bao-bi.mp4",
-   "banner": "work/vicci-bao-bi/01.jpg",
-   "bannerImage": "banners/vicci-bao-bi-a.jpg"
-  },
-  {
    "slug": "giuong-tu-dep-video",
    "title": "Video nội thất Giường Tủ Đẹp",
    "brand": "Giường Tủ Đẹp",
@@ -613,7 +201,7 @@
     "#b96b49",
     "#211710"
    ],
-   "description": "Quay và dựng 63 video sản phẩm nội thất cho kênh Giường Tủ Đẹp từ 28/10 đến 23/11/2026 (43 video ngắn, 20 video dài): giường, tủ quần áo, bàn ăn, sofa giường gấp; giới thiệu sản phẩm thật, giao hàng, lắp ráp và hoàn thiện tại nhà khách. Dựng bằng CapCut PC.",
+   "description": "Video editor cho cửa hàng nội thất gỗ tự nhiên: quay tại cửa hàng và nhà khách, dựng toàn bộ bằng CapCut PC, cùng team marketing lên ý tưởng theo xu hướng. 63 video từ 28/10 đến 23/11/2026 (43 video ngắn 9:16 cho TikTok/Reels, 20 video dài YouTube) kèm thumbnail và ảnh sản phẩm: giới thiệu giường, tủ quần áo, bàn ăn, giường gấp; giao hàng, lắp ráp và hoàn thiện tại nhà khách.",
    "scope": [
     "Video ngắn 9:16",
     "Video dài YouTube",
@@ -1025,6 +613,419 @@
      "url": "https://www.tiktok.com/@giuongtudep"
     }
    ]
+  },
+  {
+   "slug": "wan2care-social",
+   "title": "Bài đăng mạng xã hội",
+   "brand": "Việt Phát · Wan2Care",
+   "groups": [
+    "Mạng xã hội & Banner"
+   ],
+   "mark": "Wan2Care",
+   "colors": [
+    "#d4ee79",
+    "#22281b"
+   ],
+   "description": "Bài đăng cho dịch vụ dọn nhà Wan2Care tại Toronto: chủ đề dọn dẹp theo mùa, Lễ Tạ ơn, Tết, Black Friday, World Cup và các ngày lễ Canada. Có ứng dụng AI trong sản xuất hình ảnh.",
+   "scope": [
+    "Bài đăng",
+    "Ấn phẩm theo mùa",
+    "Hình ảnh AI"
+   ],
+   "hidden": false,
+   "cover": 6,
+   "images": [
+    {
+     "src": "work/wan2care-social/01.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/02.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/03.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/04.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/05.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/06.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/07.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/08.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/09.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/10.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/11.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/12.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/13.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/14.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/15.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/16.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/17.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/18.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/wan2care-social/19.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/wan2care-social/20.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/21.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/22.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/23.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/24.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/25.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/26.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/27.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/28.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/29.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/30.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/31.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/32.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/33.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/34.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/35.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/36.jpg",
+     "ratio": 1,
+     "n": 3
+    },
+    {
+     "src": "work/wan2care-social/37.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/38.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/39.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/40.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/41.jpg",
+     "ratio": 1,
+     "n": 2
+    },
+    {
+     "src": "work/wan2care-social/42.jpg",
+     "ratio": 1,
+     "n": 2
+    },
+    {
+     "src": "work/wan2care-social/43.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/44.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/45.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/46.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/47.jpg",
+     "ratio": 1,
+     "n": 3
+    },
+    {
+     "src": "work/wan2care-social/48.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/49.jpg",
+     "ratio": 1,
+     "n": 4
+    },
+    {
+     "src": "work/wan2care-social/50.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-social/51.jpg",
+     "ratio": 1
+    }
+   ],
+   "video": "video/wan2care-social.mp4",
+   "bannerImage": "banners/wan2care-social-a.jpg",
+   "socials": [
+    {
+     "name": "Website",
+     "url": "https://www.wan2care.ca"
+    },
+    {
+     "name": "Facebook",
+     "url": "https://www.facebook.com/wan2care.ca"
+    }
+   ]
+  },
+  {
+   "slug": "wan2care-tuyen-dung",
+   "title": "Banner tuyển cộng tác viên",
+   "brand": "Việt Phát · Wan2Care",
+   "groups": [
+    "Mạng xã hội & Banner"
+   ],
+   "image": "images/banner-tuyen-dung.jpg",
+   "mark": "Wan2Care",
+   "colors": [
+    "#cbd7fa",
+    "#1d3263"
+   ],
+   "description": "Thiết kế banner cho chiến dịch tuyển người làm dịch vụ dọn dẹp và giới thiệu ứng dụng Wan2Care. Phát triển nội dung tuyển dụng dựa trên hệ thống hình ảnh của thương hiệu.",
+   "scope": [
+    "Banner",
+    "Bài tuyển dụng",
+    "Banner ứng dụng"
+   ],
+   "hidden": false,
+   "cover": 0,
+   "images": [
+    {
+     "src": "work/wan2care-tuyen-dung/01.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-tuyen-dung/02.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-tuyen-dung/03.jpg",
+     "ratio": 2.505
+    },
+    {
+     "src": "work/wan2care-tuyen-dung/04.jpg",
+     "ratio": 2.505
+    },
+    {
+     "src": "work/wan2care-tuyen-dung/05.jpg",
+     "ratio": 2.505
+    },
+    {
+     "src": "work/wan2care-tuyen-dung/06.jpg",
+     "ratio": 2.505
+    },
+    {
+     "src": "work/wan2care-tuyen-dung/07.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-tuyen-dung/08.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-tuyen-dung/09.jpg",
+     "ratio": 1
+    },
+    {
+     "src": "work/wan2care-tuyen-dung/10.jpg",
+     "ratio": 2.111
+    },
+    {
+     "src": "work/wan2care-tuyen-dung/11.jpg",
+     "ratio": 2.111
+    }
+   ],
+   "video": "video/wan2care-tuyen-dung.mp4",
+   "bannerImage": "banners/wan2care-tuyen-dung-a.jpg",
+   "socials": [
+    {
+     "name": "Website",
+     "url": "https://www.wan2care.ca"
+    },
+    {
+     "name": "Facebook",
+     "url": "https://www.facebook.com/wan2care.ca"
+    }
+   ]
+  },
+  {
+   "slug": "vicci-bao-bi",
+   "title": "Bao bì VICCI · Vietcan Fresh",
+   "brand": "Việt Phát · Wan2Care",
+   "groups": [
+    "Thương hiệu & Bao bì"
+   ],
+   "mark": "VICCI",
+   "colors": [
+    "#f6c35b",
+    "#5a1d10"
+   ],
+   "description": "Thiết kế bao bì cho các dòng sản phẩm VICCI: nem nướng, nem nướng phô mai, chả giò gà, chả giò heo và chả giò chay, cùng name card.",
+   "scope": [
+    "Bao bì",
+    "Name card",
+    "Banner sản phẩm"
+   ],
+   "hidden": false,
+   "cover": 0,
+   "images": [
+    {
+     "src": "work/vicci-bao-bi/01.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/vicci-bao-bi/02.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/vicci-bao-bi/03.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/vicci-bao-bi/04.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/vicci-bao-bi/05.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/vicci-bao-bi/06.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/vicci-bao-bi/07.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/vicci-bao-bi/08.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/vicci-bao-bi/09.jpg",
+     "ratio": 1.778
+    },
+    {
+     "src": "work/vicci-bao-bi/10.jpg",
+     "ratio": 1.778
+    }
+   ],
+   "video": "video/vicci-bao-bi.mp4",
+   "banner": "work/vicci-bao-bi/01.jpg",
+   "bannerImage": "banners/vicci-bao-bi-a.jpg"
   },
   {
    "slug": "san-pham-2025",
@@ -2527,10 +2528,10 @@
   }
  ],
  "featured": [
-  "tra-hoa-lanh",
-  "bear-cream",
+  "wan2care-worldcup",
+  "giuong-tu-dep-video",
   "wan2care-social",
-  "phim-3d-khan-do"
+  "tra-hoa-lanh"
  ],
  "showcase": [
   "wan2care-worldcup",

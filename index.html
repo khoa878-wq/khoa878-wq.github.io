@@ -324,7 +324,7 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   $('mail').href = 'mailto:' + S.email; $('mail').textContent = S.email; $('be').href = S.behance;
   document.querySelector('.n1 b').innerHTML = `${P.length} dự án<br><em>${total}</em> thiết kế` + (clips ? `<br><em>${clips}</em> video` : '');
   $('groups').append(...C.groups.slice(1).map(g => el('span', '', g)));
-  $('stats').append(...[[P.length, 'dự án'], [total, 'thiết kế'], ...(clips ? [[clips, 'video đã dựng']] : []), [C.experience.length, 'nơi đã làm']].map(([b, s]) => { const d = el('div'); d.append(el('b', '', b), el('small', '', s)); return d; }));
+  $('stats').append(...[[P.length, 'dự án'], [total, 'thiết kế'], ...(clips ? [[clips, 'video sản phẩm']] : []), [C.experience.length, 'nơi đã làm']].map(([b, s]) => { const d = el('div'); d.append(el('b', '', b), el('small', '', s)); return d; }));
 
   // băng chạy: hạng mục thật của các dự án
   const words = [...new Set(P.flatMap(p => p.scope || []))].slice(0, 10).map(w => w.toUpperCase());
@@ -379,7 +379,7 @@ function renderCase(p) {
   const add = (k, node) => meta.append(el('dt', '', k), (() => { const d = el('dd'); d.append(node); return d; })());
   const chips = el('div', 'chips'); (p.scope || []).forEach(x => chips.append(el('span', '', x))); add('Hạng mục', chips);
   add('Số thiết kế', document.createTextNode(String(designs(p))));
-  if (p.clips) add('Video đã dựng', document.createTextNode(p.clips.length + ' clip · ' + (p.clipsNote || '')));
+  if (p.clips) add('Video sản phẩm', document.createTextNode(p.clips.length + ' clip · ' + (p.clipsNote || '')));
   if (p.socials) { const so = el('div', 'socials'); p.socials.forEach(x => { const a = el('a', 'btn', x.name + ' ↗'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; so.append(a); }); add('Kênh', so); }
   if (p.link) { const a = el('a', '', p.linkText || 'Xem thêm'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; add('Nguồn', a); }
   head.append(left, meta); box.append(head);

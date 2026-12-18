@@ -934,11 +934,18 @@ body > header .header-language .u448-p{width:188px;top:50px;right:0;bottom:auto;
 #top > #so-lieu #stats b{font-size:clamp(33px,4.6vw,62px)}
 #top > #so-lieu #stats small{margin-top:5px}
 </style>
-</head>
+<style>
+#sections a[aria-current="location"]{text-decoration:underline 2px;text-underline-offset:6px}
+.library-query{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+#project-query{width:min(100%,390px);box-sizing:border-box;padding:13px 18px;color:var(--ink);background:var(--surface);border:1px solid currentColor;border-radius:24px;font:inherit;font-size:16px}
+#clear-query{background:none;color:inherit;border:none;text-decoration:underline;cursor:pointer;font:inherit;min-height:44px}
+#board .card[hidden]{display:none!important}
+body :is(a,button,input):focus-visible{outline:3px solid #398bff;outline-offset:3px}
+</style></head>
 <body>
 <header class="u412"><div class="wrap bar">
   <a class="brand" href="#top">Nguyễn Khoa<small>PORTFOLIO</small></a>
-  <nav id="sections" aria-label="Điều hướng chính"><div><a style="--i:0" href="#du-an">Dự án</a><a style="--i:1" href="#thu-vien">Thư viện</a><a style="--i:2" href="#gioi-thieu">Giới thiệu</a><a style="--i:3" href="#kinh-nghiem">Kinh nghiệm</a><a style="--i:4" href="#expertise">Năng lực</a><a class="small-contact" style="--i:5" href="#lien-he">Liên hệ</a></div></nav>
+  <nav id="sections" aria-label="Điều hướng chính"><div><a style="--i:0" href="#du-an">Dự án</a><a style="--i:1" href="#gioi-thieu">Giới thiệu</a><a style="--i:2" href="#kinh-nghiem">Kinh nghiệm</a><a style="--i:3" href="#expertise">Năng lực</a><a style="--i:4" href="#thu-vien">Thư viện</a><a class="small-contact" style="--i:5" href="#lien-he">Liên hệ</a></div></nav>
   <div class="top-actions">
     <a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a>
     <div class="u448 header-language" id="header-language">
@@ -1169,7 +1176,8 @@ rm.addEventListener('change',start);new ResizeObserver(fill).observe(mq);documen
 <section id="thu-vien" aria-labelledby="thu-vien-title">
   <p class="kicker">Tuyển tập đầy đủ</p>
   <h2 id="thu-vien-title">Thư viện dự án</h2>
-  <p class="lead">Lọc theo lĩnh vực để tìm đúng loại tác phẩm bạn muốn xem.</p>
+  <p class="lead">Tìm theo tên dự án, thương hiệu hoặc lĩnh vực.</p>
+  <div class="library-query"><input type="search" id="project-query" aria-label="Tìm dự án" placeholder="Ví dụ: Trà Hoa Lành, bao bì…"><span id="query-count" role="status"></span><button type="button" id="clear-query" hidden>Xóa bộ lọc</button></div>
   <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
   <div class="board" id="board"></div>
   <div class="section-next"><a class="section-link" href="#cau-hoi-thuong-gap">Xem câu hỏi thường gặp ↓</a></div>
@@ -1453,8 +1461,41 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
     cap.append(t, el('span', 'go', '→'));
     a.append(box, cap); return a;
   }));
-  const btns = C.groups.map(g => { const b = el('button', '', g); const n = g === C.groups[0] ? P.length : P.filter(p => (p.groups || []).includes(g)).length; b.append(el('sup', '', n)); b.setAttribute('aria-pressed', g === C.groups[0]); b.onclick = () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelectorAll('.card').forEach(c => c.hidden = g !== C.groups[0] && !c.dataset.groups.split('|').includes(g)); }; return b; });
+  const query = $('project-query'), clearQuery = $('clear-query');
+  const foldText = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+  const libraryCards = [...$('board').querySelectorAll('.card')];
+  const searchIndex = P.map(p => foldText([p.title,p.brand,...(p.groups || []),...(shortFacts[p.slug] || [])].join(' ')));
+  let activeGroup = C.groups[0];
+  function filterLibrary(){
+    const terms = foldText(query.value.trim()).split(/\s+/);
+    let count = 0;
+    libraryCards.forEach((card,i)=>{
+      card.hidden = (activeGroup !== C.groups[0] && !card.dataset.groups.split('|').includes(activeGroup)) || !terms.every(term=>searchIndex[i].includes(term));
+      if(!card.hidden) count++;
+    });
+    $('query-count').textContent = count ? count+' / '+P.length+' dự án' : 'Không tìm thấy dự án phù hợp.';
+    clearQuery.hidden = !query.value && activeGroup === C.groups[0];
+  }
+  query.oninput = filterLibrary;
+  clearQuery.onclick = ()=>{query.value='';btns[0].click();query.focus()};
+  const btns = C.groups.map(g => { const b = el('button', '', g); const n = g === C.groups[0] ? P.length : P.filter(p => (p.groups || []).includes(g)).length; b.append(el('sup', '', n)); b.setAttribute('aria-pressed', g === C.groups[0]); b.onclick = () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); activeGroup = g; filterLibrary(); }; return b; });
   $('filters').append(...btns);
+  filterLibrary();
+  const sectionLinks = [...document.querySelectorAll('#sections a')];
+  function highlightSection(){
+    let current;
+    for(const link of sectionLinks){
+      const target = document.getElementById(link.hash.slice(1));
+      if(target?.getClientRects().length && target.getBoundingClientRect().top <= 120) current=link;
+    }
+    for(const link of sectionLinks){
+      if(link===current) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll', highlightSection,{passive:true});
+  window.addEventListener('resize', highlightSection);
+  highlightSection();
 
   // kinh nghiệm
   const roles = C.experience.map(x => {

@@ -284,6 +284,19 @@ main section[id] { scroll-margin-top:90px; }
   .board .card img { object-fit:contain; }
   .case-banner img { object-fit:contain; }
 }
+.collaborations { padding-block:64px 12px; }
+.collab-panel { padding:clamp(18px,4vw,40px); border:1px solid #a5b3cb; border-radius:16px; background:#e8effb; color:#192843; }
+.collab-panel .kicker { color:#254a8c; }
+.collab-panel .kicker::before { background:currentColor; }
+.collab-panel h2 { font-size:clamp(1.8rem,5vw,3.45rem); line-height:1.13; }
+.collab-lead { color:#314160; margin-top:12px; max-width:60ch; }
+.collab-list { padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:22px; }
+.collab-list a { position:relative; display:flex; flex-direction:column; gap:5px; height:100%; padding:14px 36px 14px 14px; background:#fff; color:#182a4b; border:1px solid #a5b3cb; border-radius:9px; text-decoration:none; overflow-wrap:anywhere; }
+.collab-list a:hover { border-color:#264b8f; background:#f6f9ff; }
+.collab-list strong { font-size:1.07rem; line-height:1.25; }
+.collab-list span { font-size:.94rem; color:#354561; }
+.collab-list .collab-arrow { position:absolute; right:12px; top:13px; color:#254a8c; font-weight:800; }
+@media(max-width:700px) { .collab-list { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -315,6 +328,19 @@ main section[id] { scroll-margin-top:90px; }
   <h3 class="all-work-title">Tất cả dự án</h3>
   <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
   <div class="board" id="board"></div>
+</section>
+
+<section id="hop-tac" class="wrap collaborations" aria-labelledby="hop-tac-title">
+  <div class="collab-panel">
+    <p class="kicker">Kinh nghiệm thực tế</p>
+    <h2 id="hop-tac-title">Đã hợp tác cùng</h2>
+    <p class="collab-lead">Một số đơn vị và thương hiệu mình đã làm thiết kế hoặc video cùng. Chọn một tên để xem dự án.</p>
+    <ul class="collab-list">
+      <li><a href="#da-wan2care-worldcup"><strong>Việt Phát · Wan2Care</strong><span>Thiết kế chiến dịch mạng xã hội</span><span class="collab-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#da-giuong-tu-dep-video"><strong>Giường Tủ Đẹp</strong><span>Video sản phẩm nội thất</span><span class="collab-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="#da-banner-acta"><strong>Cộng Đồng Sống Hạnh Phúc · ACTA</strong><span>Thiết kế ấn phẩm truyền thông · Thực tập</span><span class="collab-arrow" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
 </section>
 
 <section id="gioi-thieu" class="wrap about">

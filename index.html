@@ -400,6 +400,39 @@ footer,.case-head,.case-nav,.case-banner { border-color:var(--line); }
 .case-meta a,.case-nav a:hover strong { color:var(--green); }
 .case-meta .btn.dark { color:#20522e; }
 .gallery a { background:var(--warm); box-shadow:0 4px 15px #23372212; }
+
+/* Nền trắng, một màu nhấn xanh rừng, chữ rõ và nhịp trưng bày thoáng. */
+:root { --ink:#19251d; --muted:#303d34; --dk:#19251d; --green:#174c31; --red:#174c31; --lime:#174c31; --yellow:#fff; --blue:#fff; --warm:#fff; --sage:#fff; --line:#c5cfc7; }
+body { font-weight:500; line-height:1.65; }
+body > header a,.brand small { color:var(--green); font-weight:800; }
+.hero-stats,.hero-lead,.lead,#gioi-thieu #intro,.featured-info p,.collab-lead,.collab-list span,.case-head .desc,.slip p,.skill p { color:var(--muted); font-weight:600; }
+#gioi-thieu #intro { border-inline-start-color:var(--green); line-height:1.75; }
+.kicker,.hero .kicker,:is(#du-an,#thu-vien) .kicker,#gioi-thieu .kicker,.collab-panel .kicker { color:var(--green); font-weight:800; }
+h2 mark { color:var(--green); background:none; }
+main #du-an,main #thu-vien,.hero-photo,.about .photo,.collab-panel,.collab-list a,.collab-list a:hover,.note.mailnote { background:#fff; border-color:var(--line); }
+.featured-visual,:is(#du-an,#thu-vien) .card .img { background:#fff; border:1px solid var(--line); }
+.featured-info small,.featured-info h3,:is(#du-an,#thu-vien) .card strong,.collab-list strong,.collab-list .collab-arrow,.case-meta a,.case-nav a:hover strong,.contact h2 .q { color:var(--green); font-weight:800; }
+:is(#du-an,#thu-vien) .card small,.case-meta dt,.case-nav small,.clip time,.hero-photo figcaption,.stats small { color:var(--muted);font-weight:600; }
+.stats small,.slip time,.skill h3,.card strong { font-family:inherit; }
+.slip time,.skill h3 { font-weight:800; }
+.btn,.featured-actions a,.section-link,#thu-vien .about-cta { font-weight:800; }
+.featured-actions a,.section-link { color:var(--green); }
+.btn.dark,.note .btn.dark,.note .btn.dark:hover,#thu-vien .about-cta,:is(#du-an,#thu-vien) .filters button[aria-pressed="true"],.filters button[aria-pressed="true"] { background:var(--green); color:#fff; border-color:var(--green); box-shadow:none; }
+#thu-vien .about-cta:hover,.btn.dark:hover { background:#103823;color:#fff; }
+.case-meta .btn.dark { color:#fff; }
+.collab-list a:hover { border-color:var(--green); }
+#kinh-nghiem .slip:nth-child(n),#ky-nang .skill:nth-child(n) { background:#fff; border-color:var(--line); }
+.clip .th::after { color:#fff; }
+.featured { gap:clamp(34px,5vw,62px); }
+.featured-info { padding-bottom:12px; }
+:is(#du-an,#thu-vien) .board { gap:clamp(30px,4.5vw,54px) clamp(22px,3vw,42px); }
+.gallery { gap:clamp(24px,4vw,44px); }
+.clips { gap:clamp(18px,3vw,32px); }
+@media(max-width:700px) {
+  .featured { gap:34px; }
+  :is(#du-an,#thu-vien) .board { gap:30px; }
+  .featured-info p,:is(#du-an,#thu-vien) .card small,.collab-list span { line-height:1.55; }
+}
 </style>
 </head>
 <body>

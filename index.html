@@ -907,14 +907,23 @@ html body>header.u412{inset:12px max(3%,calc((100% - 1320px)/2)) auto;border-rad
 @media(max-width:560px){.practice,#quy-trinh ol{grid-template-columns:1fr}.practice h3{margin-top:16px}.practice p{margin-bottom:16px}.appmarks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 8px}.appmarks span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#top .practice a,#top .card,#top .featured-card{transform:none!important}}
 /* Layout: let the work lead. Keep the existing palette and feature behaviour. */
-#top > .hero{padding-block:clamp(38px,5.5vw,76px) clamp(34px,4vw,58px)}
+#top > .hero{min-height:0;padding-block:clamp(82px,7vw,110px) clamp(34px,4vw,58px)}
+#top > .hero .hero-copy{padding-block:18px}
+body > header .header-language{z-index:12;width:auto;flex:none;display:block}
+body > header .header-language .u448-w{width:52px;height:44px;margin:0}
+body > header .header-language .u448-b{width:52px;height:44px;justify-content:center;gap:3px;padding:0 4px;border-radius:12px;background:#ffffff18;color:#f2faec;box-shadow:none}
+body > header .header-language .u448-g{display:none}
+body > header .header-language .u448-cv{stroke:currentColor}
+body > header .header-language .u448-p{width:188px;top:50px;right:0;bottom:auto;left:auto;transform-origin:85% 0;max-height:56svh}
+@media(max-width:480px){body > header .top-actions .mobile-work{display:none}body > header #theme-text{display:none}}
 #top > .hero .hero-photo{max-width:280px;justify-self:end}
 #top > #du-an{padding-block:clamp(32px,4.6vw,64px) clamp(54px,7vw,96px)}
 #top > #du-an .featured{gap:clamp(22px,3.5vw,46px)}
 #top > #video-youtube{padding-block:clamp(36px,5vw,64px)}
 @media(max-width:720px){
   #top > .hero{padding:clamp(54px,11vw,74px) 6% 32px;gap:14px}
-  #top > .hero .hero-photo{width:clamp(108px,32vw,168px);justify-self:center}
+  #top > .hero .hero-photo{width:clamp(108px,32vw,168px);height:clamp(118px,36vw,185px);justify-self:center;mask-image:none}
+  #top > .hero .hero-copy{margin-top:0;padding-block:10px 0}
   #top > .hero .u419 h1{font-size:clamp(44px,12.8vw,70px)}
   #top > #du-an .featured{row-gap:30px}
 }
@@ -926,6 +935,23 @@ html body>header.u412{inset:12px max(3%,calc((100% - 1320px)/2)) auto;border-rad
   <nav id="sections" aria-label="Điều hướng chính"><div><a style="--i:0" href="#du-an">Dự án</a><a style="--i:1" href="#thu-vien">Thư viện</a><a style="--i:2" href="#gioi-thieu">Giới thiệu</a><a style="--i:3" href="#expertise">Năng lực</a><a style="--i:4" href="#kinh-nghiem">Kinh nghiệm</a><a class="small-contact" style="--i:5" href="#lien-he">Liên hệ</a></div></nav>
   <div class="top-actions">
     <a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a>
+    <div class="u448 header-language" id="header-language">
+  <div class="u448-w">
+    <button type="button" class="u448-b" title="Ngôn ngữ phần giới thiệu" aria-label="Ngôn ngữ phần giới thiệu: Tiếng Việt" aria-haspopup="listbox" aria-expanded="false">
+      <span class="u448-g" aria-hidden="true"><svg viewBox="0 0 22 22"><defs><clipPath class="cp"><circle cx="11" cy="11" r="8.6"/></clipPath></defs><circle cx="11" cy="11" r="8.6"/><g class="clip"><g class="mer"><path d="M-13 2.4c-4.2 2.6-4.2 14.6 0 17.2M-13 2.4c4.2 2.6 4.2 14.6 0 17.2M-5 2.4c-4.2 2.6-4.2 14.6 0 17.2M-5 2.4c4.2 2.6 4.2 14.6 0 17.2M3 2.4c-4.2 2.6-4.2 14.6 0 17.2M3 2.4c4.2 2.6 4.2 14.6 0 17.2M11 2.4c-4.2 2.6-4.2 14.6 0 17.2M11 2.4c4.2 2.6 4.2 14.6 0 17.2M19 2.4c-4.2 2.6-4.2 14.6 0 17.2M19 2.4c4.2 2.6 4.2 14.6 0 17.2M27 2.4c-4.2 2.6-4.2 14.6 0 17.2M27 2.4c4.2 2.6 4.2 14.6 0 17.2"/></g><path d="M2.6 8.2h16.8M2.6 13.8h16.8"/></g></svg></span>
+      <span class="u448-lb"><span lang="vi">VI</span></span>
+      <svg class="u448-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.6 6 7.6l3-3"/></svg>
+    </button>
+    <ul class="u448-p" role="listbox" aria-label="Ngôn ngữ phần giới thiệu" tabindex="-1">
+      <li class="u448-o" role="option" lang="vi" data-code="VI" style="--i:0"><span>Tiếng Việt</span><em>VI</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
+      <li class="u448-o" role="option" lang="en" data-code="EN" style="--i:1"><span>English</span><em>EN</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
+      <li class="u448-o" role="option" lang="ja" data-code="JA" style="--i:2"><span>日本語</span><em>JA</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
+      <li class="u448-o" role="option" lang="zh-Hans" data-code="ZH" style="--i:3"><span>简体中文</span><em>ZH</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
+      <li class="u448-o" role="option" lang="es" data-code="ES" style="--i:4"><span>Español</span><em>ES</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
+    </ul>
+  </div>
+  <p class="u448-live" role="status"></p>
+</div>
     <button class="btn theme-toggle" id="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
       <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.1A8.6 8.6 0 0 1 8.9 4 8.8 8.8 0 1 0 20 15.1Z"/></svg>
       <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
@@ -945,27 +971,10 @@ html body>header.u412{inset:12px max(3%,calc((100% - 1320px)/2)) auto;border-rad
     <a class="u419-s" href="#gioi-thieu"><i aria-hidden="true"><svg viewBox="0 0 8 8"><path d="M2 1.2v5.6L6.8 4z"/></svg></i>Về mình</a>
   </div>
 
-<div class="u448">
-  <div class="u448-w">
-    <button type="button" class="u448-b" title="Ngôn ngữ phần giới thiệu" aria-haspopup="listbox" aria-expanded="false">
-      <span class="u448-g" aria-hidden="true"><svg viewBox="0 0 22 22"><defs><clipPath class="cp"><circle cx="11" cy="11" r="8.6"/></clipPath></defs><circle cx="11" cy="11" r="8.6"/><g class="clip"><g class="mer"><path d="M-13 2.4c-4.2 2.6-4.2 14.6 0 17.2M-13 2.4c4.2 2.6 4.2 14.6 0 17.2M-5 2.4c-4.2 2.6-4.2 14.6 0 17.2M-5 2.4c4.2 2.6 4.2 14.6 0 17.2M3 2.4c-4.2 2.6-4.2 14.6 0 17.2M3 2.4c4.2 2.6 4.2 14.6 0 17.2M11 2.4c-4.2 2.6-4.2 14.6 0 17.2M11 2.4c4.2 2.6 4.2 14.6 0 17.2M19 2.4c-4.2 2.6-4.2 14.6 0 17.2M19 2.4c4.2 2.6 4.2 14.6 0 17.2M27 2.4c-4.2 2.6-4.2 14.6 0 17.2M27 2.4c4.2 2.6 4.2 14.6 0 17.2"/></g><path d="M2.6 8.2h16.8M2.6 13.8h16.8"/></g></svg></span>
-      <span class="u448-lb"><span lang="vi">Tiếng Việt</span></span>
-      <svg class="u448-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.6 6 7.6l3-3"/></svg>
-    </button>
-    <ul class="u448-p" role="listbox" aria-label="Ngôn ngữ phần giới thiệu" tabindex="-1">
-      <li class="u448-o" role="option" lang="vi" data-code="VI" style="--i:0"><span>Tiếng Việt</span><em>VI</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
-      <li class="u448-o" role="option" lang="en" data-code="EN" style="--i:1"><span>English</span><em>EN</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
-      <li class="u448-o" role="option" lang="ja" data-code="JA" style="--i:2"><span>日本語</span><em>JA</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
-      <li class="u448-o" role="option" lang="zh-Hans" data-code="ZH" style="--i:3"><span>简体中文</span><em>ZH</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
-      <li class="u448-o" role="option" lang="es" data-code="ES" style="--i:4"><span>Español</span><em>ES</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
-    </ul>
-  </div>
-  <p class="u448-live" role="status"></p>
-</div>
 
 <script>
 (function () {
-  var root = document.currentScript.previousElementSibling;
+  var root = document.getElementById('header-language');
   var T = { changed: function (n) { return 'Ngôn ngữ giới thiệu · ' + n; } };
   var b = root.querySelector('.u448-b'), p = root.querySelector('.u448-p'), lb = root.querySelector('.u448-lb'), g = root.querySelector('.u448-g'), w = root.querySelector('.u448-w'), live = root.querySelector('.u448-live');
   var os = [].slice.call(root.querySelectorAll('.u448-o')), cur = 0, act = 0;
@@ -991,7 +1000,7 @@ html body>header.u412{inset:12px max(3%,calc((100% - 1320px)/2)) auto;border-rad
     close(true);
     if (k === cur) return;
     cur = k;
-const copy=root.closest('.u419'),h=copy.querySelector('h1');
+const copy=document.querySelector('#top .hero-copy.u419'),h=copy.querySelector('h1');
 const [,,sub,work,about]=[
 ['Mình','là','Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.','Xem dự án nổi bật','Về mình'],
 ['I’m','','Brand identity, packaging, visual communication and short videos.','Featured work','About me'],
@@ -1006,7 +1015,8 @@ copy.querySelector('.u419-p').firstChild.nodeValue=work;copy.querySelector('.u41
     var name = os[k].querySelector('span').textContent;
     lb.querySelectorAll('.is-out').forEach(function (s) { s.remove(); });
     var old = lb.querySelector('span'), s = document.createElement('span');
-    s.textContent = name; s.lang = os[k].lang; s.className = 'is-in';
+    s.textContent = os[k].dataset.code; s.lang = os[k].lang; s.className = 'is-in';
+    b.setAttribute('aria-label', 'Ngôn ngữ phần giới thiệu: ' + name);
     old.classList.add('is-out'); lb.appendChild(s);
     setTimeout(function () { if (old.isConnected) old.remove(); }, 420);
     fit();

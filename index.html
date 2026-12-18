@@ -450,6 +450,23 @@ main #du-an,main #thu-vien,.hero-photo,.about .photo,.collab-panel,.collab-list 
 .skill-evidence a { display:inline-flex; align-items:center; min-height:44px; border:1px solid var(--green); border-radius:99px; padding:4px 14px; color:var(--green); font-weight:800; }
 .toolkit-course { margin-top:14px; color:var(--muted); font-weight:600; }
 @media(max-width:700px) { .video-samples { grid-template-columns:1fr; gap:28px; } .featured-card:first-child img { aspect-ratio:1; } }
+
+/* Ảnh và thông tin dự án tách riêng; phần giới thiệu đọc như một hồ sơ ngắn. */
+#gioi-thieu .photo { max-width:440px; }
+#gioi-thieu h2 { font-size:clamp(2.15rem,4.75vw,3.9rem); line-height:1.13; }
+.about-role { color:var(--green); font-size:1.13rem; font-weight:800; margin-top:10px; }
+.about-details { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:20px 0 0; }
+.about-details div { border-top:1px solid var(--line); padding-top:8px; }
+.about-details dt { font-size:.85rem; color:var(--green); font-weight:800; }
+.about-details dd { margin:4px 0 0; color:var(--ink); font-weight:600; }
+.about-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:24px; }
+.featured-info .work-facts,#thu-vien .card .work-facts { color:var(--green); font-size:.94rem; font-weight:800; line-height:1.45; }
+#thu-vien .card .work-facts { margin-top:7px; }
+#kinh-nghiem .exp { grid-template-columns:1fr; gap:0; }
+#kinh-nghiem .experience-row:nth-child(n) { display:grid; grid-template-columns:minmax(120px, .28fr) minmax(0,1fr); gap:clamp(12px,4vw,36px); align-items:start; padding:22px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; }
+#kinh-nghiem .experience-row:first-child { border-top:1px solid var(--line); }
+.experience-copy { max-width:72ch; }
+@media(max-width:620px){.about-details{grid-template-columns:1fr}.about-actions .btn{min-height:44px}#kinh-nghiem .experience-row:nth-child(n){grid-template-columns:1fr;gap:5px}}
 </style>
 </head>
 <body>
@@ -465,7 +482,7 @@ main #du-an,main #thu-vien,.hero-photo,.about .photo,.collab-panel,.collab-list 
     <p class="kicker">Graphic Designer · TP.HCM</p>
     <h1 id="portfolio-name">Nguyễn Khoa</h1>
     <p class="hero-lead">Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.</p>
-    <div class="hero-actions"><a class="btn dark" href="#du-an">Xem dự án nổi bật ↓</a><a class="btn" href="#lien-he">Liên hệ</a></div>
+    <div class="hero-actions"><a class="btn dark" href="#du-an">Xem dự án nổi bật ↓</a><a class="btn" href="#gioi-thieu">Về mình</a></div>
     <p class="hero-stats" id="hero-stats">Tuyển tập 2022–2026</p>
   </div>
   <figure class="hero-photo"><img src="images/khoa-avatar-2.jpg" alt="Chân dung Nguyễn Khoa" width="480" height="480"><figcaption>Nguyễn Khoa · 2026</figcaption></figure>
@@ -514,10 +531,15 @@ main #du-an,main #thu-vien,.hero-photo,.about .photo,.collab-panel,.collab-list 
   <figure class="photo rv"><span class="pin"></span><img src="images/khoa.jpg" alt="Nguyễn Khoa tại nơi làm việc" width="1000" height="1256" loading="lazy"><span>ở chỗ làm, 2026</span></figure>
   <div class="rv">
     <p class="kicker">Về mình</p>
-    <h2>Xin chào,<br>mình là <mark>Khoa</mark></h2>
-    <p class="lead" id="intro"></p>
-    <div class="chips" id="groups"></div>
+    <h2>Xin chào, mình là <mark>Khoa</mark></h2>
+    <p class="about-role">Graphic Designer · TP.HCM</p>
+    <p class="lead" id="intro">Mình thiết kế nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn cho mạng xã hội.</p>
+    <dl class="about-details">
+      <div><dt>Trọng tâm</dt><dd>Nhận diện · Bao bì · Nội dung hình ảnh</dd></div>
+      <div><dt>Học vấn</dt><dd>Cao đẳng FPT Polytechnic · Graphic Design · 2024–2026</dd></div>
+    </dl>
     <div class="stats" id="stats"></div>
+    <div class="about-actions"><a class="btn dark" href="#lien-he">Liên hệ với mình</a><a class="section-link" href="#kinh-nghiem">Xem kinh nghiệm ↓</a></div>
   </div>
 </section>
 
@@ -559,12 +581,20 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   const P = C.projects.filter(p => !p.hidden), S = C.site;
   const total = P.reduce((n, p) => n + designs(p), 0);
   const clips = P.reduce((n, p) => n + (p.clips || []).length, 0);
-  $('intro').textContent = S.intro;
   $('mail').href = 'mailto:' + S.email; $('mail').textContent = S.email; $('be').href = S.behance;
   $('hero-stats').textContent = `${P.length} dự án · ${total} thiết kế` + (clips ? ` · ${clips} video` : '');
-  $('groups').append(...C.groups.slice(1).map(g => el('span', '', g)));
   $('stats').append(...[[P.length, 'dự án'], [total, 'thiết kế'], ...(clips ? [[clips, 'video sản phẩm']] : []), [C.experience.length, 'nơi đã làm']].map(([b, s]) => { const d = el('div'); d.append(el('b', '', b), el('small', '', s)); return d; }));
 
+  const shortFacts = {
+    'giuong-tu-dep-video': ['Giường Tủ Đẹp', '2026'],
+    'vicci-bao-bi': ['Vietcan Fresh', '2026'],
+    'tra-hoa-lanh': ['Dự án nhóm', '2025'],
+    'wan2care-worldcup': ['Wan2Care', '2026'],
+    'san-pham-2025': ['Ấn phẩm sản phẩm', '2025'],
+    'banner-acta': ['ACTA', '2025'],
+    'tokyo-sushi': ['Đồ án nhóm', '2022'],
+    'thai-khoa': ['Quảng Cáo Thái Khoa', '2023']
+  };
   const featured = [
     ['giuong-tu-dep-video', '01 / Video sản phẩm', 'Thực hiện hoặc chỉ đạo thực hiện 63 video sản phẩm nội thất.', 'banners/giuong-tu-dep-video-a.jpg'],
     ['vicci-bao-bi', '02 / Bao bì thực phẩm', 'Thiết kế bao bì cho các dòng sản phẩm VICCI.', 'work/vicci-bao-bi/02.jpg'],
@@ -584,7 +614,8 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
       original.target = '_blank'; original.rel = 'noopener noreferrer';
       original.setAttribute('aria-label', 'Mở ảnh gốc: ' + p.title + ' (tab mới)'); actions.append(original);
     }
-    info.append(el('small', '', category), el('h3', '', p.title), el('p', '', detail), actions);
+    const [client, year] = shortFacts[slug] || [p.brand, ''];
+    info.append(el('small', '', category), el('h3', '', p.title), el('p', 'work-facts', [client, year].filter(Boolean).join(' · ')), el('p', '', detail), actions);
     card.append(photo, info); $('featured').append(card);
   });
 
@@ -605,14 +636,27 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
     a.style.setProperty('--r', rot[i % rot.length] + 'deg'); a.style.setProperty('--c', (p.colors || [])[0] || '#ddd');
     a.append(el('span', i % 3 === 1 ? 'tape' : 'pin'));
     const box = el('div', 'img'); const im = el('img'); im.src = ((p.images || [])[p.cover || 0] || {}).src || ''; im.alt = p.title; im.loading = 'lazy'; im.decoding = 'async'; box.append(im);
-    const cap = el('div', 'cap'); const t = el('div'); t.append(el('strong', '', p.title), el('small', '', p.brand)); cap.append(t, el('span', 'go', '→'));
+    const cap = el('div', 'cap'), t = el('div');
+    const facts = shortFacts[p.slug] || [p.brand];
+    const labels = [...new Set([p.groups?.[0], ...facts].filter(Boolean))];
+    t.append(el('strong', '', p.title), el('small', 'work-facts', labels.join(' · ')));
+    cap.append(t, el('span', 'go', '→'));
     a.append(box, cap); return a;
   }));
   const btns = C.groups.map(g => { const b = el('button', '', g); const n = g === C.groups[0] ? P.length : P.filter(p => (p.groups || []).includes(g)).length; b.append(el('sup', '', n)); b.setAttribute('aria-pressed', g === C.groups[0]); b.onclick = () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); document.querySelectorAll('.card').forEach(c => c.hidden = g !== C.groups[0] && !c.dataset.groups.split('|').includes(g)); }; return b; });
   $('filters').append(...btns);
 
   // kinh nghiệm
-  $('exp').append(...C.experience.map(x => { const s = el('article', 'slip rv'); s.append(el('time', '', x.time), el('h3', '', x.title)); if (x.role) s.append(el('p', 'role', x.role)); if (x.text) s.append(el('p', '', x.text)); return s; }));
+  const roles = C.experience.map(x => {
+    const row = el('article', 'slip experience-row rv'), details = el('div', 'experience-copy');
+    row.append(el('time', '', x.time));
+    details.append(el('h3', '', x.title));
+    if (x.role) details.append(el('p', 'role', x.role));
+    if (x.text) details.append(el('p', '', x.text));
+    row.append(details);
+    return row;
+  });
+  $('exp').append(...roles);
   // kỹ năng + học vấn
   const items = [...C.skills.map(s => [s.name, s.value]), ...(C.education || []).map(e => ['Học vấn · ' + e.time, e.title + ' · ' + e.text])];
   $('skills').append(...items.map(([h, v], i) => { const d = el('div', 'skill rv'); d.style.background = pastel[i % pastel.length]; d.append(el('span', 'no', String(i + 1).padStart(2, '0')), el('h3', '', h), el('p', '', v)); return d; }));

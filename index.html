@@ -602,11 +602,225 @@ html[data-theme=dark] #top .hero-actions a.btn.dark{background:#b3caa6;color:#17
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}#top .hero-photo{transform:none}}
 </style>
-</head>
+<!-- Lucian UX/UI Prompt #419 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#419 -->
+<style>
+
+.u448,.u478,.u419,.u424,.u421,.u412{--ux-mint:var(--green);--ux-surface:var(--surface);--ux-surface-2:var(--sage);--ux-surface-3:var(--wash);--ux-ink:var(--ink);--ux-ink-2:var(--muted);--ux-ink-3:var(--muted);--ux-accent:var(--green);--ux-accent-2:#437553;--ux-line:var(--line);--ux-line-2:var(--line);--ux-shadow:#162f2414;--ux-shadow-strong:#162f2438;--ux-spring:cubic-bezier(.34,1.45,.64,1);--ux-ease:cubic-bezier(.2,.8,.2,1);}
+
+.u419{position:relative;width:100%;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ux-ink)}
+.u419 .u419-rise{animation:u419-up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes u419-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.u419-pill{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px 0 3px;border-radius:99px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line-2),0 1px 2px var(--ux-shadow);font-size:11.5px;font-weight:600;color:var(--ux-ink-2);text-decoration:none;transition:box-shadow .25s,color .2s,transform .4s var(--ux-spring)}
+.u419-pill:hover{color:var(--ux-ink);transform:translateY(-1px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ux-accent) 45%,transparent),0 6px 16px -6px color-mix(in srgb,var(--ux-accent) 45%,transparent)}
+.u419-pill b{display:flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;background:linear-gradient(135deg,#326247,#285449);color:#fff;font-size:10.5px;font-weight:750}
+.u419-pill svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ux-spring)}
+.u419-pill:hover svg{transform:translateX(3px)}
+
+.u419 h1{margin:16px 0 0;font-size:33px;line-height:1.16;font-weight:850;letter-spacing:-.05em}
+.u419 h1 .ln{display:block}
+.u419-w{display:inline-block;overflow:hidden;padding:0 .02em .08em;margin-bottom:-.08em;vertical-align:top}
+.u419-w>span{display:inline-block;transform:translateY(105%) rotate(4deg);transform-origin:0 100%;animation:u419-word .9s cubic-bezier(.25,1.35,.45,1) forwards;animation-delay:calc(.15s + var(--i) * 80ms)}
+@keyframes u419-word{to{transform:none}}
+.u419-w.gr>span{background:linear-gradient(100deg,var(--ux-accent),var(--ux-accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.u419-sub{margin:12px 0 0;font-size:13px;color:var(--ux-ink-2)}
+.u419-ctas{display:flex;gap:8px;margin-top:20px}
+.u419-p,.u419-s{display:flex;align-items:center;gap:6px;height:42px;padding:0 17px;border:0;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .45s var(--ux-spring),box-shadow .25s,background-color .2s}
+.u419-p{background:var(--ux-ink);color:var(--ux-surface);box-shadow:0 1px 2px var(--ux-shadow),0 10px 22px -12px var(--ux-shadow-strong)}
+.u419-p:hover{transform:translateY(-2px);box-shadow:0 2px 4px var(--ux-shadow),0 16px 28px -14px var(--ux-shadow-strong)}
+.u419-p svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+.u419-p:hover svg{transform:translateX(4px)}
+.u419-s{background:var(--ux-surface);color:var(--ux-ink);box-shadow:inset 0 0 0 1px var(--ux-line-2),0 1px 2px var(--ux-shadow)}
+.u419-s:hover{background:var(--ux-surface-2);transform:translateY(-2px)}
+.u419-s i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ux-surface-3);transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+.u419-s:hover i{transform:scale(1.15)}
+.u419-s i svg{width:8px;height:8px;fill:currentColor}
+.u419-p:active,.u419-s:active{transform:scale(.96)}
+.u419 a:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.u419 .u419-rise,.u419-w>span{animation:none!important;transform:none!important;opacity:1!important}}
+
+[data-theme=dark] .u419{--ux-accent-2:#8ccdaf}
+#top .u419 h1{text-align:center;margin:16px 0 0;font-size:clamp(34px,5vw,70px);line-height:1.24;letter-spacing:-.05em}
+.u419 .u419-sub{font-size:clamp(15px,1.2vw,18px);line-height:1.75;max-width:46ch}
+.u419 .u419-ctas{flex-wrap:wrap;justify-content:center}
+.u419 .u419-w{padding-top:.12em;margin-top:-.12em}
+@media(max-width:720px){#top .u419 h1{font-size:clamp(30px,9.7vw,52px)}.u419 .u419-ctas a{padding-inline:12px}}
+@media(forced-colors:active){.u419 .u419-w.gr>span{color:CanvasText}}
+</style>
+<!-- Lucian UX/UI Prompt #424 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#424 --><style>
+.u424{position:relative;width:100%;height:auto;display:grid;place-items:center;color:var(--ux-ink)}
+.u424-ls{width:300px;margin:0;padding:6px;border-radius:20px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 1px 2px var(--ux-shadow),0 20px 40px -26px var(--ux-shadow-strong);list-style:none}
+.u424-it+.u424-it{box-shadow:0 -1px 0 var(--ux-line)}
+.u424-q{display:flex;align-items:center;gap:12px;width:100%;height:50px;padding:0 10px 0 14px;border:0;border-radius:14px;background:none;font-size:13.5px;font-weight:650;letter-spacing:-.02em;color:var(--ux-ink);text-align:left;transition:background-color .2s}
+.u424-q:hover{background:var(--ux-surface-2)}
+.u424-q span{flex:1}
+.u424-q:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-2px}
+
+.u424-pm{position:relative;width:26px;height:26px;flex:none;border-radius:50%;background:var(--ux-surface-2);transition:background-color .3s,transform .5s var(--ux-spring)}
+.u424-q:hover .u424-pm{transform:scale(1.08)}
+.u424-pm::before,.u424-pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.75px;margin:-.875px 0 0 -5px;border-radius:2px;background:var(--ux-ink);transition:transform .55s cubic-bezier(.3,1.6,.5,1),background-color .3s}
+.u424-pm::after{transform:rotate(90deg)}
+.u424-it.open .u424-pm{background:var(--ux-ink)}
+.u424-it.open .u424-pm::before,.u424-it.open .u424-pm::after{background:var(--ux-surface)}
+.u424-it.open .u424-pm::after{transform:rotate(180deg)}
+.u424-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.25,1,.35,1)}
+.u424-it.open .u424-a{grid-template-rows:1fr}
+.u424-a>div{min-height:0;overflow:hidden}
+.u424-a p{margin:0;padding:0 46px 14px 14px;font-size:12px;line-height:1.6;color:var(--ux-ink-2);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--ux-ease)}
+.u424-it.open .u424-a p{opacity:1;transform:none;transition:opacity .35s var(--ux-ease) .1s,transform .5s cubic-bezier(.3,1.4,.5,1) .08s}
+@media (prefers-reduced-motion:reduce){.u424-a,.u424-a p,.u424-pm::before,.u424-pm::after{transition:none!important}}
+
+#top .u424{width:min(780px,90%);margin:60px auto;gap:28px;grid-template-columns:minmax(0,1fr)}
+.u424 .u424-ls{width:100%}.u424 .u424-q{font:inherit;font-weight:700;cursor:pointer;height:auto;min-height:56px;text-align:left}.u424 .u424-a p{font-size:15px}
+</style>
+<!-- Lucian UX/UI Prompt #412 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#412 --><style>
+@media(max-width:980px){
+.u412 #toggle-nav{position:relative;font-size:0}
+.u412 #toggle-nav:before,.u412 #toggle-nav:after{content:"";position:absolute;left:12px;top:19px;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .55s cubic-bezier(.3,1.6,.5,1);transform:translateY(-3.5px)}
+.u412 #toggle-nav:after{transform:translateY(3.5px)}
+.u412 #toggle-nav[aria-expanded=true]:before{transform:rotate(45deg)}
+.u412 #toggle-nav[aria-expanded=true]:after{transform:rotate(-45deg)}
+.u412 .bar #sections{display:grid;grid-template-rows:0fr;visibility:hidden;padding:0;transition:grid-template-rows .5s cubic-bezier(.25,1,.35,1),visibility 0s .5s}
+.u412 .bar #sections.open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.u412 #sections>div{display:flex;flex-direction:column;min-height:0;overflow:hidden;max-height:75svh;overflow-y:auto}
+.u412 #sections a{opacity:0;transform:translateY(-10px);transition:opacity .15s,transform .2s}
+.u412 #sections.open a{opacity:1;transform:none;transition:opacity .35s var(--ux-ease) calc(90ms + var(--i)*55ms),transform .6s cubic-bezier(.3,1.5,.5,1) calc(90ms + var(--i)*55ms)}
+}
+@media(min-width:981px){.u412 #sections>div{display:contents}}
+</style><!-- Lucian UX/UI Prompt #421 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#421 -->
+<style>
+.u421{position:relative;display:flex;align-items:center;gap:12px;margin:20px 0;min-width:0}
+.u421-mq{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.u421-tr{display:flex;width:max-content;will-change:transform}
+.u421-tr ul{display:flex;gap:34px;margin:0;padding:0 17px;list-style:none}
+.u421-lg{display:flex;align-items:center;gap:7px;height:52px;color:var(--ux-ink-2);white-space:nowrap;opacity:.8;transition:opacity .35s var(--ux-ease),color .35s,transform .45s var(--ux-spring);font-size:17px;font-weight:800;letter-spacing:-.04em}
+.u421-lg svg{width:20px;height:20px;flex:none}
+.u421-lg:nth-child(2){font-size:13px;font-weight:650;letter-spacing:.16em}
+.u421-lg:nth-child(3){font-weight:700;letter-spacing:-.02em}
+.u421-lg:nth-child(4){font-style:italic}
+.u421-lg:nth-child(5){font:600 18px Georgia,serif}
+.u421 button{background:var(--sage);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:42px;height:42px;cursor:pointer}
+@media(hover:hover){.u421-mq:hover .u421-lg{opacity:.35}.u421-mq .u421-lg:hover{opacity:1;color:var(--ux-ink);transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.u421 button,.u421-tr ul[aria-hidden]{display:none}.u421 .u421-tr{width:100%;transform:none!important}.u421 .u421-mq{mask:none}.u421-tr ul{flex-wrap:wrap;justify-content:center;gap:10px;padding:0}.u421 .u421-lg{white-space:normal;height:auto;min-height:42px;transform:none!important}}
+</style>
+<!-- Lucian UX/UI Prompt #425 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#425 -->
+<style>
+.u425{--ux-grad:linear-gradient(135deg,#233c36,#315b46 55%,#346854);min-width:0}
+[data-theme=dark] .u425{--ux-grad:linear-gradient(135deg,#162e27,#234437 55%,#315344)}
+.u425-cd{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;width:100%;min-height:200px;padding:24px 14px;border-radius:24px;background:var(--ux-grad);box-shadow:0 0 0 1px #ffffff14 inset,0 24px 50px -24px #16382765;overflow:hidden;text-align:center;color:white}
+.u425-cd i.b{position:absolute;z-index:-2;border-radius:50%;filter:blur(28px);animation:u425-drift 12s ease-in-out infinite alternate}
+.u425-cd i.b1{width:180px;height:180px;left:-50px;top:-70px;background:#b3caa67a}
+.u425-cd i.b2{width:160px;height:160px;right:-50px;bottom:-80px;background:#63c59980;animation-duration:15s;animation-delay:-6s}
+@keyframes u425-drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,18px) scale(1.1)}100%{transform:translate(-14px,26px) scale(.94)}}
+.u425-gl{position:absolute;inset:0;z-index:-1;background:radial-gradient(150px circle at var(--mx,50%) var(--my,40%),#ffffff38,transparent 70%);opacity:0;transition:opacity .4s}
+.u425-cd:hover .u425-gl{opacity:1}
+.u425-cd:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#ffffff1f,transparent 40%);pointer-events:none}
+#top #lien-he .u425-cd h2{margin:0;font-size:clamp(22px,2.4vw,34px);line-height:1.3;font-weight:850;letter-spacing:-.045em;color:white;text-shadow:0 1px 12px #10251d55}
+.u425-go{position:relative;display:flex;align-items:center;gap:7px;height:44px;padding:0 20px;border:0;border-radius:99px;background:#f6faf4;color:#233c36;font-size:13.5px;font-weight:800;box-shadow:0 8px 20px -8px #13241b88,inset 0 -2px 0 #233c3614;overflow:hidden;text-decoration:none;transition:transform .5s cubic-bezier(.3,1.8,.5,1),box-shadow .3s}
+.u425-go:before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;background:linear-gradient(100deg,transparent,#93bd9c73,transparent);transform:skewX(-20deg);animation:u425-shine 3.4s ease-in-out infinite}
+@keyframes u425-shine{0%,62%{left:-60%}100%{left:130%}}
+.u425-go:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 26px -10px #14271f99}
+.u425-go:active{transform:scale(.92);transition-duration:.12s}
+.u425-go svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+.u425-go:hover svg{transform:translateX(3px)}
+.u425-go:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.u425-gl,.u425-go:before{display:none}.u425 .u425-go,.u425 .u425-go svg{transform:none}}
+</style>
+<!-- Lucian UX/UI Prompt #439 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#439 --><style>
+.u439{--ux-surface-3:var(--wash)}
+.u439-sk i{display:block;border-radius:7px;background:var(--ux-surface-3);background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);background-image:linear-gradient(100deg,transparent 30%,light-dark(rgba(255,255,255,.75),rgba(255,255,255,.07)) 50%,transparent 70%);background-size:220% 100%;background-repeat:no-repeat;animation:u439-sh 1.25s ease-in-out infinite}
+@keyframes u439-sh{from{background-position:130% 0}to{background-position:-30% 0}}
+.u439-sk{padding:10px;border-radius:20px;background:var(--surface)}
+.u439-sk i:first-child{aspect-ratio:16/9;border-radius:13px}
+.u439-sk i+i{height:16px;margin:14px 6px;width:80%}
+.u439-sk i:last-child{width:54%}
+.u439 .featured-card>*{animation:u439-in .6s cubic-bezier(.3,1.3,.5,1) backwards}
+.u439 .featured-card .featured-info{animation-delay:.1s}
+@keyframes u439-in{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.u439-sk i{background-image:none}}
+</style><!-- Lucian UX/UI Prompt #448 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#448 -->
+<style>
+.u448{position:relative;width:100%;height:auto;display:grid;place-items:center}
+.u448-w{position:relative;width:212px;height:262px}
+.u448-b{position:absolute;left:50%;top:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 10px;border:0;border-radius:22px;background:var(--ux-surface);color:var(--ux-ink);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--ux-line-2),0 6px 16px -10px var(--ux-shadow-strong);transform:translateX(-50%);transition:box-shadow .2s,transform .4s var(--ux-spring)}
+.u448-b:hover{box-shadow:inset 0 0 0 1px var(--ux-ink-3),0 8px 18px -10px var(--ux-shadow-strong)}
+.u448-b:active{transform:translateX(-50%) scale(.96)}
+.u448 .u448-b:focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.u448-g{width:22px;height:22px;flex:none;color:var(--ux-accent)}
+.u448-g svg{width:22px;height:22px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.u448-g .mer{transform:translateX(0)}
+.u448-g.is-spin .mer{animation:u448-roll .9s cubic-bezier(.3,.7,.2,1)}
+.u448-g.is-spin svg{animation:u448-tilt .9s var(--ux-spring)}
+@keyframes u448-roll{from{transform:translateX(-16px)}}
+@keyframes u448-tilt{30%{transform:rotate(-24deg) scale(1.12)}}
+.u448-lb{display:grid;grid-template-columns:minmax(0,1fr);overflow-x:clip;transition:width .45s var(--ux-spring)}
+.u448-lb span{grid-area:1/1;justify-self:start;width:max-content;white-space:nowrap;transition:opacity .2s,transform .4s var(--ux-spring),filter .2s}
+.u448-lb span.is-out{opacity:0;transform:translateY(-10px);filter:blur(2px)}
+.u448-lb span.is-in{animation:u448-in .45s var(--ux-spring)}
+@keyframes u448-in{from{opacity:0;transform:translateY(10px);filter:blur(2px)}}
+.u448-cv{width:12px;height:12px;flex:none;fill:none;stroke:var(--ux-ink-3);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ux-spring)}
+.u448-b[aria-expanded="true"] .u448-cv{transform:rotate(180deg)}
+.u448-p{position:absolute;left:0;right:0;top:54px;margin:0;padding:6px;list-style:none;border-radius:16px;background:var(--ux-surface);box-shadow:inset 0 0 0 1px var(--ux-line),0 22px 44px -18px var(--ux-shadow-strong),0 4px 12px -6px var(--ux-shadow);transform-origin:50% -32px;transform:scale(.3) translateY(-8px);opacity:0;visibility:hidden;outline:none;transition:transform .25s var(--ux-ease),opacity .18s,visibility 0s .25s}
+.u448.is-open .u448-p{transform:none;opacity:1;visibility:visible;transition:transform .55s var(--ux-spring),opacity .15s,visibility 0s}
+.u448-o{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:10px;font-size:14px;color:var(--ux-ink);cursor:pointer;opacity:0;transform:translateY(-6px);transition:background .15s,opacity .15s,transform .35s var(--ux-spring)}
+.u448.is-open .u448-o{opacity:1;transform:none;transition-delay:0s,calc(60ms + var(--i) * 30ms),calc(60ms + var(--i) * 30ms)}
+.u448-o:hover,.u448-o.is-act{background:var(--ux-surface-2)}
+.u448-o span{flex:1}
+.u448-o em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--ux-ink-3)}
+.u448-o svg{width:16px;height:16px;fill:none;stroke:var(--ux-accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);transition:opacity .2s,transform .35s var(--ux-spring)}
+.u448-o[aria-selected="true"]{font-weight:600}
+.u448-o[aria-selected="true"] svg{opacity:1;transform:none}
+.u448-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style><!-- Lucian UX/UI Prompt #478 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#478 -->
+<style>
+.u478{position:relative;width:100%;height:auto;display:grid;place-items:center}
+.u478-c{position:relative;width:228px;padding:16px;border-radius:22px;background:var(--ux-surface);background:light-dark(var(--ux-surface),var(--ux-surface-2));box-shadow:0 0 0 1px var(--ux-line),0 1px 2px var(--ux-shadow),0 22px 44px -26px var(--ux-shadow-strong)}
+
+.u478-q{position:relative;width:140px;height:140px;margin:6px auto 0;border-radius:16px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(22,21,27,.08),0 8px 18px -12px rgba(22,21,27,.35)}
+.u478-q svg{position:absolute;inset:0;width:100%;height:100%;border-radius:16px}
+.u478-q .m{fill:#16151B}
+.u478-q .f{fill:none;stroke:#16151B}
+.u478-q .e{fill:#6A57F2}
+.u478-br{position:absolute;inset:-7px;pointer-events:none;opacity:0;transform:scale(1.14);transition:opacity .3s var(--ux-ease),transform .6s cubic-bezier(.34,1.6,.5,1)}
+.u478-br i{position:absolute;width:18px;height:18px;border:2.5px solid var(--ux-accent);border-radius:7px}
+.u478-br i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:9px 0 0 0}
+.u478-br i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 9px 0 0}
+.u478-br i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 9px}
+.u478-br i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 9px 0}
+.u478.is-in .u478-br{opacity:1;transform:none}
+.u478-sc{position:absolute;inset:0;border-radius:16px;overflow:hidden;pointer-events:none}
+.u478-sc i{position:absolute;left:-10%;right:-10%;top:0;height:46px;margin-top:-46px;background:linear-gradient(180deg,transparent,rgba(106,87,242,.16) 70%,rgba(106,87,242,.5) 96%,transparent);opacity:0}
+.u478-sc i::after{content:"";position:absolute;left:8%;right:8%;bottom:1px;height:2px;border-radius:2px;background:#6A57F2;box-shadow:0 0 10px 2px rgba(106,87,242,.6)}
+.u478.is-in .u478-sc i{animation:u478-scan 4.2s cubic-bezier(.45,.05,.35,1) .45s infinite}
+@keyframes u478-scan{0%{opacity:0;transform:translateY(0)}6%{opacity:1}38%{opacity:1;transform:translateY(186px)}44%,100%{opacity:0;transform:translateY(186px)}}
+.u478-u{margin:14px 0 10px;font-size:12px;font-weight:600;color:var(--ux-ink-2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.u478-cp{position:relative;display:grid;width:100%;height:40px;padding:0;border:0;border-radius:12px;background:var(--ux-ink);color:var(--ux-surface);font-size:13.5px;font-weight:700;overflow:hidden;transition:transform .45s cubic-bezier(.34,1.7,.5,1),background-color .35s var(--ux-ease)}
+.u478-cp:hover{transform:translateY(-1px)}
+.u478-cp:active{transform:scale(.96);transition-duration:.1s}
+.u478 .u478-cp:focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.u478-cp>span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:7px;transition:opacity .2s,transform .45s cubic-bezier(.34,1.6,.5,1),filter .2s}
+.u478-cp>span+span{opacity:0;transform:translateY(12px);filter:blur(3px)}
+.u478-cp svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.u478-cp .ck path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s var(--ux-ease) .18s}
+.u478-cp.is-ok{background:var(--ux-mint);animation:u478-ok .5s cubic-bezier(.34,1.7,.5,1)}
+@keyframes u478-ok{35%{transform:scale(1.05)}}
+.u478-cp.is-ok>span:first-child{opacity:0;transform:translateY(-12px);filter:blur(3px)}
+.u478-cp.is-ok>span+span{opacity:1;transform:none;filter:none}
+.u478-cp.is-ok .ck path{stroke-dashoffset:0}
+.u478-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style><style>
+.u448 .u448-w{height:44px;margin-top:18px}
+.u448{z-index:5}
+.u448 .u448-p{top:auto;bottom:50px;transform-origin:50% 100%;max-height:48svh;overflow:auto;text-align:left}
+.u448 button,.u448 li,.u478 button{cursor:pointer;font-family:inherit}
+.u478{margin:0 auto 50px}
+#top .u478 .u478-c{padding:16px;margin:0}
+.u478 .u478-live{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.u419 a:hover,.u419 a:hover svg,.u419 a:hover i,.u478 button:hover,.u448 button:active{transition:none!important}.u419 a:hover,.u419 a:hover svg,.u419 a:hover i{transform:none}}
+</style></head>
 <body>
-<header><div class="wrap bar">
+<header class="u412"><div class="wrap bar">
   <a class="brand" href="#top">Nguyễn Khoa<small>PORTFOLIO</small></a>
-  <nav id="sections" aria-label="Điều hướng chính"><a href="#gioi-thieu">Giới thiệu</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#du-an">Dự án</a><a href="#hop-tac">Hợp tác</a><a href="#ky-nang">Kỹ năng</a></nav>
+  <nav id="sections" aria-label="Điều hướng chính"><div><a style="--i:0" href="#gioi-thieu">Giới thiệu</a><a style="--i:1" href="#kinh-nghiem">Kinh nghiệm</a><a style="--i:2" href="#du-an">Dự án</a><a style="--i:3" href="#hop-tac">Hợp tác</a><a style="--i:4" href="#ky-nang">Kỹ năng</a></div></nav>
   <div class="top-actions">
     <a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a>
     <button class="btn theme-toggle" id="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
@@ -619,13 +833,130 @@ html[data-theme=dark] #top .hero-actions a.btn.dark{background:#b3caa6;color:#17
 
 <main id="top">
 <div class="hero wrap">
-  <div class="hero-copy">
-    <h1>Giới thiệu</h1>
-    <div class="identity"><strong id="portfolio-name">Nguyễn Khoa</strong><span>Graphic Designer</span><span>TP.HCM</span></div>
-    <p class="hero-lead">Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.</p>
-    <div class="hero-actions"><a class="btn dark" href="#du-an">Xem dự án nổi bật ↓</a><a class="btn" href="#gioi-thieu">Về mình</a></div>
-    <p class="hero-stats" id="hero-stats">Tuyển tập 2022–2026</p>
+  <div class="hero-copy u419">
+  <a class="u419-pill u419-rise" href="#kinh-nghiem" style="--d:.05s"><b>TP.HCM</b><span>Graphic Designer</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 6.5 5l-3 3"/></svg></a>
+  <h1 data-l1="Mình là" data-l2="Nguyễn Khoa"></h1>
+  <p class="u419-sub u419-rise" style="--d:.55s">Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.</p>
+  <div class="u419-ctas u419-rise" style="--d:.66s">
+    <a class="u419-p" href="#du-an">Xem dự án nổi bật<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></a>
+    <a class="u419-s" href="#gioi-thieu"><i aria-hidden="true"><svg viewBox="0 0 8 8"><path d="M2 1.2v5.6L6.8 4z"/></svg></i>Về mình</a>
   </div>
+
+<div class="u448">
+  <div class="u448-w">
+    <button type="button" class="u448-b" title="Ngôn ngữ phần giới thiệu" aria-haspopup="listbox" aria-expanded="false">
+      <span class="u448-g" aria-hidden="true"><svg viewBox="0 0 22 22"><defs><clipPath class="cp"><circle cx="11" cy="11" r="8.6"/></clipPath></defs><circle cx="11" cy="11" r="8.6"/><g class="clip"><g class="mer"><path d="M-13 2.4c-4.2 2.6-4.2 14.6 0 17.2M-13 2.4c4.2 2.6 4.2 14.6 0 17.2M-5 2.4c-4.2 2.6-4.2 14.6 0 17.2M-5 2.4c4.2 2.6 4.2 14.6 0 17.2M3 2.4c-4.2 2.6-4.2 14.6 0 17.2M3 2.4c4.2 2.6 4.2 14.6 0 17.2M11 2.4c-4.2 2.6-4.2 14.6 0 17.2M11 2.4c4.2 2.6 4.2 14.6 0 17.2M19 2.4c-4.2 2.6-4.2 14.6 0 17.2M19 2.4c4.2 2.6 4.2 14.6 0 17.2M27 2.4c-4.2 2.6-4.2 14.6 0 17.2M27 2.4c4.2 2.6 4.2 14.6 0 17.2"/></g><path d="M2.6 8.2h16.8M2.6 13.8h16.8"/></g></svg></span>
+      <span class="u448-lb"><span lang="vi">Tiếng Việt</span></span>
+      <svg class="u448-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.6 6 7.6l3-3"/></svg>
+    </button>
+    <ul class="u448-p" role="listbox" aria-label="Ngôn ngữ phần giới thiệu" tabindex="-1">
+      <li class="u448-o" role="option" lang="vi" data-code="VI" style="--i:0"><span>Tiếng Việt</span><em>VI</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
+      <li class="u448-o" role="option" lang="en" data-code="EN" style="--i:1"><span>English</span><em>EN</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
+      <li class="u448-o" role="option" lang="ja" data-code="JA" style="--i:2"><span>日本語</span><em>JA</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
+      <li class="u448-o" role="option" lang="zh-Hans" data-code="ZH" style="--i:3"><span>简体中文</span><em>ZH</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
+      <li class="u448-o" role="option" lang="es" data-code="ES" style="--i:4"><span>Español</span><em>ES</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
+    </ul>
+  </div>
+  <p class="u448-live" role="status"></p>
+</div>
+
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var T = { changed: function (n) { return 'Ngôn ngữ giới thiệu · ' + n; } };
+  var b = root.querySelector('.u448-b'), p = root.querySelector('.u448-p'), lb = root.querySelector('.u448-lb'), g = root.querySelector('.u448-g'), w = root.querySelector('.u448-w'), live = root.querySelector('.u448-live');
+  var os = [].slice.call(root.querySelectorAll('.u448-o')), cur = 0, act = 0;
+  var uid = 'u448' + Math.random().toString(36).slice(2, 7);
+  var cp = g.querySelector('.cp'); cp.id = uid + 'c'; g.querySelector('.clip').setAttribute('clip-path', 'url(#' + cp.id + ')');
+  p.id = uid + 'p'; b.setAttribute('aria-controls', p.id);
+  os.forEach(function (o, k) { o.id = uid + 'o' + k; o.setAttribute('aria-selected', String(k === cur)); });
+  function fit() { var s = lb.querySelector('span:not(.is-out)'); if (s) lb.style.width = s.offsetWidth + 'px'; }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  function setAct(k) {
+    act = (k + os.length) % os.length;
+    os.forEach(function (o, n) { o.classList.toggle('is-act', n === act); });
+    p.setAttribute('aria-activedescendant', os[act].id);
+  }
+  function open() { root.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); setAct(cur); p.focus({ preventScroll: true }); }
+  function close(back) {
+    root.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false');
+    os.forEach(function (o) { o.classList.remove('is-act'); });
+    if (back) b.focus({ preventScroll: true });
+  }
+  function pick(k) {
+    close(true);
+    if (k === cur) return;
+    cur = k;
+const copy=root.closest('.u419'),h=copy.querySelector('h1'),words=h.querySelectorAll('.ln:first-child .u419-w>span');
+const [one,two,sub,work,about]=[
+['Mình','là','Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.','Xem dự án nổi bật','Về mình'],
+['I’m','','Brand identity, packaging, visual communication and short videos.','Featured work','About me'],
+['こんにちは','','ブランド開発、パッケージ、広告デザイン、ショート動画を手がけています。','主な作品','自己紹介'],
+['我是','','品牌视觉识别、包装设计、视觉传达与短视频。','精选项目','关于我'],
+['Soy','','Identidad de marca, empaques, comunicación visual y vídeos cortos.','Proyectos destacados','Sobre mí']][k];
+words[0].textContent=one;words[1].textContent=two;h.setAttribute('aria-label',[one,two,'Nguyễn Khoa'].filter(Boolean).join(' '));
+copy.querySelector('.u419-sub').textContent=sub;
+copy.querySelector('.u419-p').firstChild.nodeValue=work;copy.querySelector('.u419-s').lastChild.nodeValue=about;
+[h,copy.querySelector('.u419-sub'),copy.querySelector('.u419-ctas')].forEach(el=>el.lang=os[k].lang);
+    os.forEach(function (o, n) { o.setAttribute('aria-selected', String(n === k)); });
+    var name = os[k].querySelector('span').textContent;
+    lb.querySelectorAll('.is-out').forEach(function (s) { s.remove(); });
+    var old = lb.querySelector('span'), s = document.createElement('span');
+    s.textContent = name; s.lang = os[k].lang; s.className = 'is-in';
+    old.classList.add('is-out'); lb.appendChild(s);
+    setTimeout(function () { if (old.isConnected) old.remove(); }, 420);
+    fit();
+    g.classList.remove('is-spin'); void g.offsetWidth; g.classList.add('is-spin');
+    live.textContent = T.changed(name);
+  }
+  b.addEventListener('click', function () { if (root.classList.contains('is-open')) close(); else open(); });
+  b.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  os.forEach(function (o, k) {
+    o.addEventListener('click', function () { pick(k); });
+    o.addEventListener('pointerenter', function () { if (root.classList.contains('is-open')) setAct(k); });
+  });
+  p.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setAct(act + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setAct(act - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); setAct(0); }
+    else if (e.key === 'End') { e.preventDefault(); setAct(os.length - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(act); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+    else if (e.key === 'Tab') close();
+  });
+  function outside(e) {
+    if (!root.isConnected) { document.removeEventListener('pointerdown', outside, true); return; }
+    if (root.classList.contains('is-open') && !w.contains(e.target)) close();
+  }
+  document.addEventListener('pointerdown', outside, true);
+})();
+</script>
+<p class="hero-stats" id="hero-stats">Tuyển tập 2022–2026</p>
+</div>
+
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var h1 = root.querySelector('h1');
+  var lines = [h1.getAttribute('data-l1'), h1.getAttribute('data-l2')], k = 0;
+  h1.setAttribute('aria-label', lines.join(' '));
+  lines.forEach(function (line, li) {
+    var ln = document.createElement('span');
+    ln.className = 'ln'; ln.setAttribute('aria-hidden', 'true');
+    var words = line.split(' ');
+    words.forEach(function (w, wi) {
+      var o = document.createElement('span');
+      o.className = 'u419-w' + (li === 1 && wi === words.length - 1 ? ' gr' : '');
+      var s = document.createElement('span');
+      s.textContent = w; s.style.setProperty('--i', k++);
+      o.appendChild(s); ln.appendChild(o);
+      if (wi < words.length - 1) ln.appendChild(document.createTextNode(' '));
+    });
+    if(li===1) ln.id='portfolio-name'; h1.appendChild(ln);
+  });
+})();
+</script>
   <figure class="hero-photo"><img src="images/khoa-avatar-2.jpg" alt="Chân dung Nguyễn Khoa" width="480" height="480"><figcaption>Nguyễn Khoa · 2026</figcaption></figure>
 </div>
 
@@ -655,7 +986,8 @@ html[data-theme=dark] #top .hero-actions a.btn.dark{background:#b3caa6;color:#17
   <div class="work-intro"><div><h2 class="rv">Dự án <mark>nổi bật</mark></h2>
   <p class="lead rv">Tác phẩm chọn lọc: video sản phẩm, bao bì và nhận diện thương hiệu.</p></div>
   <a class="section-link" href="#thu-vien">Xem tất cả dự án ↓</a></div>
-  <div class="featured" id="featured"></div>
+  <div class="featured u439" id="featured" aria-busy="true"><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<script>(()=>{const grid=document.currentScript.previousElementSibling;const observer=new MutationObserver(()=>{if(grid.querySelector('.featured-card')||document.getElementById('board')?.textContent.includes('Không tải được dữ liệu')){observer.disconnect();grid.querySelectorAll('.u439-sk').forEach(el=>el.remove());grid.setAttribute('aria-busy','false')}});observer.observe(grid,{childList:true});document.addEventListener('DOMContentLoaded',()=>observer.observe(document.getElementById('board'),{childList:true}),{once:true})})();</script>
   <div class="section-next"><a class="section-link" href="#hop-tac">Xem các đơn vị mình đã làm cùng ↓</a></div>
 </section>
 
@@ -677,6 +1009,24 @@ html[data-theme=dark] #top .hero-actions a.btn.dark{background:#b3caa6;color:#17
       <li><a href="#da-giuong-tu-dep-video"><strong>Giường Tủ Đẹp</strong><span>Video sản phẩm nội thất</span><span class="collab-arrow" aria-hidden="true">↗</span></a></li>
       <li><a href="#da-banner-acta"><strong>Cộng Đồng Sống Hạnh Phúc · ACTA</strong><span>Thiết kế ấn phẩm truyền thông · Thực tập</span><span class="collab-arrow" aria-hidden="true">↗</span></a></li>
     </ul>
+<div class="u421"><div class="u421-mq"><div class="u421-tr"></div></div><button type="button" aria-label="Tạm dừng dải thương hiệu">Ⅱ</button></div>
+<script>
+(()=>{
+const root=document.currentScript.previousElementSibling,mq=root.firstChild,tr=mq.firstChild,b=root.lastChild,rm=matchMedia('(prefers-reduced-motion: reduce)');
+const list=document.createElement('ul');list.setAttribute('aria-label','Thương hiệu đã hợp tác');
+const icons=['M5 6l4 6 4-6M2 9a7 7 0 1 0 14 0A7 7 0 1 0 2 9','M9 2.5 15 14H3zM9 14v2.5','M9 2 15 8l-6 8-6-8zM3 8h12M9 2v14','M2.5 9a6.5 6.5 0 1 0 13 0A6.5 6.5 0 1 0 2.5 9M13 4l2-2','M3.5 14.5C3.5 7 8 3.5 14.5 3.5 14.5 10 11 14.5 3.5 14.5zM3.5 14.5 10 8'];
+[...root.parentNode.querySelectorAll('.collab-list strong')].flatMap(el=>el.textContent.split(' · ')).forEach((name,i)=>{
+const li=document.createElement('li');li.className='u421-lg';li.innerHTML='<svg viewBox="0 0 18 18" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="'+icons[i%5]+'"/></svg>';li.append(name);list.append(li)});
+tr.append(list);
+let x=0,v=26,last=0,half=0,paused=false,hover=false,id;
+function fill(){half=list.offsetWidth;if(!half||rm.matches)return;while(tr.children.length<Math.ceil(mq.clientWidth/half)+1){let copy=list.cloneNode(true);copy.setAttribute('aria-hidden','true');tr.append(copy)}x%=half}
+function frame(now){if(rm.matches||!root.isConnected)return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;v+=((paused||hover?0:26)-v)*Math.min(1,dt*3.2);x-=v*dt;if(half&&x<=-half)x+=half;tr.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';id=requestAnimationFrame(frame)}
+function start(){cancelAnimationFrame(id);fill();if(!rm.matches)id=requestAnimationFrame(frame)}
+mq.onpointerenter=e=>hover=e.pointerType!=='touch';mq.onpointerleave=()=>hover=false;
+b.onclick=()=>{paused=!paused;b.textContent=paused?'▶':'Ⅱ';b.setAttribute('aria-label',paused?'Tiếp tục dải thương hiệu':'Tạm dừng dải thương hiệu')};
+rm.addEventListener('change',start);new ResizeObserver(fill).observe(mq);document.fonts.ready.then(fill);start()
+})();
+</script>
   </div>
 </section>
 
@@ -701,15 +1051,194 @@ html[data-theme=dark] #top .hero-actions a.btn.dark{background:#b3caa6;color:#17
   <div class="skills" id="skills"></div>
 </section>
 
+
+<div class="u424">
+  <h2>Câu hỏi thường gặp</h2><ul class="u424-ls">
+    <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>Khoa thiết kế những gì?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>Mình thiết kế nhận diện thương hiệu, bao bì, banner và hình ảnh truyền thông cho mạng xã hội.</p></div></div></li>
+    <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>Mình có thể xem video ở đâu?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>Bạn có thể xem mục “Xem trên YouTube” hoặc mở dự án Giường Tủ Đẹp trong thư viện.</p></div></div></li>
+    <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>Tìm dự án theo kỹ năng thế nào?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>Trong thư viện dự án, chọn nhóm thiết kế bạn quan tâm để lọc các sản phẩm tương ứng.</p></div></div></li>
+    <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>Liên hệ với Khoa bằng cách nào?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>Bạn có thể gửi email hoặc nhắn Zalo qua các nút ở cuối trang.</p></div></div></li>
+  </ul>
+</div>
+
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var its = Array.prototype.slice.call(root.querySelectorAll('.u424-it'));
+  var qs = its.map(function (it) { return it.querySelector('.u424-q'); });
+  var uid = 'u424-' + Math.random().toString(36).slice(2, 7);
+  its.forEach(function (it, i) {
+    var a = it.querySelector('.u424-a');
+    qs[i].id = uid + '-q' + i; a.id = uid + '-a' + i;
+    qs[i].setAttribute('aria-controls', a.id); a.setAttribute('aria-labelledby', qs[i].id);
+    a.inert = true;
+  });
+  function toggle(i) {
+    its.forEach(function (it, k) {
+      var v = k === i && !it.classList.contains('open');
+      it.classList.toggle('open', v);
+      qs[k].setAttribute('aria-expanded', String(v));
+      it.querySelector('.u424-a').inert = !v;
+    });
+  }
+  qs.forEach(function (q, i) {
+    q.addEventListener('click', function () { toggle(i); });
+    q.addEventListener('keydown', function (e) {
+      var n = qs.length, to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+      if (to === null) return;
+      e.preventDefault(); qs[(to + n) % n].focus();
+    });
+  });
+})();
+</script>
 <section id="lien-he" class="wrap contact">
   <div class="rv">
     <p class="kicker">Liên hệ</p>
-    <h2>Cùng làm<br>dự án nhé<span class="q">?</span></h2>
+    <div class="u425"><div class="u425-cd"><i class="b b1" aria-hidden="true"></i><i class="b b2" aria-hidden="true"></i><span class="u425-gl" aria-hidden="true"></span>
+<h2>Cùng làm dự án nhé?</h2><a class="u425-go" href="mailto:khnsz878@gmail.com">Gửi email cho Khoa<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></a></div></div>
+<script>(()=>{const cd=document.currentScript.previousElementSibling.firstChild;
+cd.onpointermove=e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=cd.getBoundingClientRect();cd.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');cd.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')};
+document.addEventListener('DOMContentLoaded',()=>{const mail=document.getElementById('mail'),sync=()=>cd.querySelector('a').href=mail.href;sync();new MutationObserver(sync).observe(mail,{attributes:true,attributeFilter:['href']})})})();</script>
     <p class="lead">Nếu bạn cần một graphic designer hoặc video editor, nhắn mình qua Zalo, email hoặc xem thêm trên Behance.</p>
   </div>
   <div class="note y mailnote rv"><span class="pin"></span><span class="hand" style="font-size:1.2rem">Gửi email cho mình</span><a class="mail" id="mail" href="mailto:khnsz878@gmail.com">khnsz878@gmail.com</a>
     <span class="cta-row"><a class="btn dark" href="https://zalo.me/0972141646" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo 0972 141 646">Zalo · 0972 141 646 ↗</a><a class="btn dark" id="be" href="https://www.behance.net/khoangy2" target="_blank" rel="noopener noreferrer">Behance ↗</a></span></div>
 </section>
+
+<div class="u478" data-url="https://khoa878-wq.github.io/">
+  <section class="u478-c">
+    <div class="u478-q"><span class="u478-br" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="u478-sc" aria-hidden="true"><i></i></span></div>
+    <p class="u478-u"></p>
+    <button type="button" class="u478-cp"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1"/></svg>Sao chép liên kết</span><span aria-hidden="true"><svg class="ck" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Đã sao chép</span></button>
+  </section>
+  <p class="u478-live" role="status"></p>
+</div>
+
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var url = root.dataset.url, box = root.querySelector('.u478-q'), cp = root.querySelector('.u478-cp'), live = root.querySelector('.u478-live');
+  root.querySelector('.u478-u').textContent = url.replace(/^https?:\/\//, '');
+
+  var EC = [null, [10, 1, 16], [16, 1, 28], [26, 1, 44], [18, 2, 32], [24, 2, 43], [16, 4, 27]];
+  var AL = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]];
+  function mul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; }
+  function rsDiv(n) {
+    var r = []; for (var i = 0; i < n - 1; i++) r.push(0); r.push(1);
+    var g = 1;
+    for (i = 0; i < n; i++) { for (var j = 0; j < r.length; j++) { r[j] = mul(r[j], g); if (j + 1 < r.length) r[j] ^= r[j + 1]; } g = mul(g, 2); }
+    return r;
+  }
+  function rsRem(data, div) {
+    var r = div.map(function () { return 0; });
+    data.forEach(function (b) { var f = b ^ r.shift(); r.push(0); div.forEach(function (c, i) { r[i] ^= mul(c, f); }); });
+    return r;
+  }
+  function qr(text) {
+    var bytes = [].slice.call(new TextEncoder().encode(text)), v = 1;
+    while (v < 6 && 12 + bytes.length * 8 > EC[v][1] * EC[v][2] * 8) v++;
+    var ecn = EC[v][0], nb = EC[v][1], dpb = EC[v][2], cap = nb * dpb * 8;
+    var bits = [];
+    function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    put(4, 4); put(bytes.length, 8); bytes.forEach(function (b) { put(b, 8); });
+    put(0, Math.min(4, cap - bits.length));
+    while (bits.length % 8) bits.push(0);
+    for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    var data = []; for (var i = 0; i < bits.length; i += 8) { var b = 0; for (var k = 0; k < 8; k++) b = b << 1 | bits[i + k]; data.push(b); }
+    var div = rsDiv(ecn), blocks = [], ecs = [];
+    for (i = 0; i < nb; i++) { var blk = data.slice(i * dpb, (i + 1) * dpb); blocks.push(blk); ecs.push(rsRem(blk, div)); }
+    var all = [];
+    for (i = 0; i < dpb; i++) blocks.forEach(function (bk) { all.push(bk[i]); });
+    for (i = 0; i < ecn; i++) ecs.forEach(function (e) { all.push(e[i]); });
+    var n = 17 + 4 * v, M = [], F = [];
+    for (i = 0; i < n; i++) { M.push(new Array(n).fill(false)); F.push(new Array(n).fill(false)); }
+    function set(x, y, d) { M[y][x] = d; F[y][x] = true; }
+    for (i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    [[3, 3], [n - 4, 3], [3, n - 4]].forEach(function (c) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var x = c[0] + dx, y = c[1] + dy, d = Math.max(Math.abs(dx), Math.abs(dy));
+        if (x >= 0 && x < n && y >= 0 && y < n) set(x, y, d !== 2 && d !== 4);
+      }
+    });
+    var al = AL[v], last = al.length - 1;
+    al.forEach(function (ax, ii) { al.forEach(function (ay, jj) {
+      if ((ii === 0 && jj === 0) || (ii === 0 && jj === last) || (ii === last && jj === 0)) return;
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }); });
+    function format(mask) {
+      var d = (0 << 3) | mask, r = d;
+      for (var i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      var fb = ((d << 10) | r) ^ 0x5412, bit = function (i) { return ((fb >>> i) & 1) === 1; };
+      for (i = 0; i <= 5; i++) set(8, i, bit(i));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+      for (i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i));
+      for (i = 8; i < 15; i++) set(8, n - 15 + i, bit(i));
+      set(8, n - 8, true);
+    }
+    format(0);
+    var bi = 0, total = all.length * 8;
+    for (var right = n - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < n; vert++) for (var j = 0; j < 2; j++) {
+        var x = right - j, up = ((right + 1) & 2) === 0, y = up ? n - 1 - vert : vert;
+        if (!F[y][x] && bi < total) { M[y][x] = ((all[bi >>> 3] >>> (7 - (bi & 7))) & 1) === 1; bi++; }
+      }
+    }
+    var MASKS = [
+      function (x, y) { return (x + y) % 2 === 0; }, function (x, y) { return y % 2 === 0; },
+      function (x) { return x % 3 === 0; }, function (x, y) { return (x + y) % 3 === 0; },
+      function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; }, function (x, y) { return x * y % 2 + x * y % 3 === 0; },
+      function (x, y) { return (x * y % 2 + x * y % 3) % 2 === 0; }, function (x, y) { return ((x + y) % 2 + x * y % 3) % 2 === 0; }
+    ];
+    function apply(m) { for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!F[y][x] && MASKS[m](x, y)) M[y][x] = !M[y][x]; }
+    function penalty() {
+      var p = 0, dark = 0, y, x, lines = [];
+      for (y = 0; y < n; y++) { var row = '', col = ''; for (x = 0; x < n; x++) { row += M[y][x] ? 1 : 0; col += M[x][y] ? 1 : 0; if (M[y][x]) dark++; } lines.push(row, col); }
+      lines.forEach(function (s) {
+        (s.match(/0{5,}|1{5,}/g) || []).forEach(function (r) { p += r.length - 2; });
+        p += 40 * ((s.match(/(?=10111010000|00001011101)/g) || []).length);
+      });
+      for (y = 0; y < n - 1; y++) for (x = 0; x < n - 1; x++) { var c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+      return p + 10 * Math.floor(Math.abs(dark * 20 / (n * n) - 10));
+    }
+    var best = 0, bestP = Infinity;
+    for (var m = 0; m < 8; m++) { apply(m); format(m); var sc = penalty(); if (sc < bestP) { bestP = sc; best = m; } apply(m); }
+    apply(best); format(best);
+    return { n: n, M: M, F: F };
+  }
+
+  var Q = qr(url), n = Q.n, pad = 3, W = n + pad * 2, d = '';
+  function inFinder(x, y) { return (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7); }
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (Q.M[y][x] && !inFinder(x, y)) d += 'M' + (x + pad + 0.06) + ' ' + (y + pad + 0.06) + 'h.88v.88h-.88z';
+  var eyes = '';
+  [[0, 0], [n - 7, 0], [0, n - 7]].forEach(function (c) {
+    var X = c[0] + pad, Y = c[1] + pad;
+    eyes += '<rect class="f" x="' + (X + 0.5) + '" y="' + (Y + 0.5) + '" width="6" height="6" rx="1.7" stroke-width="1"/>' +
+      '<rect class="e" x="' + (X + 2) + '" y="' + (Y + 2) + '" width="3" height="3" rx=".9"/>';
+  });
+  var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + W);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Mã QR portfolio ' + url);
+  svg.setAttribute('shape-rendering', 'geometricPrecision');
+  svg.innerHTML = '<path class="m" d="' + d + '"/>' + eyes;
+  box.insertBefore(svg, box.firstChild);
+
+  var t1 = 0;
+  cp.addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(url); } catch { live.textContent='Hãy sao chép địa chỉ hiển thị bên dưới mã QR.';root.querySelector('.u478-u').textContent=url;return; }
+    cp.classList.remove('is-ok'); void cp.offsetWidth; cp.classList.add('is-ok');
+    live.textContent = 'Đã sao chép liên kết';
+    clearTimeout(t1);
+    t1 = setTimeout(function () { if (root.isConnected) { cp.classList.remove('is-ok'); live.textContent = ''; } }, 2200);
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); root.classList.add('is-in'); } }, { threshold: .4 });
+    io.observe(root);
+  } else root.classList.add('is-in');
+})();
+</script>
 </main>
 <section id="case" class="wrap" aria-live="polite"></section>
 <footer><div class="wrap"><span>© 2026 Nguyễn Khoa</span><a href="#top">Lên đầu trang ↑</a></div></footer>

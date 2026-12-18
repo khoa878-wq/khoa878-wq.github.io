@@ -297,6 +297,51 @@ main section[id] { scroll-margin-top:90px; }
 .collab-list span { font-size:.94rem; color:#354561; }
 .collab-list .collab-arrow { position:absolute; right:12px; top:13px; color:#254a8c; font-weight:800; }
 @media(max-width:700px) { .collab-list { grid-template-columns:1fr; } }
+
+body{background-image:none}
+body>header .brand,.hero .kicker{font-family:inherit;font-weight:800}
+body>header .btn,.hero .btn{box-shadow:none;border-radius:99px}
+.hero h1{font-size:clamp(2.7rem,8.7vw,7.6rem);letter-spacing:-.07em}
+.hero-photo{padding:0;background:#191e16;box-shadow:none;transform:none;color:var(--ink)}
+.hero-photo img{aspect-ratio:1;object-fit:cover}
+main #du-an{width:100%;margin:0;padding:clamp(38px,7vw,85px) max(16px,calc((100% - 1160px) / 2));background:#f6f4ec;color:#171c13}
+#du-an .rv{opacity:1;transform:none;transition:none}
+#du-an .kicker{color:#315829;font-family:inherit;font-weight:800;font-size:.9rem}
+#du-an .kicker::before{background:currentColor}
+#du-an h2 mark{color:inherit}
+#du-an .lead{color:#454b3e}
+.featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,50px);margin-top:28px}
+.featured-card,.featured-card:hover{background:transparent;border:0;border-radius:0;box-shadow:none}
+.featured-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,50px)}
+.featured-visual{background:#eae7dd;border-radius:3px;overflow:hidden}
+.featured-card img{aspect-ratio:16/10;object-fit:contain;background:transparent}
+.featured-info{padding:14px 0 0;border-bottom:1px solid #c8c9bb}
+.featured-card:first-child .featured-info{padding:0}
+.featured-info h3{font-size:clamp(1.38rem,3.15vw,2.55rem);color:#171c13;letter-spacing:-.035em}
+.featured-info small{color:#315829}
+.featured-actions a{color:#173b21}
+.all-work-title{border-top:1px solid #c9cbbd;padding-top:25px;margin-top:50px}
+#du-an .filters button{border-color:#aeb2a2;color:#263322;background:#fff;box-shadow:none;min-height:44px}
+#du-an .filters button[aria-pressed="true"]{background:#233923;border-color:#233923;color:#fff}
+#du-an .board{gap:32px 24px;margin-top:25px}
+#du-an .card,#du-an .card:hover,#du-an .card:focus-visible{background:transparent;box-shadow:none;padding:0 0 12px;border-bottom:1px solid #d4d3c8;transform:none}
+#du-an .card .pin,#du-an .card .tape{display:none}
+#du-an .card .img{background:#e8e5db;border-radius:3px}
+#du-an .card img{object-fit:contain}
+#du-an .card:hover img{transform:none}
+#du-an .card strong{font-family:inherit;font-weight:800;font-size:1.12rem;line-height:1.3}
+#du-an .card small{font-size:.87rem}
+.collab-panel{color:var(--ink);border-color:#46533d;background:#191e17}
+.collab-panel .kicker,.collab-lead{color:#d9e5ce}
+.collab-list a{background:#242c20;color:#f6f4ec;border-color:#53644d}
+.collab-list a:hover{border-color:var(--lime);background:#30392a}
+.collab-list span{color:#e1ead9}
+.collab-list .collab-arrow{color:var(--lime)}
+.about .photo{transform:none;box-shadow:none}
+.about .photo>.pin,.mailnote>.pin{display:none}
+.slip{-webkit-mask:none;mask:none;box-shadow:none;border-radius:4px}
+.skill:nth-child(n),.note.mailnote{transform:none;box-shadow:none;border-radius:4px}
+@media(max-width:700px){.featured{grid-template-columns:1fr;gap:25px}.featured-card:first-child{display:flex;align-items:stretch;gap:0}.featured-card:first-child .featured-info{padding-top:14px}}
 </style>
 </head>
 <body>
@@ -315,15 +360,13 @@ main section[id] { scroll-margin-top:90px; }
     <div class="hero-actions"><a class="btn dark" href="#du-an">Xem dự án nổi bật ↓</a><a class="btn" href="#lien-he">Liên hệ</a></div>
     <p class="hero-stats" id="hero-stats">Tuyển tập 2022–2026</p>
   </div>
-  <figure class="hero-photo"><span class="tape" aria-hidden="true"></span><img src="images/khoa-avatar-2.jpg" alt="Chân dung Nguyễn Khoa" width="480" height="480"><figcaption>Nguyễn Khoa · 2026</figcaption></figure>
+  <figure class="hero-photo"><img src="images/khoa-avatar-2.jpg" alt="Chân dung Nguyễn Khoa" width="480" height="480"><figcaption>Nguyễn Khoa · 2026</figcaption></figure>
 </div>
-<div class="ribbon" aria-hidden="true"><div class="track" id="r1"></div></div>
-<div class="ribbon lite" aria-hidden="true"><div class="track" id="r2"></div></div>
 
 <section id="du-an" class="wrap">
   <p class="kicker rv">Tuyển tập 2022 — 2026</p>
   <h2 class="rv">Dự án <mark>nổi bật</mark></h2>
-  <p class="lead rv">Ba dự án tiêu biểu về bao bì, nhận diện và video. Chọn một dự án để xem hình ảnh và phần việc mình đảm nhận.</p>
+  <p class="lead rv">Ba dự án để xem cách mình làm bao bì, nhận diện thương hiệu và video sản phẩm.</p>
   <div class="featured" id="featured"></div>
   <h3 class="all-work-title">Tất cả dự án</h3>
   <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
@@ -393,12 +436,6 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   $('hero-stats').textContent = `${P.length} dự án · ${total} thiết kế` + (clips ? ` · ${clips} video` : '');
   $('groups').append(...C.groups.slice(1).map(g => el('span', '', g)));
   $('stats').append(...[[P.length, 'dự án'], [total, 'thiết kế'], ...(clips ? [[clips, 'video sản phẩm']] : []), [C.experience.length, 'nơi đã làm']].map(([b, s]) => { const d = el('div'); d.append(el('b', '', b), el('small', '', s)); return d; }));
-
-  // băng chạy: hạng mục thật của các dự án
-  const words = [...new Set(P.flatMap(p => p.scope || []))].slice(0, 10).map(w => w.toUpperCase());
-  const fillTrack = (t, list, sep) => { const h = list.map(w => `<span>${w}</span><span><i>${sep}</i></span>`).join(''); t.innerHTML = h + h; };
-  fillTrack($('r1'), words, '✦');
-  fillTrack($('r2'), ['Photoshop', 'Illustrator', 'CapCut PC', 'Premiere Pro', 'After Effects', 'Cinema 4D', 'Maya', 'Canva'], '·');
 
   const featured = [
     ['vicci-bao-bi', 'Bao bì thực phẩm', 'Thiết kế bao bì cho các dòng sản phẩm VICCI.', 'work/vicci-bao-bi/02.jpg'],

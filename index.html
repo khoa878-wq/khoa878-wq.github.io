@@ -932,7 +932,7 @@ body > header .header-language .u448-p{width:188px;top:50px;right:0;bottom:auto;
 <body>
 <header class="u412"><div class="wrap bar">
   <a class="brand" href="#top">Nguyễn Khoa<small>PORTFOLIO</small></a>
-  <nav id="sections" aria-label="Điều hướng chính"><div><a style="--i:0" href="#du-an">Dự án</a><a style="--i:1" href="#thu-vien">Thư viện</a><a style="--i:2" href="#gioi-thieu">Giới thiệu</a><a style="--i:3" href="#expertise">Năng lực</a><a style="--i:4" href="#kinh-nghiem">Kinh nghiệm</a><a class="small-contact" style="--i:5" href="#lien-he">Liên hệ</a></div></nav>
+  <nav id="sections" aria-label="Điều hướng chính"><div><a style="--i:0" href="#du-an">Dự án</a><a style="--i:1" href="#thu-vien">Thư viện</a><a style="--i:2" href="#gioi-thieu">Giới thiệu</a><a style="--i:3" href="#kinh-nghiem">Kinh nghiệm</a><a style="--i:4" href="#expertise">Năng lực</a><a class="small-contact" style="--i:5" href="#lien-he">Liên hệ</a></div></nav>
   <div class="top-actions">
     <a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a>
     <div class="u448 header-language" id="header-language">
@@ -962,7 +962,7 @@ body > header .header-language .u448-p{width:188px;top:50px;right:0;bottom:auto;
   <div class="hero-copy u419"><p class="folio-edition">Portfolio &nbsp; / &nbsp; 2022 — 2026</p>
   <a class="u419-pill u419-rise" href="#kinh-nghiem" style="--d:.05s"><b>TP.HCM</b><span>Graphic Designer</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 6.5 5l-3 3"/></svg></a>
   <h1 data-l1="Nguyễn" data-l2="Khoa"></h1>
-  <p class="u419-sub u419-rise" style="--d:.55s">Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.</p>
+  <p class="u419-sub u419-rise" style="--d:.55s">Mình thiết kế nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn.</p>
   <div class="u419-ctas u419-rise" style="--d:.66s">
     <a class="u419-p" href="#du-an">Xem dự án nổi bật<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></a>
     <a class="u419-s" href="#gioi-thieu"><i aria-hidden="true"><svg viewBox="0 0 8 8"><path d="M2 1.2v5.6L6.8 4z"/></svg></i>Về mình</a>
@@ -999,8 +999,8 @@ body > header .header-language .u448-p{width:188px;top:50px;right:0;bottom:auto;
     cur = k;
 const copy=document.querySelector('#top .hero-copy.u419'),h=copy.querySelector('h1');
 const [,,sub,work,about]=[
-['Mình','là','Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.','Xem dự án nổi bật','Về mình'],
-['I’m','','Brand identity, packaging, visual communication and short videos.','Featured work','About me']][k];
+['Mình','là','Mình thiết kế nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn.','Xem dự án nổi bật','Về mình'],
+['I’m','','I design brand identities, packaging, marketing visuals and short-form videos.','Featured work','About me']][k];
 h.setAttribute('aria-label','Nguyễn Khoa');
 copy.querySelector('.u419-sub').textContent=sub;
 copy.querySelector('.u419-p').firstChild.nodeValue=work;copy.querySelector('.u419-s').lastChild.nodeValue=about;
@@ -1074,8 +1074,34 @@ copy.querySelector('.u419-p').firstChild.nodeValue=work;copy.querySelector('.u41
   <a class="section-link" href="#thu-vien">Xem tất cả dự án ↓</a></div>
   <div class="featured u439" id="featured" aria-busy="true"><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <script>(()=>{const grid=document.currentScript.previousElementSibling;const observer=new MutationObserver(()=>{if(grid.querySelector('.featured-card')||document.getElementById('board')?.textContent.includes('Không tải được dữ liệu')){observer.disconnect();grid.querySelectorAll('.u439-sk').forEach(el=>el.remove());grid.setAttribute('aria-busy','false')}});observer.observe(grid,{childList:true});document.addEventListener('DOMContentLoaded',()=>observer.observe(document.getElementById('board'),{childList:true}),{once:true})})();</script>
-  <div class="section-next"><a class="section-link" href="#video-youtube">Xem video dự án ↓</a></div>
+  <div class="section-next"><a class="section-link" href="#gioi-thieu">Xem thêm về mình ↓</a></div>
 </section>
+
+<section id="gioi-thieu" class="wrap about">
+  <figure class="photo rv"><span class="pin"></span><img src="images/khoa.jpg" alt="Nguyễn Khoa tại nơi làm việc" width="1000" height="1256" loading="lazy"><span>ở chỗ làm, 2026</span></figure>
+  <div class="rv">
+    <p class="kicker">Giới thiệu</p>
+    <h2>Một chút<br>về <mark>mình.</mark></h2>
+    <p class="about-role">Cách mình làm việc</p>
+    <p class="lead" id="intro">Khi nhận một dự án, mình bắt đầu bằng hai câu hỏi: người xem cần hiểu điều gì trước, và tác phẩm sẽ xuất hiện ở đâu? Từ đó, mình chọn cách trình bày phù hợp và làm các phiên bản cần thiết cho từng kênh.</p>
+    <dl class="about-details">
+      <div><dt>Địa điểm</dt><dd>TP.HCM, Việt Nam</dd></div>
+      <div><dt>Học vấn</dt><dd>Cao đẳng FPT Polytechnic · Graphic Design · 2024–2026</dd></div>
+    </dl>
+    
+    <div class="about-actions"><a class="btn dark" href="#lien-he">Liên hệ với mình</a><a class="section-link" href="#kinh-nghiem">Xem kinh nghiệm ↓</a></div>
+  </div>
+</section>
+
+<section id="kinh-nghiem" class="wrap">
+  <p class="kicker rv">Hành trình &amp; dự án</p>
+  <h2 class="rv">Dấu mốc <mark>công việc.</mark></h2>
+  <div class="exp" id="exp"></div>
+  <div class="section-next"><a class="section-link" href="#expertise">Xem năng lực ↓</a></div>
+</section>
+
+<section class="wrap" id="expertise"><p class="kicker">Năng lực chuyên môn</p><h2>Mình làm <mark>gì?</mark></h2>
+<div class="practice"><a href="#da-tra-hoa-lanh"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 3l7 16ZM3 15h18"/></svg>01</div><h3>Nhận diện thương hiệu</h3><p>Từ logo, kiểu chữ đến màu sắc và ứng dụng trên bộ sản phẩm trà.</p><strong>Trà Hoa Lành <span aria-hidden="true">↗</span></strong></a><a href="#da-vicci-bao-bi"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5"/></svg>02</div><h3>Thiết kế bao bì</h3><p>Sắp xếp hình ảnh, tên sản phẩm và thông tin trên từng mặt bao bì.</p><strong>VICCI <span aria-hidden="true">↗</span></strong></a><a href="#da-wan2care-worldcup"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg>03</div><h3>Thiết kế chiến dịch</h3><p>Phát triển hình ảnh chủ đạo và triển khai thành chuỗi bài đăng mạng xã hội.</p><strong>Wan2Care <span aria-hidden="true">↗</span></strong></a><a href="#da-giuong-tu-dep-video"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>04</div><h3>Sản xuất video</h3><p>Lên ý tưởng, quay tại cửa hàng và nhà khách, dựng video dọc và ngang.</p><strong>Giường Tủ Đẹp <span aria-hidden="true">↗</span></strong></a></div></section>
 
 <section id="video-youtube" class="wrap video-shelf" aria-labelledby="youtube-title">
   <p class="kicker">Video sản phẩm</p>
@@ -1125,30 +1151,6 @@ rm.addEventListener('change',start);new ResizeObserver(fill).observe(mq);documen
 })();
 </script>
   </div>
-</section>
-
-<section id="gioi-thieu" class="wrap about">
-  <figure class="photo rv"><span class="pin"></span><img src="images/khoa.jpg" alt="Nguyễn Khoa tại nơi làm việc" width="1000" height="1256" loading="lazy"><span>ở chỗ làm, 2026</span></figure>
-  <div class="rv">
-    <p class="kicker">Giới thiệu</p>
-    <h2>Một chút<br>về <mark>mình.</mark></h2>
-    <p class="about-role">Graphic Designer · TP.HCM</p>
-    <p class="lead" id="intro">Mình thiết kế nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn cho mạng xã hội.</p>
-    <dl class="about-details">
-      <div><dt>Trọng tâm</dt><dd>Nhận diện · Bao bì · Nội dung hình ảnh</dd></div>
-      <div><dt>Học vấn</dt><dd>Cao đẳng FPT Polytechnic · Graphic Design · 2024–2026</dd></div>
-    </dl>
-    
-    <div class="about-actions"><a class="btn dark" href="#lien-he">Liên hệ với mình</a><a class="section-link" href="#expertise">Xem năng lực ↓</a></div>
-  </div>
-</section>
-
-<section class="wrap" id="expertise"><p class="kicker">Năng lực chuyên môn</p><h2>Mình làm <mark>gì?</mark></h2>
-<div class="practice"><a href="#da-tra-hoa-lanh"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 3l7 16ZM3 15h18"/></svg>01</div><h3>Nhận diện thương hiệu</h3><p>Từ logo, kiểu chữ đến màu sắc và ứng dụng trên bộ sản phẩm trà.</p><strong>Trà Hoa Lành <span aria-hidden="true">↗</span></strong></a><a href="#da-vicci-bao-bi"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5"/></svg>02</div><h3>Thiết kế bao bì</h3><p>Sắp xếp hình ảnh, tên sản phẩm và thông tin trên từng mặt bao bì.</p><strong>VICCI <span aria-hidden="true">↗</span></strong></a><a href="#da-wan2care-worldcup"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg>03</div><h3>Thiết kế chiến dịch</h3><p>Phát triển hình ảnh chủ đạo và triển khai thành chuỗi bài đăng mạng xã hội.</p><strong>Wan2Care <span aria-hidden="true">↗</span></strong></a><a href="#da-giuong-tu-dep-video"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>04</div><h3>Sản xuất video</h3><p>Lên ý tưởng, quay tại cửa hàng và nhà khách, dựng video dọc và ngang.</p><strong>Giường Tủ Đẹp <span aria-hidden="true">↗</span></strong></a></div></section>
-<section id="kinh-nghiem" class="wrap">
-  <p class="kicker rv">Hành trình &amp; dự án</p>
-  <h2 class="rv">Dấu mốc <mark>công việc.</mark></h2>
-  <a class="section-link" href="#du-an">Đi đến dự án nổi bật ↓</a> &nbsp; <a class="section-link" href="#hop-tac">Đã hợp tác cùng ↓</a><div class="exp" id="exp"></div>
 </section>
 
 <section id="so-lieu"><div class="wrap"><p class="kicker">Số liệu</p><h2>Portfolio qua <mark>con số.</mark></h2><div class="stats" id="stats"></div></div></section>

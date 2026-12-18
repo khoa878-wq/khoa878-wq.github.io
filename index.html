@@ -816,11 +816,102 @@ html[data-theme=dark] #top .hero-actions a.btn.dark{background:#b3caa6;color:#17
 #top .u478 .u478-c{padding:16px;margin:0}
 .u478 .u478-live{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.u419 a:hover,.u419 a:hover svg,.u419 a:hover i,.u478 button:hover,.u448 button:active{transition:none!important}.u419 a:hover,.u419 a:hover svg,.u419 a:hover i{transform:none}}
-</style></head>
+</style><style id="studio">
+html body>header.u412{inset:12px max(3%,calc((100% - 1320px)/2)) auto;border-radius:14px}
+.u412 .bar nav{gap:clamp(10px,1.35vw,22px)}
+.u412 .bar nav small{color:#bed5b2;font-size:10px;vertical-align:super}
+.u412 .bar .small-contact{display:none}
+#top .hero{grid-template-columns:54% 41%;gap:5%;padding:112px max(6%,calc((100% - 1200px)/2)) 65px;min-height:min(92svh,900px);background:var(--paper)}
+#top .hero-copy{grid-column:1;align-items:flex-start;text-align:left}
+#top .hero-photo{grid-column:2;width:100%;border-radius:48% 48% 18px 18px;transform:rotateY(-4deg);align-self:center}
+#top .hero-photo:before{transform:translate3d(10px,10px,-20px)}
+.folio-edition,#top .kicker,#case .kicker{font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:var(--green)}
+.folio-edition{margin-bottom:14px}
+#top .hero .u419 h1{font-size:clamp(64px,8.35vw,122px);text-transform:uppercase;letter-spacing:-.07em;text-align:left;line-height:1.06;margin:20px 0 8px;font-weight:900}
+#top .u419-w{padding:.24em .05em .12em;margin:-.24em -.05em -.12em}
+#top .u419 .ln{white-space:nowrap}
+#top .u419-sub{max-width:41ch;line-height:1.65;font-size:clamp(16px,1.35vw,20px)}
+#top .u419 .u448{width:auto}
+#top .u448 .u448-w{width:165px}
+#top .u448 .u448-p{width:212px}
+#top .hero-stats{letter-spacing:.01em}
+.folio-band{overflow:hidden;background:#233c36;color:#dbead4;padding:17px 0;border-block:1px solid #618072;font-weight:750;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(13px,1.2vw,18px)}
+.folio-band div{display:flex;width:max-content;white-space:pre;word-spacing:.4em}
+@media(prefers-reduced-motion:no-preference){.folio-band div{animation:studioFlow 46s linear infinite}.folio-band:hover div{animation-play-state:paused}}
+@keyframes studioFlow{to{transform:translateX(-33.33333%)}}
+#top>section:not(#so-lieu),#top #toolkit{border-top:1px solid var(--line)}
+#top>section{padding-block:clamp(54px,7vw,104px);scroll-margin-top:65px}
+#top #toolkit{border:0}
+#top>section h2:not(.u425-cd h2),body.viewing #case h1{font-size:clamp(38px,5.4vw,82px);line-height:1.1;letter-spacing:-.065em;font-weight:850;text-wrap:balance;margin:14px 0 24px}
+#top .about .photo{max-width:400px;justify-self:center;overflow:hidden;padding:0}
+#top .about .photo img{width:100%;max-height:480px;object-fit:cover}
+#top .about .photo span:last-child{display:block;padding:12px;font:inherit;font-size:13px}
+.practice,#quy-trinh ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:36px 0 0;padding:0;list-style:none}
+.practice a{padding:clamp(18px,2vw,30px);display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;transition:background .3s,transform .3s}
+.practice a:is(:hover,:focus-visible){background:var(--wash);transform:translateY(-4px)}
+.practice a>div,.practice strong{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--green)}
+.practice svg{height:34px;width:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.practice h3,#quy-trinh h3{font-size:clamp(21px,1.9vw,28px);line-height:1.25;letter-spacing:-.04em;margin:40px 0 12px}
+.practice p,#quy-trinh p:not(.kicker){font-size:15px;line-height:1.7;color:var(--muted);margin-bottom:24px}
+.practice strong{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.practice strong span{font-size:21px}
+#top #kinh-nghiem .exp{margin-left:8px;padding-left:clamp(24px,4vw,64px);border-left:1px solid var(--green)}
+#top #kinh-nghiem .experience-row:nth-child(n){position:relative;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent!important;padding:30px 0;overflow:visible;mask:none}
+#top #exp .experience-row:before{content:"";position:absolute;inset:36px auto auto calc(-1 * clamp(24px,4vw,64px) - 7px);width:13px;height:13px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px var(--paper)}
+#top #exp h3{font-size:clamp(22px,2.25vw,34px);letter-spacing:-.04em}
+#top #exp p{line-height:1.75;max-width:75ch;font-weight:500}
+#top #exp time,#top #exp .role{color:var(--green);font-weight:750}
+#top #du-an .featured-card,#top #thu-vien .card{background:transparent!important;border:0;box-shadow:none;border-radius:0}
+#top .featured-visual,#top .board .card .img,#case .case-banner{border-radius:16px;overflow:hidden;background:var(--wash)}
+#top #du-an .featured-info{padding:20px 4px}
+#top .featured-visual img,#top .card img{transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#top #du-an .featured-card:hover img,#top #thu-vien .card:hover img{transform:scale(1.035)}}
+#top #so-lieu{background:#233c36;color:#f1f6ed;margin-top:35px}
+#top #so-lieu :is(mark,.kicker,small){color:#c1dab6}
+#top #so-lieu h2,#top #stats b{color:#f1f6ed}
+#top #stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:50px}
+#top #stats div{border:0;border-top:1px solid #b3caa680;padding:24px 0 0}
+#top #stats b{font-size:clamp(52px,7vw,100px);letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+#top #stats small{display:block;font-size:16px;margin-top:12px}
+#quy-trinh li{padding:20px 14px 0 0;border-top:2px solid var(--green)}
+#quy-trinh li span{font-size:30px;color:var(--green);letter-spacing:-.05em;font-weight:750}
+#quy-trinh h3{margin-top:20px}
+.appmarks{display:flex;flex-wrap:wrap;gap:18px 28px;margin:32px 0}
+.appmarks span{display:flex;align-items:center;gap:9px;font-size:14px}
+.appmarks b{display:grid;place-items:center;width:43px;height:43px;background:var(--ink);color:var(--paper);border-radius:12px;font-size:18px;letter-spacing:-.05em}
+#top #skills{gap:14px}
+#top #skills .skill{padding:24px}
+#top .u424 h2{letter-spacing:-.04em;font-size:clamp(30px,4vw,54px);text-align:center}
+#top #lien-he{padding-bottom:36px}
+#top .u478{padding-bottom:30px}
+#case .case-banner{margin-block:32px}
+@media(max-width:1100px){.u412 .bar nav small{display:none}}
+@media(max-width:980px){
+.u412 .bar nav small{display:inline}
+.u412 .bar .small-contact{display:block}
+.practice,#quy-trinh ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+#top .hero .u419 h1{font-size:8.6vw}
+}
+@media(max-width:720px){
+#top .hero{padding:90px 6% 42px;gap:32px;min-height:0}
+#top .hero-photo{width:min(58vw,260px);order:0}
+#top .hero-copy{align-items:center;text-align:center}
+#top .hero .u419 h1{text-align:center;font-size:clamp(48px,15.2vw,88px);line-height:1.09}
+#top .u448 .u448-p{left:50%;margin-left:-106px}
+#top #stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+#top #stats small{font-size:14px}
+#top .about .photo{width:min(100%,320px)}
+#top #skills{grid-template-columns:1fr}
+#top .featured-card:first-child{display:flex;flex-direction:column;align-items:stretch}
+}
+@media(max-width:560px){.practice,#quy-trinh ol{grid-template-columns:1fr}.practice h3{margin-top:16px}.practice p{margin-bottom:16px}.appmarks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 8px}.appmarks span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#top .practice a,#top .card,#top .featured-card{transform:none!important}}
+</style>
+</head>
 <body>
 <header class="u412"><div class="wrap bar">
   <a class="brand" href="#top">Nguyễn Khoa<small>PORTFOLIO</small></a>
-  <nav id="sections" aria-label="Điều hướng chính"><div><a style="--i:0" href="#gioi-thieu">Giới thiệu</a><a style="--i:1" href="#kinh-nghiem">Kinh nghiệm</a><a style="--i:2" href="#du-an">Dự án</a><a style="--i:3" href="#hop-tac">Hợp tác</a><a style="--i:4" href="#ky-nang">Kỹ năng</a></div></nav>
+  <nav id="sections" aria-label="Điều hướng chính"><div><a style="--i:0" href="#gioi-thieu"><small>01</small> Giới thiệu</a><a style="--i:1" href="#expertise"><small>02</small> Năng lực</a><a style="--i:2" href="#kinh-nghiem"><small>03</small> Hành trình</a><a style="--i:3" href="#so-lieu"><small>04</small> Số liệu</a><a style="--i:4" href="#quy-trinh"><small>05</small> Quy trình</a><a style="--i:5" href="#ky-nang"><small>06</small> Công cụ</a><a class="small-contact" style="--i:6" href="#lien-he">Liên hệ</a></div></nav>
   <div class="top-actions">
     <a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a>
     <button class="btn theme-toggle" id="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
@@ -833,9 +924,9 @@ html[data-theme=dark] #top .hero-actions a.btn.dark{background:#b3caa6;color:#17
 
 <main id="top">
 <div class="hero wrap">
-  <div class="hero-copy u419">
+  <div class="hero-copy u419"><p class="folio-edition">Portfolio &nbsp; / &nbsp; 2022 — 2026</p>
   <a class="u419-pill u419-rise" href="#kinh-nghiem" style="--d:.05s"><b>TP.HCM</b><span>Graphic Designer</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 6.5 5l-3 3"/></svg></a>
-  <h1 data-l1="Mình là" data-l2="Nguyễn Khoa"></h1>
+  <h1 data-l1="Nguyễn" data-l2="Khoa"></h1>
   <p class="u419-sub u419-rise" style="--d:.55s">Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.</p>
   <div class="u419-ctas u419-rise" style="--d:.66s">
     <a class="u419-p" href="#du-an">Xem dự án nổi bật<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6.5 3l3 3-3 3"/></svg></a>
@@ -888,14 +979,14 @@ html[data-theme=dark] #top .hero-actions a.btn.dark{background:#b3caa6;color:#17
     close(true);
     if (k === cur) return;
     cur = k;
-const copy=root.closest('.u419'),h=copy.querySelector('h1'),words=h.querySelectorAll('.ln:first-child .u419-w>span');
-const [one,two,sub,work,about]=[
+const copy=root.closest('.u419'),h=copy.querySelector('h1');
+const [,,sub,work,about]=[
 ['Mình','là','Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.','Xem dự án nổi bật','Về mình'],
 ['I’m','','Brand identity, packaging, visual communication and short videos.','Featured work','About me'],
 ['こんにちは','','ブランド開発、パッケージ、広告デザイン、ショート動画を手がけています。','主な作品','自己紹介'],
 ['我是','','品牌视觉识别、包装设计、视觉传达与短视频。','精选项目','关于我'],
 ['Soy','','Identidad de marca, empaques, comunicación visual y vídeos cortos.','Proyectos destacados','Sobre mí']][k];
-words[0].textContent=one;words[1].textContent=two;h.setAttribute('aria-label',[one,two,'Nguyễn Khoa'].filter(Boolean).join(' '));
+h.setAttribute('aria-label','Nguyễn Khoa');
 copy.querySelector('.u419-sub').textContent=sub;
 copy.querySelector('.u419-p').firstChild.nodeValue=work;copy.querySelector('.u419-s').lastChild.nodeValue=about;
 [h,copy.querySelector('.u419-sub'),copy.querySelector('.u419-ctas')].forEach(el=>el.lang=os[k].lang);
@@ -953,33 +1044,36 @@ copy.querySelector('.u419-p').firstChild.nodeValue=work;copy.querySelector('.u41
       o.appendChild(s); ln.appendChild(o);
       if (wi < words.length - 1) ln.appendChild(document.createTextNode(' '));
     });
-    if(li===1) ln.id='portfolio-name'; h1.appendChild(ln);
+    if(li===1) h1.id='portfolio-name'; h1.appendChild(ln);
   });
 })();
 </script>
   <figure class="hero-photo"><img src="images/khoa-avatar-2.jpg" alt="Chân dung Nguyễn Khoa" width="480" height="480"><figcaption>Nguyễn Khoa · 2026</figcaption></figure>
 </div>
 
+<div class="folio-band" aria-hidden="true"><div><span>Nhận diện thương hiệu ✳ Bao bì ✳ Đồ họa truyền thông ✳ Video sản phẩm ✳ </span><span>Nhận diện thương hiệu ✳ Bao bì ✳ Đồ họa truyền thông ✳ Video sản phẩm ✳ </span><span>Nhận diện thương hiệu ✳ Bao bì ✳ Đồ họa truyền thông ✳ Video sản phẩm ✳ </span></div></div>
 <section id="gioi-thieu" class="wrap about">
   <figure class="photo rv"><span class="pin"></span><img src="images/khoa.jpg" alt="Nguyễn Khoa tại nơi làm việc" width="1000" height="1256" loading="lazy"><span>ở chỗ làm, 2026</span></figure>
   <div class="rv">
-    <p class="kicker">Về mình</p>
-    <h2>Xin chào, mình là <mark>Khoa</mark></h2>
+    <p class="kicker">01 · Giới thiệu</p>
+    <h2>Một chút<br>về <mark>mình.</mark></h2>
     <p class="about-role">Graphic Designer · TP.HCM</p>
     <p class="lead" id="intro">Mình thiết kế nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn cho mạng xã hội.</p>
     <dl class="about-details">
       <div><dt>Trọng tâm</dt><dd>Nhận diện · Bao bì · Nội dung hình ảnh</dd></div>
       <div><dt>Học vấn</dt><dd>Cao đẳng FPT Polytechnic · Graphic Design · 2024–2026</dd></div>
     </dl>
-    <div class="stats" id="stats"></div>
-    <div class="about-actions"><a class="btn dark" href="#lien-he">Liên hệ với mình</a><a class="section-link" href="#kinh-nghiem">Xem kinh nghiệm ↓</a></div>
+    
+    <div class="about-actions"><a class="btn dark" href="#lien-he">Liên hệ với mình</a><a class="section-link" href="#expertise">Xem năng lực ↓</a></div>
   </div>
 </section>
 
+<section class="wrap" id="expertise"><p class="kicker">02 · Năng lực chuyên môn</p><h2>Mình làm <mark>gì?</mark></h2>
+<div class="practice"><a href="#da-tra-hoa-lanh"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 3l7 16ZM3 15h18"/></svg>01</div><h3>Nhận diện thương hiệu</h3><p>Từ logo, kiểu chữ đến màu sắc và ứng dụng trên bộ sản phẩm trà.</p><strong>Trà Hoa Lành <span aria-hidden="true">↗</span></strong></a><a href="#da-vicci-bao-bi"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5"/></svg>02</div><h3>Thiết kế bao bì</h3><p>Sắp xếp hình ảnh, tên sản phẩm và thông tin trên từng mặt bao bì.</p><strong>VICCI <span aria-hidden="true">↗</span></strong></a><a href="#da-wan2care-worldcup"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg>03</div><h3>Thiết kế chiến dịch</h3><p>Phát triển hình ảnh chủ đạo và triển khai thành chuỗi bài đăng mạng xã hội.</p><strong>Wan2Care <span aria-hidden="true">↗</span></strong></a><a href="#da-giuong-tu-dep-video"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>04</div><h3>Sản xuất video</h3><p>Lên ý tưởng, quay tại cửa hàng và nhà khách, dựng video dọc và ngang.</p><strong>Giường Tủ Đẹp <span aria-hidden="true">↗</span></strong></a></div></section>
 <section id="kinh-nghiem" class="wrap">
-  <p class="kicker rv">Đã làm ở đâu</p>
-  <h2 class="rv">Kinh <mark>nghiệm</mark></h2>
-  <div class="exp" id="exp"></div>
+  <p class="kicker rv">03 · Hành trình &amp; dự án</p>
+  <h2 class="rv">Dấu mốc <mark>công việc.</mark></h2>
+  <a class="section-link" href="#du-an">Đi đến dự án nổi bật ↓</a> &nbsp; <a class="section-link" href="#hop-tac">Đã hợp tác cùng ↓</a><div class="exp" id="exp"></div>
 </section>
 <section id="du-an" class="wrap">
   <p class="kicker rv">Tuyển tập 2022 — 2026</p>
@@ -1036,16 +1130,18 @@ rm.addEventListener('change',start);new ResizeObserver(fill).observe(mq);documen
   <p class="lead">Lọc theo lĩnh vực để tìm đúng loại tác phẩm bạn muốn xem.</p>
   <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
   <div class="board" id="board"></div>
-  <div class="section-next"><a class="section-link about-cta" href="#gioi-thieu">Xem thêm về mình ↓</a></div>
+  <div class="section-next"><a class="section-link about-cta" href="#so-lieu">Xem số liệu ↓</a></div>
 </section>
 
 
 
+<section id="so-lieu"><div class="wrap"><p class="kicker">04 · Số liệu</p><h2>Portfolio qua <mark>con số.</mark></h2><div class="stats" id="stats"></div></div></section>
+<section id="quy-trinh" class="wrap"><p class="kicker">05 · Quy trình</p><h2>Từ ý tưởng đến <mark>bàn giao.</mark></h2><ol><li><span>01</span><h3>Nhận yêu cầu</h3><p>Xác định sản phẩm, người xem, kênh đăng và định dạng bàn giao.</p></li><li><span>02</span><h3>Lên ý tưởng</h3><p>Chọn hướng hình ảnh, phác bố cục hoặc viết kịch bản cho từng cảnh.</p></li><li><span>03</span><h3>Thực hiện</h3><p>Thiết kế ấn phẩm hoặc quay, dựng và chỉnh màu video.</p></li><li><span>04</span><h3>Hoàn thiện</h3><p>Rà lại thông tin, tiếp nhận góp ý và xuất bản theo từng kích thước.</p></li></ol></section>
 <section id="ky-nang" class="wrap">
   <div id="toolkit">
-    <p class="kicker">Kỹ năng &amp; học tập</p>
-    <h2>Xem theo <mark>kỹ năng</mark></h2>
-    <div class="skill-evidence"><a href="#da-vicci-bao-bi">Bao bì</a><a href="#da-tra-hoa-lanh">Nhận diện</a><a href="#da-wan2care-worldcup">Thiết kế chiến dịch</a><a href="#video-youtube">Video sản phẩm</a></div>
+    <p class="kicker">06 · Công cụ &amp; học tập</p>
+    <h2>Bộ công cụ <mark>của mình.</mark></h2>
+    <div class="appmarks"><span><b aria-hidden="true">Ps</b>Photoshop</span><span><b aria-hidden="true">Ai</b>Illustrator</span><span><b aria-hidden="true">Ca</b>Canva</span><span><b aria-hidden="true">CC</b>CapCut PC</span><span><b aria-hidden="true">Pr</b>Premiere Pro</span><span><b aria-hidden="true">Ae</b>After Effects</span><span><b aria-hidden="true">AI</b>AI sáng tạo</span></div>
     <p class="toolkit-course"><strong>Google Skills:</strong> Hoàn thành khóa <a href="https://www.skills.google/course_templates/536" target="_blank" rel="noopener noreferrer">Introduction to Generative AI</a>.</p>
   </div>
   <div class="skills" id="skills"></div>
@@ -1256,6 +1352,22 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   $('hero-stats').textContent = `${P.length} dự án · ${total} thiết kế` + (clips ? ` · ${clips} video` : '');
   $('stats').append(...[[P.length, 'dự án'], [total, 'thiết kế'], ...(clips ? [[clips, 'video sản phẩm']] : []), [C.experience.length, 'nơi đã làm']].map(([b, s]) => { const d = el('div'); d.append(el('b', '', b), el('small', '', s)); return d; }));
 
+  const metrics = $('stats');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      const values = Array.from(metrics.querySelectorAll('b'), b => [b, Number(b.textContent)]);
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.max(0, Math.min(1,(now-start)/950));
+        for (const [b,n] of values) b.textContent = Math.round(n*(1-(1-progress)**3));
+        if(progress<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+    observer.observe(metrics);
+  }
   const shortFacts = {
     'giuong-tu-dep-video': ['Giường Tủ Đẹp', '2026'],
     'vicci-bao-bi': ['Vietcan Fresh', '2026'],

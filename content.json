@@ -1,11 +1,11 @@
 {
  "site": {
   "label": "Graphic designer · TP.HCM",
-  "intro": "Chào bạn, mình là Nguyễn Khoa, graphic designer tại TP.HCM, sinh năm 2006 (20 tuổi). Mình thiết kế nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn cho mạng xã hội. Mình thích chụp ảnh, khám phá cách phối màu và bố cục, xem các dự án sáng tạo trên Behance và thử nghiệm hiệu ứng dựng video.",
+  "intro": "Mình là Nguyễn Khoa, Graphic Designer tại TP.HCM, tập trung vào nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn.",
   "period": "2022–2026",
   "email": "khnsz878@gmail.com",
   "behance": "https://www.behance.net/khoangy2",
-  "goal": "Hướng tới trở thành designer đa phương tiện vững kỹ thuật, có tư duy hình ảnh và khả năng triển khai ý tưởng từ concept đến sản phẩm hoàn chỉnh, không ngừng học hỏi, tối ưu kỹ năng và đóng góp giá trị cho công việc."
+  "goal": "Mình muốn phát triển theo hướng thiết kế đa phương tiện, từ xây dựng ý tưởng đến hoàn thiện sản phẩm cho từng kênh."
  },
  "groups": [
   "Tất cả",
@@ -24,26 +24,26 @@
   {
    "time": "10–11/2026",
    "title": "Giường Tủ Đẹp",
-   "text": "Thực hiện hoặc chỉ đạo thực hiện 63 video sản phẩm nội thất từ 28/10 đến 23/11/2026 (43 video ngắn 9:16, 20 video dài) cho TikTok, YouTube, Facebook và website. Quay tại cửa hàng và nhà khách, làm thumbnail, lên ý tưởng theo xu hướng cùng team marketing.",
+   "text": "Trực tiếp sản xuất hoặc chỉ đạo sản xuất 63 video nội thất: 43 video ngắn và 20 video dài. Tham gia xây dựng ý tưởng, quay dựng tại showroom và nhà khách hàng, thiết kế ảnh thu nhỏ và chỉnh sửa ảnh sản phẩm.",
    "link": "https://www.facebook.com/giuongtudep.vn",
    "linkText": "Facebook Giường Tủ Đẹp",
-   "role": "Video editor"
+   "role": "Biên tập video"
   },
   {
    "time": "01–09/2026",
    "title": "Việt Phát · Wan2Care",
-   "text": "Nội dung tiếng Anh cho Wan2Care, dịch vụ dọn nhà tại Toronto, Canada, trên Facebook và website: chiến dịch World Cup 2026 (9 tuần, 27 bài), bài đăng theo mùa và ngày lễ, banner tuyển cộng tác viên và giới thiệu ứng dụng. Thiết kế theo brief và hệ nhận diện, đề xuất ý tưởng chiến dịch, viết caption và headline tiếng Anh, tạo hình ảnh bằng AI.",
+   "text": "Thiết kế ấn phẩm tiếng Anh cho Wan2Care tại Toronto, gồm chiến dịch World Cup 2026 (27 bài trong 9 tuần), bài đăng theo mùa, banner tuyển cộng tác viên và giới thiệu ứng dụng. Đề xuất ý tưởng, viết tiêu đề và chú thích, xử lý hình ảnh có hỗ trợ AI.",
    "link": "https://www.facebook.com/wan2care.ca",
    "linkText": "Facebook Wan2Care",
-   "role": "Graphic designer"
+   "role": "Thiết kế đồ họa"
   },
   {
    "time": "05–11/2025",
    "title": "Cộng Đồng Sống Hạnh Phúc · ACTA",
-   "text": "Thiết kế ấn phẩm truyền thông, chỉnh sửa hình ảnh, video, viết nội dung và hỗ trợ studio.",
+   "text": "Thiết kế ấn phẩm truyền thông, chỉnh sửa ảnh và video, viết nội dung và hỗ trợ studio.",
    "link": "https://www.tiktok.com/@acta010825",
    "linkText": "TikTok ACTA",
-   "role": "Graphic designer intern"
+   "role": "Thực tập thiết kế đồ họa"
   },
   {
    "time": "01–05/2025",
@@ -51,31 +51,31 @@
    "text": "Thiết kế ấn phẩm quảng cáo, quay dựng video, chụp ảnh và hỗ trợ vận hành.",
    "link": "",
    "linkText": "",
-   "role": "Nhân viên part-time"
+   "role": "Nhân viên bán thời gian"
   },
   {
    "time": "10–12/2024",
    "title": "Góc Cà Phê",
-   "text": "Quay dựng video, viết kịch bản và thiết kế nội dung truyền thông.",
+   "text": "Viết kịch bản, quay dựng video và thiết kế nội dung truyền thông.",
    "link": "https://www.facebook.com/people/G%C3%B3c-C%C3%A0-Ph%C3%AA/61567362864331/",
    "linkText": "Facebook Góc Cà Phê",
-   "role": "Graphic designer"
+   "role": "Thiết kế đồ họa"
   },
   {
    "time": "01–08/2024",
    "title": "Forward",
-   "text": "Thiết kế logo, banner, poster và ấn phẩm truyền thông.",
+   "text": "Thiết kế logo, banner, poster và các ấn phẩm truyền thông.",
    "link": "",
    "linkText": "",
-   "role": "Freelance designer"
+   "role": "Thiết kế tự do"
   },
   {
    "time": "09–11/2023",
    "title": "Vận Chuyển Quảng Cáo Thái Khoa",
-   "text": "Thiết kế logo, poster và làm content.",
+   "text": "Thiết kế logo, poster và sáng tạo nội dung.",
    "link": "",
    "linkText": "",
-   "role": "Freelance designer"
+   "role": "Thiết kế tự do"
   }
  ],
  "skills": [
@@ -93,15 +93,15 @@
   },
   {
    "name": "Nội dung và AI",
-   "value": "Phát triển concept, viết kịch bản, tạo hình ảnh và video bằng AI"
+   "value": "Phát triển ý tưởng, viết kịch bản và tạo hình ảnh có hỗ trợ AI."
   },
   {
    "name": "Kỹ năng mềm",
-   "value": "Giao tiếp, làm việc nhóm, giải quyết vấn đề, quản lý cảm xúc và áp lực"
+   "value": "Giao tiếp, phối hợp nhóm, giải quyết vấn đề và làm việc dưới áp lực."
   },
   {
    "name": "Ngoại ngữ",
-   "value": "Tiếng Anh"
+   "value": "Tiếng Anh giao tiếp cơ bản."
   }
  ],
  "projects": [
@@ -118,7 +118,7 @@
     "#d4ee79",
     "#22281b"
    ],
-   "description": "Mục tiêu: tận dụng mùa World Cup 2026 (Canada đồng chủ nhà) để tăng độ nhận biết fanpage Wan2Care, dịch vụ dọn nhà tại Toronto, và kéo khách đặt dịch vụ.\nVai trò: graphic designer, thiết kế ấn phẩm Facebook theo brief và hệ nhận diện xanh lá với linh vật nhân viên dọn dẹp; đề xuất ý tưởng, viết caption và headline tiếng Anh; tạo hình ảnh bằng AI rồi chỉnh và ghép bố cục.\nẤn phẩm: bài khởi động, minigame theo dõi fanpage, cập nhật trận đấu, kêu gọi đặt dịch vụ và ưu đãi Winners’ Week.\nPhạm vi chiến dịch: 27 bài đăng Facebook trong 9 tuần.",
+   "description": "Chiến dịch Facebook theo mùa World Cup 2026 cho Wan2Care, dịch vụ dọn nhà tại Toronto. Mình đề xuất ý tưởng, thiết kế theo bộ nhận diện, viết tiêu đề và chú thích tiếng Anh, đồng thời xử lý hình ảnh có hỗ trợ AI.\nPhạm vi: 27 bài trong 9 tuần, gồm bài khởi động, minigame, cập nhật trận đấu và ưu đãi Winners’ Week.",
    "scope": [
     "Ý tưởng chiến dịch",
     "Bài đăng Facebook",
@@ -201,7 +201,7 @@
     "#b96b49",
     "#211710"
    ],
-   "description": "Video editor cho cửa hàng nội thất gỗ tự nhiên: quay tại cửa hàng và nhà khách, cùng team marketing lên ý tưởng theo xu hướng. Thực hiện hoặc chỉ đạo thực hiện 63 video sản phẩm nội thất từ 28/10 đến 23/11/2026 (43 video ngắn 9:16 cho TikTok/Reels, 20 video dài YouTube) kèm thumbnail và ảnh sản phẩm: giới thiệu giường, tủ quần áo, bàn ăn, giường gấp; giao hàng, lắp ráp và hoàn thiện tại nhà khách.",
+   "description": "Mình trực tiếp sản xuất hoặc chỉ đạo sản xuất 63 video nội thất từ 28/10 đến 23/11/2026: 43 video ngắn dọc và 20 video dài. Mình tham gia lên ý tưởng với đội marketing, quay dựng tại showroom và nhà khách hàng, thiết kế ảnh thu nhỏ và chỉnh sửa ảnh sản phẩm. Nội dung gồm giới thiệu sản phẩm, giao hàng và lắp ráp.",
    "scope": [
     "Video ngắn 9:16",
     "Video dài YouTube",
@@ -626,7 +626,7 @@
     "#d4ee79",
     "#22281b"
    ],
-   "description": "Bài đăng cho dịch vụ dọn nhà Wan2Care tại Toronto: chủ đề dọn dẹp theo mùa, Lễ Tạ ơn, Tết, Black Friday, World Cup và các ngày lễ Canada. Có ứng dụng AI trong sản xuất hình ảnh.",
+   "description": "Ấn phẩm Facebook cho dịch vụ dọn nhà Wan2Care tại Toronto, từ mẹo dọn dẹp theo mùa đến nội dung dịp lễ và các chương trình khuyến mãi. Hình ảnh được phát triển với sự hỗ trợ của AI.",
    "scope": [
     "Bài đăng",
     "Ấn phẩm theo mùa",
@@ -894,7 +894,7 @@
     "#cbd7fa",
     "#1d3263"
    ],
-   "description": "Thiết kế banner cho chiến dịch tuyển người làm dịch vụ dọn dẹp và giới thiệu ứng dụng Wan2Care. Phát triển nội dung tuyển dụng dựa trên hệ thống hình ảnh của thương hiệu.",
+   "description": "Bộ banner tuyển cộng tác viên dọn dẹp và giới thiệu ứng dụng Wan2Care. Mình triển khai nội dung và hình ảnh theo bộ nhận diện có sẵn của thương hiệu.",
    "scope": [
     "Banner",
     "Bài tuyển dụng",
@@ -973,7 +973,7 @@
     "#f6c35b",
     "#5a1d10"
    ],
-   "description": "Thiết kế bao bì cho các dòng sản phẩm VICCI: nem nướng, nem nướng phô mai, chả giò gà, chả giò heo và chả giò chay, cùng name card.",
+   "description": "Thiết kế bao bì cho năm dòng sản phẩm VICCI: nem nướng, nem nướng phô mai, chả giò gà, chả giò heo và chả giò chay. Dự án còn có danh thiếp.",
    "scope": [
     "Bao bì",
     "Name card",
@@ -1029,7 +1029,7 @@
   },
   {
    "slug": "san-pham-2025",
-   "title": "Các sản phẩm 2025",
+   "title": "Thiết kế truyền thông năm 2025",
    "brand": "Ấn phẩm sản phẩm",
    "groups": [
     "Mạng xã hội & Banner"
@@ -1039,7 +1039,7 @@
     "#e9e3c8",
     "#3a3220"
    ],
-   "description": "Ấn phẩm cho các sản phẩm năm 2025, gồm kem đánh răng P/S, poster affiliate và hỗ trợ chụp sản phẩm X3 Nano Xáo Tam Phần.",
+   "description": "Tuyển tập ấn phẩm truyền thông năm 2025 gồm thiết kế cho kem đánh răng P/S, poster tiếp thị liên kết và hỗ trợ chụp ảnh sản phẩm X3 Nano Xáo Tam Phần.",
    "scope": [
     "Poster",
     "Chụp ảnh sản phẩm"
@@ -1077,7 +1077,7 @@
    ],
    "hidden": false,
    "cover": 0,
-   "description": "Banner cho chương trình \"Liên minh cộng đồng Affiliate thực chiến\" của ACTA: ba phiên bản với bố cục và màu khác nhau, kèm mã QR và thông tin chương trình.",
+   "description": "Ba phương án banner cho chương trình Liên minh cộng đồng Affiliate thực chiến của ACTA. Mỗi phương án có bố cục, bảng màu khác nhau, kèm mã QR và thông tin chương trình.",
    "scope": [
     "Banner",
     "Key visual"
@@ -1116,7 +1116,7 @@
     "#b3caa6",
     "#233c36"
    ],
-   "description": "Nghiên cứu thị trường, đối thủ và chân dung khách hàng, rồi xây dựng nhận diện thương hiệu trà hoa và trà thảo mộc Lành: logo, typography, màu, mascot, pattern, bộ bao bì, bảng giá và khuyến mãi, ảnh sản phẩm, bộ quảng cáo, website, kịch bản và storyboard TVC.",
+   "description": "Mình làm trưởng nhóm dự án nhận diện thương hiệu trà hoa và trà thảo mộc Lành. Nhóm nghiên cứu thị trường, đối thủ và khách hàng; phát triển logo, kiểu chữ, màu sắc, linh vật, họa tiết và bao bì. Dự án còn có ảnh sản phẩm, ấn phẩm quảng cáo, website và kịch bản video quảng cáo.",
    "scope": [
     "Logo",
     "Bao bì",
@@ -1444,7 +1444,7 @@
     "#eb9c9e",
     "#5c2429"
    ],
-   "description": "Video quảng cáo kể về một người trẻ yêu chạy bộ và đôi giày đã xuống cấp. Trình bày đủ tiền kỳ, kịch bản văn học, kịch bản phân cảnh, storyboard, thiết bị quay, kỹ thuật góc máy và hậu kỳ chỉnh màu.",
+   "description": "Đồ án nhóm kể câu chuyện một bạn trẻ yêu chạy bộ và đôi giày đã xuống cấp. Hồ sơ dự án trình bày kịch bản, bảng phân cảnh, thiết bị, góc máy và xử lý màu sau khi quay.",
    "scope": [
     "Kịch bản",
     "Storyboard",
@@ -1590,7 +1590,7 @@
     "#cfe8d6",
     "#16402a"
    ],
-   "description": "Ý tưởng đề tài, kịch bản phân cảnh, storyboard và poster cho kem đánh răng P/S Trà Xanh.",
+   "description": "Đồ án nhóm đề xuất ý tưởng quảng cáo cho kem đánh răng P/S Trà Xanh, gồm kịch bản phân cảnh, bảng minh họa cảnh quay và poster.",
    "scope": [
     "Ý tưởng",
     "Kịch bản phân cảnh",
@@ -1650,7 +1650,7 @@
     "#e7cfa4",
     "#4a2a14"
    ],
-   "description": "Phim hoạt hình 3D dựa trên truyện cổ Cô bé quàng khăn đỏ: ý nghĩa tên phim, storyline, kịch bản phân cảnh, thiết kế nhân vật (cô bé, bà ngoại, thợ săn, chó sói), storyboard và dựng bối cảnh 3D.",
+   "description": "Đồ án nhóm chuyển thể Cô bé quàng khăn đỏ thành phim hoạt hình 3D. Hồ sơ dự án gồm mạch truyện, kịch bản phân cảnh, thiết kế nhân vật, bảng minh họa cảnh quay và bối cảnh 3D.",
    "scope": [
     "Storyline",
     "Nhân vật",
@@ -1775,7 +1775,7 @@
    ],
    "hidden": false,
    "cover": 0,
-   "description": "Hai bài dựng cảnh 3D trong Maya: \"Tận thế sắp đặt\" và \"3 Cõi Âm Dương của mèo\", gồm dựng bối cảnh, nhân vật mèo và render nhiều góc máy. Kèm video 3D lon nước trên Behance.",
+   "description": "Hai bài dựng cảnh bằng Maya: Tận thế sắp đặt và 3 Cõi Âm Dương của mèo. Bài tập gồm tạo bối cảnh, dựng nhân vật mèo và kết xuất ở nhiều góc máy. Có thêm video dựng lon nước 3D trên Behance.",
    "scope": [
     "Dựng cảnh",
     "Nhân vật",
@@ -1809,7 +1809,7 @@
     "#f6d3dc",
     "#6b3b22"
    ],
-   "description": "Nhận diện thương hiệu kem Bear Cream: logo và các phiên bản, linh vật Boo, hệ thống font, màu, lưới và khoảng cách an toàn, bộ nhận diện văn phòng, quà tặng, bộ quảng cáo, media và website.",
+   "description": "Mình tham gia với vai trò thành viên nhóm trong dự án nhận diện thương hiệu kem Bear Cream. Bộ nhận diện gồm logo, linh vật Boo, kiểu chữ, màu sắc, lưới và khoảng cách an toàn; được ứng dụng vào ấn phẩm văn phòng, quà tặng, quảng cáo và website.",
    "scope": [
     "Logo",
     "Linh vật",
@@ -1951,7 +1951,7 @@
     "#f3d9e3",
     "#3d3550"
    ],
-   "description": "Nhận diện thương hiệu nến thơm Bougies: màu chủ đạo, mô hình workshop, phân tích đối thủ, logo, bộ nhận diện văn phòng, name card, ấn phẩm mạng xã hội, brochure, tờ rơi, standee, poster, banner và catalogue.",
+   "description": "Đồ án nhóm xây dựng nhận diện cho thương hiệu nến thơm Bougies. Từ nghiên cứu đối thủ và ý tưởng workshop, nhóm triển khai bảng màu, logo, danh thiếp, ấn phẩm văn phòng, mạng xã hội, tờ gấp và catalogue.",
    "scope": [
     "Logo",
     "Bộ văn phòng",
@@ -2063,7 +2063,7 @@
     "#fbe4b0",
     "#2f5a1e"
    ],
-   "description": "Thương hiệu nước ép trái cây Jus De Fruit: bộ nhận diện, bao bì lốc và chai, poster, standee, catalogue và website.",
+   "description": "Đồ án tốt nghiệp về thương hiệu nước ép Jus De Fruit. Bộ sản phẩm gồm nhận diện, bao bì chai và bao bì lốc, poster, standee, catalogue và website.",
    "scope": [
     "Bộ nhận diện",
     "Bao bì",
@@ -2115,7 +2115,7 @@
     "#d7e3f1",
     "#16365c"
    ],
-   "description": "Thiết kế logo và bao bì ba cấp cho xà phòng tự nhiên Glow, kèm poster.",
+   "description": "Đồ án nhóm thiết kế logo, bao bì ba cấp và poster cho xà phòng tự nhiên Glow.",
    "scope": [
     "Logo",
     "Bao bì 3 cấp",
@@ -2162,7 +2162,7 @@
     "#fbe1e6",
     "#7a2a44"
    ],
-   "description": "Xây dựng thương hiệu trà Sakura từ nghiên cứu thị trường, đối thủ, khách hàng mục tiêu và SWOT, đến logo, lưới logo, font chữ, bộ nhận diện văn phòng, bộ quà tặng và bộ quảng cáo.",
+   "description": "Đồ án nhóm xây dựng thương hiệu trà Sakura. Nhóm nghiên cứu thị trường, đối thủ và đối tượng khách hàng, sau đó phát triển logo, lưới, kiểu chữ, ấn phẩm văn phòng, quà tặng và quảng cáo.",
    "scope": [
     "Nghiên cứu",
     "Logo",
@@ -2311,7 +2311,7 @@
     "#dbe4f7",
     "#1a3a8f"
    ],
-   "description": "Thiết kế logo và hệ thống bao bì ba cấp cho thương hiệu sushi Tokyo Sushi: thông tin sản phẩm, cấu trúc hộp, dieline và túi giấy.",
+   "description": "Đồ án nhóm thiết kế logo và bao bì ba cấp cho Tokyo Sushi. Hồ sơ thể hiện thông tin sản phẩm, kết cấu hộp, đường bế và túi giấy.",
    "scope": [
     "Logo",
     "Bao bì 3 cấp",
@@ -2393,7 +2393,7 @@
     "#fdeccb",
     "#2f5a2a"
    ],
-   "description": "Ấn phẩm 8 trang giới thiệu món ngon Sài Gòn: cơm tấm, hủ tiếu Nam Vang, bột chiên, bánh mì kẹp thịt và cà phê đá. Bố cục kiểu tạp chí, mỗi món một trang.",
+   "description": "Ấn phẩm tám trang giới thiệu các món quen thuộc của Sài Gòn: cơm tấm, hủ tiếu Nam Vang, bột chiên, bánh mì và cà phê đá. Mỗi món được trình bày trên một trang theo bố cục tạp chí.",
    "scope": [
     "Dàn trang",
     "Editorial"
@@ -2452,7 +2452,7 @@
     "#e6e8ee",
     "#1e3360"
    ],
-   "description": "Thiết kế logo và hai poster giới thiệu dịch vụ vận chuyển hàng hoá của công ty Thái Khoa, xoay quanh khẩu hiệu \"Sự hài lòng là phương châm của chúng tôi\".",
+   "description": "Logo và hai poster giới thiệu dịch vụ vận chuyển hàng hóa của Thái Khoa, triển khai từ khẩu hiệu “Sự hài lòng là phương châm của chúng tôi”.",
    "scope": [
     "Logo",
     "Poster"
@@ -2489,7 +2489,7 @@
     "#efe9df",
     "#3b3a36"
    ],
-   "description": "Các thiết kế đầu tay: voucher giảm giá cho quán Cơm Tấm Ngon, brochure gấp ba du lịch Nhật Bản (bản phác thảo), tấm in logo MS.T, logo đội bóng The Rainbow FC và logo Sausaeeg.",
+   "description": "Tuyển tập bài tập và thiết kế đầu tay giai đoạn 2022–2023: phiếu giảm giá cho Cơm Tấm Ngon, bản phác thảo tờ gấp du lịch Nhật Bản và logo MS.T, The Rainbow FC, Sausaeeg.",
    "scope": [
     "Voucher",
     "Brochure",

@@ -474,7 +474,7 @@ main #du-an,main #thu-vien,.hero-photo,.about .photo,.collab-panel,.collab-list 
 <section id="du-an" class="wrap">
   <p class="kicker rv">Tuyển tập 2022 — 2026</p>
   <div class="work-intro"><div><h2 class="rv">Dự án <mark>nổi bật</mark></h2>
-  <p class="lead rv">Tác phẩm chọn lọc: thiết kế chiến dịch, bao bì và nhận diện thương hiệu.</p></div>
+  <p class="lead rv">Tác phẩm chọn lọc: video sản phẩm, bao bì và nhận diện thương hiệu.</p></div>
   <a class="section-link" href="#thu-vien">Xem tất cả dự án ↓</a></div>
   <div class="featured" id="featured"></div>
   <div class="section-next"><a class="section-link" href="#hop-tac">Xem các đơn vị mình đã làm cùng ↓</a></div>
@@ -566,7 +566,7 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   $('stats').append(...[[P.length, 'dự án'], [total, 'thiết kế'], ...(clips ? [[clips, 'video sản phẩm']] : []), [C.experience.length, 'nơi đã làm']].map(([b, s]) => { const d = el('div'); d.append(el('b', '', b), el('small', '', s)); return d; }));
 
   const featured = [
-    ['wan2care-worldcup', '01 / Thiết kế chiến dịch', 'Thiết kế ấn phẩm mạng xã hội cho Wan2Care trong chiến dịch World Cup 2026.'],
+    ['giuong-tu-dep-video', '01 / Video sản phẩm', 'Thực hiện hoặc chỉ đạo thực hiện 63 video sản phẩm nội thất.', 'banners/giuong-tu-dep-video-a.jpg'],
     ['vicci-bao-bi', '02 / Bao bì thực phẩm', 'Thiết kế bao bì cho các dòng sản phẩm VICCI.', 'work/vicci-bao-bi/02.jpg'],
     ['tra-hoa-lanh', '03 / Nhận diện thương hiệu', 'Trưởng nhóm dự án nhận diện Trà Hoa Lành.', 'banners/tra-hoa-lanh-a.jpg'],
   ];

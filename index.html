@@ -569,6 +569,38 @@ header .bar .btn{padding:6px 9px;font-size:12px}
 ::view-transition-new(root){animation:sweep .65s ease-in-out}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Soft sage, static perspective */
+:root,:root[data-theme=light]{--paper:#edf2ea;--surface:#f4f7f1;--portrait:#d4e2cf;--wash:#dce8d7;--ink:#233c36}
+html:root[data-theme=dark]{--paper:#15231f;--surface:#1b2d27;--portrait:#889f90;--wash:#233c36;--ink:#e2ebe0;--muted:#c1d1c6}
+#top .hero{background:linear-gradient(115deg,var(--wash),var(--paper) 74%);padding:108px max(5%,calc((100% - 1180px)/2)) 64px;grid-template-columns:43% 51%;gap:6%;min-height:min(94svh,850px);perspective:1500px}
+#top .hero-photo{position:relative;inset:auto;grid-area:1/1;width:min(92%,430px);height:auto;aspect-ratio:1;mask:none;background:var(--portrait)!important;border-radius:32% 32% 9% 9%;box-shadow:0 20px 46px -24px #132e2559,0 0 0 1px #64826730;transform:rotateY(6deg) rotateX(1deg);transform-style:preserve-3d}
+#top .hero-photo:before{content:"";position:absolute;inset:0;border:1px solid #74977780;border-radius:inherit;transform:translate3d(-15px,14px,-22px)}
+#top .hero-photo img{border-radius:inherit;mix-blend-mode:multiply;filter:contrast(.91) saturate(.8)}
+#top .hero-copy{padding:0;grid-row:1;animation:none}
+#top .hero h1{font-size:clamp(44px,5.5vw,84px);font-weight:800;letter-spacing:-.055em}
+#top .hero-lead{font-weight:500;font-size:clamp(16px,1.34vw,19px);max-width:46ch;color:var(--muted)}
+#top .hero-stats{color:var(--muted);font-weight:600}
+#top .hero-actions a.btn.dark{background:var(--ink);color:var(--paper)}
+html[data-theme=dark] #top .hero-actions a.btn.dark{background:#b3caa6;color:#172b22}
+#top .rv{transform:none;transition:opacity .28s ease}
+#top .card,#top .featured-card,#top section:target h2{animation:none}
+#top :is(.card,.featured-card,.collab-list a):hover{transform:none}
+#top :is(.card,.featured-card):hover img{transform:none}
+#top section h2{font-weight:750;letter-spacing:-.04em}
+@media(max-width:720px){
+#top .hero{padding:94px 6% 48px;gap:34px;min-height:auto;align-items:center;background:linear-gradient(165deg,var(--wash),var(--paper) 80%)}
+#top .hero-photo{width:min(68vw,280px);height:auto;transform:rotateY(4deg)}
+#top .hero-copy{margin:0}
+#top .hero h1{font-size:clamp(38px,11vw,56px)}
+#top .hero-stats{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+::view-transition-old(root){animation:softfade .22s ease both reverse}
+::view-transition-new(root){animation:softfade .22s ease both}
+@keyframes softfade{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}#top .hero-photo{transform:none}}
 </style>
 </head>
 <body>
@@ -849,7 +881,7 @@ function reveal() {
     button.setAttribute('aria-pressed', String(dark));
     text.textContent = dark ? 'Giao diện sáng' : 'Giao diện tối';
     button.title = dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối';
-    meta.content = dark ? '#0e1a17' : '#f7faf4';
+    meta.content = dark ? '#15231f' : '#edf2ea';
   };
   button.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';

@@ -305,11 +305,11 @@ body>header .btn,.hero .btn{box-shadow:none;border-radius:99px}
 .hero-photo{padding:0;background:#191e16;box-shadow:none;transform:none;color:var(--ink)}
 .hero-photo img{aspect-ratio:1;object-fit:cover}
 main #du-an{width:100%;margin:0;padding:clamp(38px,7vw,85px) max(16px,calc((100% - 1160px) / 2));background:#f6f4ec;color:#171c13}
-#du-an .rv{opacity:1;transform:none;transition:none}
-#du-an .kicker{color:#315829;font-family:inherit;font-weight:800;font-size:.9rem}
-#du-an .kicker::before{background:currentColor}
+:is(#du-an,#thu-vien) .rv{opacity:1;transform:none;transition:none}
+:is(#du-an,#thu-vien) .kicker{color:#315829;font-family:inherit;font-weight:800;font-size:.9rem}
+:is(#du-an,#thu-vien) .kicker::before{background:currentColor}
 #du-an h2 mark{color:inherit}
-#du-an .lead{color:#454b3e}
+:is(#du-an,#thu-vien) .lead{color:#454b3e}
 .featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,50px);margin-top:28px}
 .featured-card,.featured-card:hover{background:transparent;border:0;border-radius:0;box-shadow:none}
 .featured-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,50px)}
@@ -321,16 +321,16 @@ main #du-an{width:100%;margin:0;padding:clamp(38px,7vw,85px) max(16px,calc((100%
 .featured-info small{color:#315829}
 .featured-actions a{color:#173b21}
 .all-work-title{border-top:1px solid #c9cbbd;padding-top:25px;margin-top:50px}
-#du-an .filters button{border-color:#aeb2a2;color:#263322;background:#fff;box-shadow:none;min-height:44px}
-#du-an .filters button[aria-pressed="true"]{background:#233923;border-color:#233923;color:#fff}
-#du-an .board{gap:32px 24px;margin-top:25px}
-#du-an .card,#du-an .card:hover,#du-an .card:focus-visible{background:transparent;box-shadow:none;padding:0 0 12px;border-bottom:1px solid #d4d3c8;transform:none}
-#du-an .card .pin,#du-an .card .tape{display:none}
-#du-an .card .img{background:#e8e5db;border-radius:3px}
-#du-an .card img{object-fit:contain}
-#du-an .card:hover img{transform:none}
-#du-an .card strong{font-family:inherit;font-weight:800;font-size:1.12rem;line-height:1.3}
-#du-an .card small{font-size:.87rem}
+:is(#du-an,#thu-vien) .filters button{border-color:#aeb2a2;color:#263322;background:#fff;box-shadow:none;min-height:44px}
+:is(#du-an,#thu-vien) .filters button[aria-pressed="true"]{background:#233923;border-color:#233923;color:#fff}
+:is(#du-an,#thu-vien) .board{gap:32px 24px;margin-top:25px}
+:is(#du-an,#thu-vien) .card,:is(#du-an,#thu-vien) .card:hover,:is(#du-an,#thu-vien) .card:focus-visible{background:transparent;box-shadow:none;padding:0 0 12px;border-bottom:1px solid #d4d3c8;transform:none}
+:is(#du-an,#thu-vien) .card .pin,:is(#du-an,#thu-vien) .card .tape{display:none}
+:is(#du-an,#thu-vien) .card .img{background:#e8e5db;border-radius:3px}
+:is(#du-an,#thu-vien) .card img{object-fit:contain}
+:is(#du-an,#thu-vien) .card:hover img{transform:none}
+:is(#du-an,#thu-vien) .card strong{font-family:inherit;font-weight:800;font-size:1.12rem;line-height:1.3}
+:is(#du-an,#thu-vien) .card small{font-size:.87rem}
 .collab-panel{color:var(--ink);border-color:#46533d;background:#191e17}
 .collab-panel .kicker,.collab-lead{color:#d9e5ce}
 .collab-list a{background:#242c20;color:#f6f4ec;border-color:#53644d}
@@ -342,12 +342,24 @@ main #du-an{width:100%;margin:0;padding:clamp(38px,7vw,85px) max(16px,calc((100%
 .slip{-webkit-mask:none;mask:none;box-shadow:none;border-radius:4px}
 .skill:nth-child(n),.note.mailnote{transform:none;box-shadow:none;border-radius:4px}
 @media(max-width:700px){.featured{grid-template-columns:1fr;gap:25px}.featured-card:first-child{display:flex;align-items:stretch;gap:0}.featured-card:first-child .featured-info{padding-top:14px}}
+
+/* Mạch xem: dự án chọn lọc → hợp tác → thư viện → giới thiệu. */
+main #thu-vien{width:100%;margin:0;padding:clamp(38px,7vw,85px) max(16px,calc((100% - 1160px) / 2));background:#f6f4ec;color:#171c13}
+.work-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:8px}
+.section-link{display:inline-flex;align-items:center;min-height:44px;color:#173b21;font-size:.96rem;font-weight:800;text-underline-offset:4px}
+.section-next{margin-top:24px}
+.collaborations{padding-block:36px}
+.collab-panel{border-radius:6px}
+.collab-list a{border-radius:4px}
+#thu-vien .card .cap{align-items:flex-start}
+#thu-vien .card .go{width:34px;height:34px}
+@media(max-width:700px){.work-intro{display:block}.work-intro>.section-link{margin-top:9px}.collaborations{padding-block:24px}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="#top">Nguyễn Khoa<small>PORTFOLIO</small></a>
-  <nav aria-label="Điều hướng chính"><a href="#du-an">Dự án</a><a href="#gioi-thieu">Giới thiệu</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ky-nang">Kỹ năng</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav aria-label="Điều hướng chính"><a href="#du-an">Dự án</a><a href="#hop-tac">Hợp tác</a><a href="#gioi-thieu">Giới thiệu</a><a href="#lien-he">Liên hệ</a></nav>
   <div class="top-actions"><a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a></div>
 </div></header>
 
@@ -365,12 +377,11 @@ main #du-an{width:100%;margin:0;padding:clamp(38px,7vw,85px) max(16px,calc((100%
 
 <section id="du-an" class="wrap">
   <p class="kicker rv">Tuyển tập 2022 — 2026</p>
-  <h2 class="rv">Dự án <mark>nổi bật</mark></h2>
-  <p class="lead rv">Ba dự án để xem cách mình làm bao bì, nhận diện thương hiệu và video sản phẩm.</p>
+  <div class="work-intro"><div><h2 class="rv">Dự án <mark>nổi bật</mark></h2>
+  <p class="lead rv">Ba dự án, từ bao bì thực phẩm và nhận diện thương hiệu đến video sản phẩm.</p></div>
+  <a class="section-link" href="#thu-vien">Xem tất cả dự án ↓</a></div>
   <div class="featured" id="featured"></div>
-  <h3 class="all-work-title">Tất cả dự án</h3>
-  <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
-  <div class="board" id="board"></div>
+  <div class="section-next"><a class="section-link" href="#hop-tac">Xem các đơn vị mình đã làm cùng ↓</a></div>
 </section>
 
 <section id="hop-tac" class="wrap collaborations" aria-labelledby="hop-tac-title">
@@ -384,6 +395,15 @@ main #du-an{width:100%;margin:0;padding:clamp(38px,7vw,85px) max(16px,calc((100%
       <li><a href="#da-banner-acta"><strong>Cộng Đồng Sống Hạnh Phúc · ACTA</strong><span>Thiết kế ấn phẩm truyền thông · Thực tập</span><span class="collab-arrow" aria-hidden="true">↗</span></a></li>
     </ul>
   </div>
+</section>
+
+<section id="thu-vien" aria-labelledby="thu-vien-title">
+  <p class="kicker">Tuyển tập đầy đủ</p>
+  <h2 id="thu-vien-title">Thư viện dự án</h2>
+  <p class="lead">Lọc theo lĩnh vực để tìm đúng loại tác phẩm bạn muốn xem.</p>
+  <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
+  <div class="board" id="board"></div>
+  <div class="section-next"><a class="section-link" href="#gioi-thieu">Xem thêm về mình ↓</a></div>
 </section>
 
 <section id="gioi-thieu" class="wrap about">
@@ -438,9 +458,9 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   $('stats').append(...[[P.length, 'dự án'], [total, 'thiết kế'], ...(clips ? [[clips, 'video sản phẩm']] : []), [C.experience.length, 'nơi đã làm']].map(([b, s]) => { const d = el('div'); d.append(el('b', '', b), el('small', '', s)); return d; }));
 
   const featured = [
-    ['vicci-bao-bi', 'Bao bì thực phẩm', 'Thiết kế bao bì cho các dòng sản phẩm VICCI.', 'work/vicci-bao-bi/02.jpg'],
-    ['tra-hoa-lanh', 'Nhận diện thương hiệu', 'Vai trò: trưởng nhóm dự án.', 'banners/tra-hoa-lanh-a.jpg'],
-    ['giuong-tu-dep-video', 'Video sản phẩm', 'Thực hiện hoặc chỉ đạo thực hiện 63 video sản phẩm nội thất.'],
+    ['vicci-bao-bi', '01 / Bao bì thực phẩm', 'Thiết kế bao bì cho các dòng sản phẩm VICCI.', 'work/vicci-bao-bi/02.jpg'],
+    ['tra-hoa-lanh', '02 / Nhận diện thương hiệu', 'Trưởng nhóm dự án nhận diện Trà Hoa Lành.', 'banners/tra-hoa-lanh-a.jpg'],
+    ['giuong-tu-dep-video', '03 / Video sản phẩm', 'Thực hiện hoặc chỉ đạo thực hiện 63 video sản phẩm nội thất.'],
   ];
   featured.forEach(([slug, category, detail, cover]) => {
     const p = P.find(x => x.slug === slug);
@@ -499,7 +519,7 @@ function route() {
 function renderCase(p) {
   const i = P_.indexOf(p), prev = P_[(i - 1 + P_.length) % P_.length], next = P_[(i + 1) % P_.length];
   const box = $('case'); box.replaceChildren();
-  const back = el('a', 'btn', '← Tất cả dự án'); back.href = '#du-an'; box.append(back);
+  const back = el('a', 'btn', '← Tất cả dự án'); back.href = '#thu-vien'; box.append(back);
   if (p.bannerImage) { const b = el('div', 'case-banner'); const im = el('img'); im.src = p.bannerImage; im.alt = 'Banner ' + p.title; b.append(im); box.append(b); }
   const head = el('header', 'case-head'), left = el('div');
   left.append(el('p', 'kicker', p.brand), el('h1', '', p.title), el('p', 'desc', p.description || ''));

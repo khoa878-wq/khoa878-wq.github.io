@@ -971,7 +971,7 @@ body :is(a,button,input):focus-visible{outline:3px solid #398bff;outline-offset:
 </style>
 <style id="portfolio-motion-qa">
 :root { --motion-hover:150ms; --motion-image:250ms; --motion-open:280ms; --motion-close:200ms; --motion-faq:250ms; --motion-theme:220ms; --motion-reveal:300ms; --motion-case:350ms; }
-body { transition:background-color var(--motion-theme) ease,color var(--motion-theme) ease; }
+:root[data-theme-switching],:root[data-theme-switching] *,:root[data-theme-switching] *::before,:root[data-theme-switching] *::after { transition:none!important; }
 #top .rv { transition-duration:var(--motion-reveal); }
 body.viewing #case { animation-duration:var(--motion-case); }
 #top .featured-visual img,#top .card img { transition-duration:var(--motion-image); }
@@ -985,7 +985,12 @@ body.viewing #case { animation-duration:var(--motion-case); }
   .u412 .bar #sections.open { pointer-events:auto; transition:grid-template-rows var(--motion-open) cubic-bezier(.2,.7,.2,1),visibility 0s; }
   .u412 #sections a,.u412 #sections.open a { transition:opacity var(--motion-hover) ease,transform var(--motion-close) ease; }
   .u412 #toggle-nav::before,.u412 #toggle-nav::after { transition-duration:var(--motion-hover); }
+  .u412 #sections>div { max-height:calc(100vh - 76px); max-height:calc(100dvh - 76px); overscroll-behavior:contain; gap:0; }
 }
+@media(max-width:980px) and (orientation:landscape) and (max-height:450px) {
+  .u412 #sections>div a { display:flex; align-items:center; min-height:38px; padding-block:7px; }
+}
+#project-query,#clear-query,#top #filters button { scroll-margin-block-start:100px; }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto!important; }
   body,.u412 .bar #sections,.u424 .u424-a { transition:none!important; }
@@ -1622,7 +1627,16 @@ fetch('content.json?t=' + Date.now()).then(r => {if(!r.ok) throw new Error('Cont
     clearQuery.hidden = !query.value && activeGroup === C.groups[0];
   }
   query.oninput = filterLibrary;
-  clearQuery.onclick = ()=>{query.value='';btns[0].click();query.focus()};
+  function revealFocusedFilter(control){
+    const fixedBar=document.querySelector('body > header');
+    const edge=(fixedBar?.getBoundingClientRect().bottom||0)+10;
+    const controlRect=control.getBoundingClientRect();
+    if(controlRect.top<edge) scrollBy({top:controlRect.top-edge,behavior:'instant'});
+  }
+  document.getElementById('thu-vien').addEventListener('focusin',e=>{
+    if(e.target.matches('#project-query,#clear-query,#filters button')) requestAnimationFrame(()=>revealFocusedFilter(e.target));
+  });
+  clearQuery.onclick = ()=>{query.value='';btns[0].click();query.focus({preventScroll:true});revealFocusedFilter(query)};
   const btns = C.groups.map(g => { const b = el('button', '', g); const n = g === C.groups[0] ? P.length : P.filter(p => (p.groups || []).includes(g)).length; b.append(el('sup', '', n)); b.setAttribute('aria-pressed', g === activeGroup); b.onclick = () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); activeGroup = g; filterLibrary(); }; return b; });
   $('filters').append(...btns);
   filterLibrary();
@@ -1663,32 +1677,63 @@ fetch('content.json?t=' + Date.now()).then(r => {if(!r.ok) throw new Error('Cont
 
 
 // ===== Xem chi tiết dự án ngay trong trang (link #da-<slug>) =====
-let P_ = [], wasCase = false;
+let P_ = [], wasCase = false, caseOrigin = null;
 const baseTitle = document.title;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+function currentPortfolioURL(){ return location.pathname+location.search+location.hash; }
+document.getElementById('top').addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const link=e.target.closest('a[href^="#da-"]');
+  if(!link||link.target||document.body.classList.contains('viewing')) return;
+  const href=link.getAttribute('href');
+  const peers=[...document.querySelectorAll('#top a[href^="#da-"]')].filter(a=>a.getAttribute('href')===href);
+  const record={url:currentPortfolioURL(),top:window.scrollY,left:window.scrollX,href,index:peers.indexOf(link)};
+  caseOrigin=record;
+  history.replaceState({...history.state,portfolioReturn:record},'',location.href);
+});
+function returnToWorkLink(link) {
+  link.addEventListener('click',e=>{
+    if(!caseOrigin||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    const record=caseOrigin;
+    history.pushState({...history.state,portfolioReturn:record},'',record.url);
+    route(false);
+  });
+}
+function restoreWorkOrigin(record){
+  const anchor=[...document.querySelectorAll('#top a[href^="#da-"]')].filter(a=>a.getAttribute('href')===record.href)[record.index];
+  if(anchor?.getClientRects().length)anchor.focus({preventScroll:true});
+  scrollTo({top:record.top,left:record.left,behavior:'instant'});
+}
 function route(initial = false) {
   let h=location.hash.slice(1);
   try { h=decodeURIComponent(h); } catch {}
   const p = h.startsWith('da-') && P_.find(x => 'da-' + x.slug === h);
-  if (p) { renderCase(p); document.body.classList.add('viewing'); document.title = p.title + ' · Nguyễn Khoa'; scrollTo({top:0,behavior:'instant'}); wasCase = true; return; }
+  if (p) { caseOrigin=history.state?.portfolioCaseOrigin||caseOrigin; if(caseOrigin)history.replaceState({...history.state,portfolioCaseOrigin:caseOrigin},'',location.href); renderCase(p); document.body.classList.add('viewing'); document.title = p.title + ' · Nguyễn Khoa'; scrollTo({top:0,behavior:'instant'}); wasCase = true; return; }
   if(h.startsWith('da-')){
     const box=$('case'),title=el('h1','', 'Không tìm thấy dự án'), back=el('a','btn','← Tất cả dự án');
-    back.href='#thu-vien';
+    back.href=caseOrigin?.url||'#thu-vien'; returnToWorkLink(back);
     box.replaceChildren(title,el('p','lead','Liên kết này có thể đã cũ. Bạn có thể quay lại thư viện để chọn dự án khác.'),back);
     document.body.classList.add('viewing');document.title=title.textContent+' · Nguyễn Khoa';scrollTo({top:0,behavior:'instant'});wasCase=true;return;
   }
   document.body.classList.remove('viewing'); document.title = baseTitle;
   $('case').replaceChildren();
   const t = h && document.getElementById(h);
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (t && (initial || wasCase)) t.scrollIntoView({behavior:initial||reduce?'instant':'smooth'});
-  else if (!t && wasCase) scrollTo({top:0,behavior:reduce?'instant':'smooth'});
-  // For same-page section links, let native smooth scrolling handle the anchor.
+  const saved=history.state?.portfolioReturn;
+  if(wasCase&&saved?.url===currentPortfolioURL()) restoreWorkOrigin(saved);
+  else if(t&&(initial||wasCase)) t.scrollIntoView({behavior:'instant'});
+  else if(wasCase) scrollTo({top:0,behavior:'instant'});
+  // For same-page section links, let native scrolling handle the anchor.
   wasCase = false;
+  caseOrigin = null;
 }
 function renderCase(p) {
   const i = P_.indexOf(p), prev = P_[(i - 1 + P_.length) % P_.length], next = P_[(i + 1) % P_.length];
   const box = $('case'); box.replaceChildren();
-  const back = el('a', 'btn', '← Tất cả dự án'); back.href = '#thu-vien'; box.append(back);
+  const back = el('a', 'btn', caseOrigin?(portfolioLang.on?'← Back to work':'← Quay lại vị trí trước'):'← Tất cả dự án');
+  back.href=caseOrigin?.url||'#thu-vien';
+  returnToWorkLink(back);
+  box.append(back);
   if (p.bannerImage) { const b = el('div', 'case-banner'); const im = el('img'); im.src = p.bannerImage; im.alt = 'Banner ' + p.title; b.append(im); box.append(b); }
   const head = el('header', 'case-head'), left = el('div');
   left.append(el('p', 'kicker', p.brand), el('h1', '', p.title), el('p', 'desc', p.description || ''));
@@ -1749,11 +1794,15 @@ function reveal() {
     button.setAttribute('aria-label',button.title);
     meta.content = dark ? '#15231f' : '#edf2ea';
   };
+  let themeChange=0;
   button.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const change=++themeChange;
+    root.dataset.themeSwitching='';
     root.dataset.theme = next;
     sync();
     try { localStorage.setItem('khoa-portfolio-theme', next); } catch {}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(change===themeChange) delete root.dataset.themeSwitching}));
   });
   const menu=document.getElementById('toggle-nav'), nav=document.getElementById('sections');
   const smallNav=matchMedia('(max-width: 980px)');
@@ -1763,10 +1812,39 @@ function reveal() {
     nav.inert=smallNav.matches&&!opened;
     menu.setAttribute('aria-expanded',String(opened));
   }
-  menu.addEventListener('click',()=>expand(!nav.classList.contains('open')));
-  nav.addEventListener('click',e=>{if(e.target.closest('a')) expand(false)});
+  const navItems=()=>[...nav.querySelectorAll('a[href]')].filter(a=>a.getClientRects().length);
+  menu.addEventListener('click',()=>{
+    const open=!nav.classList.contains('open');
+    expand(open);
+    if(open) navItems()[0]?.focus({preventScroll:true});
+  });
+  nav.addEventListener('click',e=>{
+    const link=e.target.closest('a');
+    if(!link||!smallNav.matches)return;
+    const focusWasInMenu=nav.contains(document.activeElement);
+    expand(false);
+    if(focusWasInMenu) requestAnimationFrame(()=>{
+      const dest=link.hash&&document.getElementById(link.hash.slice(1));
+      if(dest) {
+        if(!dest.hasAttribute('tabindex')) dest.setAttribute('tabindex','-1');
+        dest.focus({preventScroll:true});
+      } else menu.focus({preventScroll:true});
+    });
+  });
   document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!nav.contains(e.target)&&nav.classList.contains('open')) expand(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){expand(false);menu.focus({preventScroll:true})}});
+  document.addEventListener('keydown',e=>{
+    if(!smallNav.matches||!nav.classList.contains('open'))return;
+    if(e.key==='Escape'){
+      e.preventDefault();
+      expand(false);
+      menu.focus({preventScroll:true});
+    } else if(e.key==='Tab'){
+      const items=[...navItems(),menu], current=items.indexOf(document.activeElement);
+      const next=current<0?(e.shiftKey?items.length-1:0):(current+(e.shiftKey?-1:1)+items.length)%items.length;
+      e.preventDefault();
+      items[next].focus();
+    }
+  });
   if(smallNav.addEventListener) smallNav.addEventListener('change',()=>expand(false));
   else if(smallNav.addListener) smallNav.addListener(()=>expand(false));
   expand(false);

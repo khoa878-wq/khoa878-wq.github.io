@@ -498,26 +498,98 @@ body > header .theme-toggle { min-width:44px; justify-content:center; font:inher
 :root[data-theme="dark"] .clip .th::after { color:#fff; }
 :root[data-theme="dark"] .card .go { border-color:var(--line); }
 </style>
+<style id="ember">
+:root,:root[data-theme=light]{--paper:#fff9f4;--surface:#fffdfb;--ink:#291710;--muted:#593c2e;--green:#993709;--red:var(--green);--dk:var(--ink);--line:#e5d3c6;--sage:#ffebdc;--warm:#fff3e9;--haze:#78706b;--fire:#ff7021;--hand:inherit}
+html:root[data-theme=dark]{--paper:#160f0d;--surface:#221815;--ink:#fff5eb;--muted:#e4cbbb;--green:#ffac79;--red:var(--green);--dk:var(--ink);--line:#52392e;--sage:#39231b;--warm:#291b16;--haze:#080505;--fire:#9b3206}
+html body{background:var(--paper);color:var(--ink)}
+html body>header{position:fixed;inset:10px 4% auto;width:auto;background:#211713d9!important;backdrop-filter:blur(20px);border:1px solid #ffffff26;border-radius:18px;z-index:100;box-shadow:0 6px 32px #31190915}
+header .bar{width:100%;max-width:none;padding:5px 14px;gap:10px}
+header .bar a,header .bar button{color:white!important;text-decoration:none;font-size:13px;letter-spacing:0;white-space:nowrap}
+header .bar .brand{font-size:15px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.brand:before{content:'';width:9px;height:9px;border-radius:50%;background:#ff6918;box-shadow:0 0 14px #ff6714}
+header .brand small,#theme-text,.bar .mobile-work{display:none}
+header .bar nav{display:flex;gap:clamp(14px,2vw,36px)}
+header .bar nav a:hover{color:#ffbc90!important}
+header .bar .btn,#toggle-nav{min-height:40px;padding:8px 15px;border:0;border-radius:12px;background:#bf4106;box-shadow:none}
+header .bar #theme-toggle,#toggle-nav{background:#ffffff18;width:42px;padding:0;cursor:pointer}
+#toggle-nav{display:none;font-size:21px}
+#top .hero{width:100%;min-height:100svh;padding:0;grid-template-columns:48% 52%;gap:0;overflow:hidden;background:radial-gradient(ellipse 88% 48% at 78% 100%,var(--fire),transparent),linear-gradient(170deg,var(--haze),var(--paper) 40%,var(--paper) 54%,var(--fire));isolation:isolate}
+#top .hero-photo{position:absolute;inset:auto auto 0 0;width:49%;max-width:none;height:95%;margin:0;background:none;border:0;transform:none;mask-image:linear-gradient(to right,black 78%,transparent),linear-gradient(transparent,black 18%);mask-composite:intersect}
+#top .hero-photo img{height:100%;object-fit:cover;object-position:50% 35%;border-radius:0}
+.hero-photo figcaption{display:none}
+.hero-copy{grid-column:2;width:100%;padding:100px 7% 60px 0;z-index:1}
+#top .hero h1{font-size:clamp(54px,7.35vw,130px);letter-spacing:-.075em;line-height:1.15;color:var(--ink);text-align:left;margin:0 0 24px}
+.identity{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.identity strong{text-transform:uppercase;font-size:20px;letter-spacing:-.05em}
+.identity span{font-size:13px;background:#99837724;border:1px solid #98847540;padding:4px 12px;border-radius:99px}
+#top .hero-lead,#top .hero-stats{color:var(--ink);max-width:55ch;line-height:1.8;margin-top:18px;font-size:clamp(15px,1.25vw,20px)}
+#top .hero-stats{font-weight:800;font-size:14px}
+#top .hero-actions a{background:var(--ink);color:var(--paper);font-size:14px;border:none;padding:12px 18px;border-radius:12px}
+#top .hero-actions a+a{background:transparent;color:var(--ink);border:1px solid}
+#top section,#case{scroll-margin-top:78px}
+body.viewing #case{padding-top:100px}
+#top section h2,#case h1{letter-spacing:-.055em;color:var(--ink);line-height:1.15}
+#top section h2 mark{color:var(--green);background:none}
+#top :is(.slip,.skill,.note,.featured-card,.card,.collab-list a,.collab-panel,.photo){background:var(--surface)!important;color:var(--ink);border:1px solid var(--line);border-radius:20px;transform:none;box-shadow:none}
+#top :is(.featured-card,.card,.collab-list a):hover{transform:translateY(-5px);box-shadow:0 14px 32px #81391118;border-color:var(--green)}
+#top :is(#du-an,#thu-vien){background:var(--paper)!important}
+#top .pin{display:none}
+@media(max-width:980px){
+#toggle-nav{display:block}
+header .bar nav{display:none;position:absolute;inset:calc(100% + 6px) 0 auto;background:#251912fa;padding:14px;border-radius:16px;gap:0;flex-direction:column}
+header .bar nav.open{display:flex}
+header .bar nav a{padding:13px}
+}
+@media(max-width:720px){
+html body>header{inset:8px 3% auto}
+header .bar{padding:5px 8px;gap:4px}
+header .bar .brand{font-size:13px;gap:6px}
+header .bar .top-actions{gap:4px}
+header .bar .btn{padding:6px 9px;font-size:12px}
+#top .hero{display:flex;flex-direction:column;min-height:auto;background:linear-gradient(165deg,var(--haze),var(--paper) 44%,var(--paper) 62%,var(--fire))}
+#top .hero-photo{position:relative;order:-1;width:100%;height:clamp(290px,48svh,460px);mask-image:linear-gradient(black 75%,transparent)}
+#top .hero-photo img{object-position:center 30%}
+.hero-copy{padding:0 6% 48px;margin-top:-28px}
+#top .hero h1{font-size:14vw;margin-bottom:14px}
+.identity strong{font-size:17px}
+.identity span{font-size:11px}
+#top .hero-actions{gap:8px}
+#top .hero-actions a{padding:12px;font-size:13px}
+#top .featured,#top .grid,#top .about,#top .contact{grid-template-columns:minmax(0,1fr)}
+#top section h2{font-size:clamp(32px,9vw,54px)}
+#top .mail{overflow-wrap:anywhere}
+}
+@media(max-width:380px){header .top-actions a.btn{display:none}}
+@keyframes appear{from{opacity:0;transform:translateY(22px)}}
+@keyframes sweep{from{clip-path:circle(0 at 93% 4%)}to{clip-path:circle(150% at 93% 4%)}}
+@media(prefers-reduced-motion:no-preference){
+.hero-copy,.viewing #case,.card,.featured-card{animation:appear .55s ease-out both}
+#top section:target h2{animation:appear .6s ease-out}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:sweep .65s ease-in-out}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="#top">Nguyễn Khoa<small>PORTFOLIO</small></a>
-  <nav aria-label="Điều hướng chính"><a href="#du-an">Dự án</a><a href="#hop-tac">Hợp tác</a><a href="#gioi-thieu">Giới thiệu</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav id="sections" aria-label="Điều hướng chính"><a href="#gioi-thieu">Giới thiệu</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#du-an">Dự án</a><a href="#hop-tac">Hợp tác</a><a href="#ky-nang">Kỹ năng</a></nav>
   <div class="top-actions">
     <a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a>
     <button class="btn theme-toggle" id="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
       <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.1A8.6 8.6 0 0 1 8.9 4 8.8 8.8 0 1 0 20 15.1Z"/></svg>
       <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
       <span id="theme-text" aria-hidden="true">Giao diện tối</span>
-    </button>
+    </button><button id="toggle-nav" type="button" aria-label="Menu" aria-controls="sections" aria-expanded="false">☰</button>
   </div>
 </div></header>
 
 <main id="top">
 <div class="hero wrap">
   <div class="hero-copy">
-    <p class="kicker">Graphic Designer · TP.HCM</p>
-    <h1 id="portfolio-name">Nguyễn Khoa</h1>
+    <h1>Giới thiệu</h1>
+    <div class="identity"><strong id="portfolio-name">Nguyễn Khoa</strong><span>Graphic Designer</span><span>TP.HCM</span></div>
     <p class="hero-lead">Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.</p>
     <div class="hero-actions"><a class="btn dark" href="#du-an">Xem dự án nổi bật ↓</a><a class="btn" href="#gioi-thieu">Về mình</a></div>
     <p class="hero-stats" id="hero-stats">Tuyển tập 2022–2026</p>
@@ -525,6 +597,27 @@ body > header .theme-toggle { min-width:44px; justify-content:center; font:inher
   <figure class="hero-photo"><img src="images/khoa-avatar-2.jpg" alt="Chân dung Nguyễn Khoa" width="480" height="480"><figcaption>Nguyễn Khoa · 2026</figcaption></figure>
 </div>
 
+<section id="gioi-thieu" class="wrap about">
+  <figure class="photo rv"><span class="pin"></span><img src="images/khoa.jpg" alt="Nguyễn Khoa tại nơi làm việc" width="1000" height="1256" loading="lazy"><span>ở chỗ làm, 2026</span></figure>
+  <div class="rv">
+    <p class="kicker">Về mình</p>
+    <h2>Xin chào, mình là <mark>Khoa</mark></h2>
+    <p class="about-role">Graphic Designer · TP.HCM</p>
+    <p class="lead" id="intro">Mình thiết kế nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn cho mạng xã hội.</p>
+    <dl class="about-details">
+      <div><dt>Trọng tâm</dt><dd>Nhận diện · Bao bì · Nội dung hình ảnh</dd></div>
+      <div><dt>Học vấn</dt><dd>Cao đẳng FPT Polytechnic · Graphic Design · 2024–2026</dd></div>
+    </dl>
+    <div class="stats" id="stats"></div>
+    <div class="about-actions"><a class="btn dark" href="#lien-he">Liên hệ với mình</a><a class="section-link" href="#kinh-nghiem">Xem kinh nghiệm ↓</a></div>
+  </div>
+</section>
+
+<section id="kinh-nghiem" class="wrap">
+  <p class="kicker rv">Đã làm ở đâu</p>
+  <h2 class="rv">Kinh <mark>nghiệm</mark></h2>
+  <div class="exp" id="exp"></div>
+</section>
 <section id="du-an" class="wrap">
   <p class="kicker rv">Tuyển tập 2022 — 2026</p>
   <div class="work-intro"><div><h2 class="rv">Dự án <mark>nổi bật</mark></h2>
@@ -564,27 +657,7 @@ body > header .theme-toggle { min-width:44px; justify-content:center; font:inher
   <div class="section-next"><a class="section-link about-cta" href="#gioi-thieu">Xem thêm về mình ↓</a></div>
 </section>
 
-<section id="gioi-thieu" class="wrap about">
-  <figure class="photo rv"><span class="pin"></span><img src="images/khoa.jpg" alt="Nguyễn Khoa tại nơi làm việc" width="1000" height="1256" loading="lazy"><span>ở chỗ làm, 2026</span></figure>
-  <div class="rv">
-    <p class="kicker">Về mình</p>
-    <h2>Xin chào, mình là <mark>Khoa</mark></h2>
-    <p class="about-role">Graphic Designer · TP.HCM</p>
-    <p class="lead" id="intro">Mình thiết kế nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn cho mạng xã hội.</p>
-    <dl class="about-details">
-      <div><dt>Trọng tâm</dt><dd>Nhận diện · Bao bì · Nội dung hình ảnh</dd></div>
-      <div><dt>Học vấn</dt><dd>Cao đẳng FPT Polytechnic · Graphic Design · 2024–2026</dd></div>
-    </dl>
-    <div class="stats" id="stats"></div>
-    <div class="about-actions"><a class="btn dark" href="#lien-he">Liên hệ với mình</a><a class="section-link" href="#kinh-nghiem">Xem kinh nghiệm ↓</a></div>
-  </div>
-</section>
 
-<section id="kinh-nghiem" class="wrap">
-  <p class="kicker rv">Đã làm ở đâu</p>
-  <h2 class="rv">Kinh <mark>nghiệm</mark></h2>
-  <div class="exp" id="exp"></div>
-</section>
 
 <section id="ky-nang" class="wrap">
   <div id="toolkit">
@@ -776,7 +849,7 @@ function reveal() {
     button.setAttribute('aria-pressed', String(dark));
     text.textContent = dark ? 'Giao diện sáng' : 'Giao diện tối';
     button.title = dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối';
-    meta.content = dark ? '#111713' : '#ffffff';
+    meta.content = dark ? '#160f0d' : '#fff9f4';
   };
   button.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -789,6 +862,15 @@ function reveal() {
       document.startViewTransition(update);
     } else update();
   });
+  const menu=document.getElementById('toggle-nav'), nav=document.getElementById('sections');
+  function expand(on){
+    nav.classList.toggle('open',on);
+    menu.setAttribute('aria-expanded',String(on));
+    menu.textContent=on?'×':'☰';
+  }
+  menu.onclick=()=>expand(!nav.classList.contains('open'));
+  document.addEventListener('click',e=>{if(!menu.contains(e.target)) expand(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.contains('open')){expand(false);menu.focus()}});
   sync();
   button.hidden = false;
 })();

@@ -1039,55 +1039,9 @@ body.viewing #case { animation-duration:var(--motion-case); }
 }
 @media(prefers-reduced-motion:reduce){#top > .hero .hero-photo img,#top > .hero .u419 h1 .u419-w>span{animation:none!important;transform:none!important;transition:none!important}}
 </style>
-<style id="portfolio-laptop-dive">
+<style id="portfolio-hero-readability">
 :root:not([data-theme=dark]) #top #so-lieu .kicker{color:#fff;background:#075333}
 :root[data-theme=dark] #top > .hero .u419 h1 .u419-w.gr>span{background:none;color:#d0f4d6;-webkit-text-fill-color:currentColor}
-#top > .hero #hero-laptop{position:relative;grid-column:2;align-self:center;justify-self:center;width:min(100%,510px);min-width:0;max-width:100%;margin:0;padding:4px 10px 0;border:0;background:transparent;color:var(--ink)}
-#hero-laptop [hidden]{display:none!important}
-#hero-laptop .hero-laptop-control{display:block;width:100%;border:0;padding:0;background:transparent;color:inherit;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#hero-laptop .hero-laptop-control.dragging{cursor:grabbing}
-#hero-laptop .hero-laptop-rig{display:block;transform:perspective(870px) rotateY(var(--yaw,0deg)) rotateX(var(--pitch,0deg));transition:transform 155ms cubic-bezier(.2,.72,.28,1);transform-origin:center}
-#hero-laptop .hero-laptop-control.dragging .hero-laptop-rig{transition:none}
-#hero-laptop .hero-laptop-shell{display:block;position:relative;background:#111d17;border:1px solid #658477;border-radius:16px 16px 8px 8px;padding:13px 9px 9px;box-shadow:0 16px 28px #0a2b1c26}
-#hero-laptop .hero-laptop-shell::before{content:'';position:absolute;left:50%;top:5px;width:3px;height:3px;border-radius:50%;background:#82958a}
-#hero-laptop .hero-laptop-screen{display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#fdfdfb}
-#hero-laptop .hero-laptop-screen img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
-#hero-laptop .hero-laptop-base{display:block;width:106%;height:9px;margin-inline:-3%;border:1px solid #789187;border-radius:2px 2px 68% 68%;background:linear-gradient(#b6c6bc,#5c766b)}
-#hero-laptop .hero-laptop-help{margin:13px 0 0;color:var(--muted);text-align:center;font-size:.88rem;font-weight:650}
-#hero-laptop .hero-laptop-info{margin-top:16px;padding:14px 15px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-align:left}
-#hero-laptop .hero-laptop-type{font-size:.79rem;font-weight:800;color:var(--green);margin:0 0 4px}
-#hero-laptop .hero-laptop-info h2{font-size:clamp(1.15rem,2.9vw,1.65rem);line-height:1.24;letter-spacing:-.03em;margin:0 0 8px;color:var(--ink);overflow-wrap:anywhere}
-#hero-laptop .hero-laptop-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-#hero-laptop .hero-laptop-links :is(button,a){min-height:44px;padding:7px 8px;font:inherit;font-size:.85rem;font-weight:750;color:var(--green);background:transparent;border:0;text-underline-offset:3px;cursor:pointer}
-#hero-laptop :is(button,a){scroll-margin-block-start:var(--laptop-header-clearance,105px)}
-#hero-laptop :is(button,a):focus-visible{outline:2px solid currentColor;outline-offset:3px}
-#hero-laptop .hero-laptop-help span{display:inline-block}
-@media(max-width:980px){#top > .hero #hero-laptop{grid-column:auto}}
-@media(max-width:720px){
-  #top > .hero{padding-block-end:10px}
-  #top > #so-lieu{padding-block-start:16px}
-  #top > .hero #hero-laptop{padding-top:0}
-  #hero-laptop .hero-laptop-help{margin-top:9px;font-size:.81rem;line-height:1.45}
-  #hero-laptop .hero-laptop-info{margin-top:10px;padding:10px 12px}
-}
-@media(max-width:390px){#hero-laptop .hero-laptop-help span{display:block}}
-#hero-laptop .hero-laptop-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#hero-laptop .hero-laptop-control.arrived{animation:hero-laptop-dive 620ms cubic-bezier(.16,.72,.28,1) both}
-@keyframes hero-laptop-dive{0%{transform:perspective(850px) rotateY(-36deg) rotateX(8deg) scale(.73);opacity:.58}100%{transform:none;opacity:1}}
-@media(max-width:720px){#top > .hero #hero-laptop{width:min(100%,430px);order:1}#hero-laptop .hero-laptop-shell{border-radius:11px 11px 6px 6px;padding:10px 7px 7px}}
-#hero-laptop .hero-laptop-control{perspective:1080px}
-#hero-laptop .hero-laptop-rig{transform-style:preserve-3d;transform:rotateY(var(--yaw,0deg)) rotateX(var(--pitch,0deg));transform-origin:50% 58%}
-#hero-laptop .hero-laptop-shell{border:1px solid #66716d;border-bottom:4px solid #303a36;background:#111714;box-shadow:0 4px 8px #12221936;backface-visibility:hidden}
-#hero-laptop .hero-laptop-screen{grid-template-columns:35% 65%;background:linear-gradient(115deg,#d6e8db,#243c32);isolation:isolate}
-#hero-laptop .hero-laptop-screen img{grid-row:1;min-width:0;min-height:0}
-#hero-laptop .hero-laptop-screen .hero-laptop-wallpaper{grid-column:1;object-fit:contain;object-position:center bottom}
-#hero-laptop .hero-laptop-screen #hero-laptop-art{grid-column:2;object-fit:contain;width:94%;height:86%;border-radius:5px;filter:drop-shadow(0 4px 7px #071a15a0)}
-#hero-laptop .hero-laptop-base{position:relative;display:block;height:clamp(27px,6vw,52px);width:106%;margin-inline:-3%;border:1px solid #7b8882;border-bottom:5px solid #46554e;border-radius:3px 3px 13px 13px;background:linear-gradient(180deg,#82918a,#bac7bf);clip-path:polygon(4% 0,96% 0,100% 89%,98% 100%,2% 100%,0 89%);box-shadow:inset 0 2px 1px #dce4df;backface-visibility:hidden}
-#hero-laptop .hero-laptop-keys,#hero-laptop .hero-laptop-trackpad{position:absolute;display:block;left:50%;translate:-50% 0;border-radius:4px}
-#hero-laptop .hero-laptop-keys{inset-block-start:12%;width:70%;height:44%;background:repeating-linear-gradient(90deg,#1b2520 0 5%,#606d66 5% 6.2%);box-shadow:inset 0 -2px #111914}
-#hero-laptop .hero-laptop-trackpad{inset-block-start:62%;width:30%;height:30%;background:#bfcac3;border:1px solid #73817a}
-#hero-laptop .hero-laptop-counter{margin:0;color:var(--muted);font-size:.8rem}
-@media(prefers-reduced-motion:reduce){#hero-laptop .hero-laptop-control,#hero-laptop .hero-laptop-rig{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -1275,29 +1229,7 @@ window.portfolioLang={on,t:lookup,set:setLanguage,static:translatePage,data:tran
   });
 })();
 </script>
-  <section id="hero-laptop" class="hero-laptop" aria-label="Tuyển tập trong laptop">
-    <button id="hero-laptop-control" class="hero-laptop-control" type="button" aria-expanded="false" aria-controls="hero-laptop-info" aria-describedby="hero-laptop-help" aria-label="Bấm để bốc một dự án">
-      <span class="hero-laptop-rig">
-        <span class="hero-laptop-shell">
-          <span class="hero-laptop-screen"><img class="hero-laptop-wallpaper" src="images/khoa.jpg" alt="" width="1000" height="1256" decoding="async" draggable="false"><img id="hero-laptop-art" src="banners/giuong-tu-dep-video-a.jpg" alt="Giường Tủ Đẹp" width="1920" height="1080" decoding="async" fetchpriority="high" draggable="false"></span>
-        </span>
-        <span class="hero-laptop-base" aria-hidden="true"><span class="hero-laptop-keys"></span><span class="hero-laptop-trackpad"></span></span>
-      </span>
-    </button>
-    <p id="hero-laptop-help" class="hero-laptop-help"><span>Kéo để xoay</span> <span>Chạm để bốc dự án</span></p>
-    <div id="hero-laptop-info" class="hero-laptop-info" hidden>
-      <p id="hero-laptop-type" class="hero-laptop-type"></p>
-      <h2 id="hero-laptop-name"></h2>
-      <p id="hero-laptop-counter" class="hero-laptop-counter"></p>
-      <div class="hero-laptop-links">
-        <button id="hero-laptop-prev" type="button">Dự án trước</button>
-        <button id="hero-laptop-next" type="button">Dự án sau</button>
-        <button id="hero-laptop-random" type="button">Bốc dự án</button>
-        <a id="hero-laptop-link" href="#da-giuong-tu-dep-video">Xem dự án đầy đủ</a>
-      </div>
-      <span id="hero-laptop-status" class="hero-laptop-sr" aria-live="polite"></span>
-    </div>
-  </section>
+  <figure class="hero-photo"><img src="images/khoa-avatar-2.jpg" alt="Chân dung Nguyễn Khoa" width="480" height="480" decoding="async" fetchpriority="high"><figcaption>Nguyễn Khoa · 2026</figcaption></figure>
 </div>
 
 <section id="so-lieu"><div class="wrap"><p class="kicker" style="color:#fff!important;background:#075333!important;-webkit-text-fill-color:#fff!important">Số liệu</p><h2>Portfolio qua <mark>con số.</mark></h2><div class="stats" id="stats"></div><p class="stats-note">Các ảnh có thể là ảnh sản phẩm, ảnh ghép hoặc trang trình bày dự án.</p></div></section>
@@ -1772,7 +1704,7 @@ fetch('content.json?t=' + Date.now()).then(r => {if(!r.ok) throw new Error('Cont
   const listedTools=new Set(['Photoshop','Illustrator','Canva','CapCut PC','Premiere Pro','After Effects','Cinema 4D','Maya']);
   const items=C.skills.filter(s=>!String(s.value).split(',').every(tool=>listedTools.has(tool.trim()))).map(s=>[s.name,s.value]);
   $('skills').append(...items.map(([h, v], i) => { const d = el('div', 'skill rv'); d.style.background = pastel[i % pastel.length]; d.append(el('h3', '', h), el('p', '', v)); return d; }));
-  P_ = P; window.dispatchEvent(new CustomEvent('portfolio-projects-ready',{detail:P})); route(true); addEventListener('hashchange', () => route(false));
+  P_ = P; route(true); addEventListener('hashchange', () => route(false));
   const returnAnchor=portfolioLang.transfer?.anchor;
   if(returnAnchor)requestAnimationFrame(()=>requestAnimationFrame(()=>{
     const target=$(returnAnchor);
@@ -1987,111 +1919,40 @@ function reveal() {
   button.hidden = false;
 })();
 </script>
-<script id="portfolio-laptop-dive-script">
+<script id="portrait-motion">
 (()=>{
-  const $=id=>document.getElementById(id);
-  const figure=$('hero-laptop'),control=$('hero-laptop-control'),info=$('hero-laptop-info'),help=$('hero-laptop-help'),name=$('hero-laptop-name'),label=$('hero-laptop-type'),prev=$('hero-laptop-prev'),next=$('hero-laptop-next'),link=$('hero-laptop-link'),live=$('hero-laptop-status');
-  if(!figure||!control)return;
-  let art=$('hero-laptop-art'),request=0,requested=0;
-  const T=portfolioLang.t;
-  const counter=$('hero-laptop-counter'),random=$('hero-laptop-random');
-  const first={title:'Giường Tủ Đẹp',type:'Video sản phẩm',asset:'banners/giuong-tu-dep-video-a.jpg',slug:'giuong-tu-dep-video'};
-  let picked=[first],deck=[];
-  window.addEventListener('portfolio-projects-ready',e=>{
-    const other=e.detail.filter(p=>p.slug!==first.slug).map(p=>({title:p.title,type:p.groups?.[0]||p.brand,asset:p.bannerImage||(p.images?.[p.cover??0]||p.images?.[0])?.src,slug:p.slug}));
-    picked=[first,...other];deck=[];
-    if(opened)showCase(current);
-  },{once:true});
-  const rm=matchMedia('(prefers-reduced-motion: reduce)'),hover=matchMedia('(hover:hover) and (pointer:fine)');
-  let current=0,opened=false,yaw=0,pitch=0,frame=0,drag=null,suppress=false,override=false,visible=true;
-  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
-  function draw(){frame=0;control.style.setProperty('--yaw',yaw+'deg');control.style.setProperty('--pitch',pitch+'deg');}
-  function paint(){if(!frame)frame=requestAnimationFrame(draw);}
-  function showCase(i){
-    const idx=(i+picked.length)%picked.length;
-    requested=idx;
-    const token=++request,p=picked[idx];
-    const save=loaded=>{
-      if(token!==request)return;
-      if(loaded){art.replaceWith(loaded);art=loaded;}
-      current=idx;art.alt=p.title;name.textContent=p.title;label.textContent=T(p.type);link.href='#da-'+p.slug;
-      counter.textContent=(current+1)+' / '+picked.length;
-      live.textContent=name.textContent+' · '+counter.textContent;
-    };
-    if(p.asset===art.getAttribute('src')){save();return;}
-    const candidate=new Image();
-    candidate.id='hero-laptop-art';candidate.draggable=false;candidate.decoding='async';
-    const fail=()=>{if(token===request){requested=current;live.textContent=T('Không tải được ảnh dự án.');}};
-    candidate.onload=()=>{if(candidate.decode)candidate.decode().then(()=>save(candidate),()=>save(candidate));else save(candidate);};
-    candidate.onerror=fail;candidate.src=p.asset;
-  }
-  function refreshHelp(){
-    control.setAttribute('aria-expanded',String(opened));info.hidden=!opened;
-    control.setAttribute('aria-label',T('Bấm để bốc một dự án'));
-  }
-  function drawProject(){
-    if(picked.length<2){live.textContent=T('Thư viện chưa tải xong.');return;}
-    if(!deck.length){
-      deck=picked.map((_,i)=>i);
-      for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
-      if(deck[0]===current)[deck[0],deck[1]]=[deck[1],deck[0]];
+  const hero=document.querySelector('#top > .hero');
+  const portrait=hero?.querySelector('.hero-photo');
+  if(!portrait || !window.matchMedia) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop=matchMedia('(hover: hover) and (pointer: fine)');
+  let visible=true, frame=0, nextX=0,nextY=0,nextR=0, scrollMode=false;
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  function draw(){
+    frame=0;
+    if(reduce.matches||!visible){nextX=0;nextY=0;nextR=0;}
+    else if(scrollMode){
+      const r=portrait.getBoundingClientRect(), vh=window.innerHeight||1;
+      nextX=0;nextY=r.height?clamp((r.top+r.height/2-vh*.46)*.044,-14,14):0;nextR=0;
     }
-    opened=true;refreshHelp();showCase(deck.shift());
+    portrait.style.setProperty('--portrait-x',nextX.toFixed(2)+'px');
+    portrait.style.setProperty('--portrait-y',nextY.toFixed(2)+'px');
+    portrait.style.setProperty('--portrait-r',nextR.toFixed(2)+'deg');
   }
-  control.addEventListener('click',e=>{
-    if(suppress&&e.detail>0){suppress=false;return;}
-    suppress=false;drawProject();
-  });
-  random.addEventListener('click',drawProject);
-  control.addEventListener('pointerdown',e=>{
-    if(drag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
-    suppress=false;
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};
-    try {control.setPointerCapture(e.pointerId);} catch {}
-  });
-  control.addEventListener('pointermove',e=>{
-    if(drag&&e.pointerId===drag.id){
-      const x=e.clientX-drag.x,y=e.clientY-drag.y;
-      if(!drag.moved&&Math.abs(x)<5)return;
-      override=true;drag.moved=true;control.classList.add('dragging');
-      yaw=clamp(drag.yaw+x*.20,-29,29);pitch=clamp(drag.pitch-y*.07,-7,7);paint();return;
-    }
-    if(drag||override||rm.matches||!hover.matches||e.pointerType==='touch')return;
-    const b=control.getBoundingClientRect();if(!b.width||!b.height)return;
-    yaw=clamp(((e.clientX-b.left)/b.width-.5)*9,-4.5,4.5);
-    pitch=clamp(((e.clientY-b.top)/b.height-.5)*-5,-2.5,2.5);paint();
+  function queue(){if(!frame)frame=requestAnimationFrame(draw);}
+  function reset(){scrollMode=false;nextX=0;nextY=0;nextR=0;queue();}
+  function scroll(){if(reduce.matches||desktop.matches||!visible)return;scrollMode=true;queue();}
+  hero.addEventListener('pointermove',e=>{
+    if(reduce.matches||!visible||!desktop.matches||e.pointerType==='touch')return;
+    const b=hero.getBoundingClientRect();if(!b.width||!b.height)return;
+    const x=clamp((e.clientX-b.left)/b.width-.5,-.5,.5),y=clamp((e.clientY-b.top)/b.height-.5,-.5,.5);
+    scrollMode=false;nextX=x*24;nextY=y*18;nextR=x*2.4;queue();
   },{passive:true});
-  function end(e){if(!drag||drag.id!==e.pointerId)return;suppress=drag.moved;drag=null;control.classList.remove('dragging');}
-  control.addEventListener('pointerup',end);control.addEventListener('pointercancel',end);control.addEventListener('lostpointercapture',end);
-  control.addEventListener('pointerleave',()=>{if(!drag&&!override){yaw=0;pitch=0;paint();}},{passive:true});
-  function scroll(){
-    if(hover.matches||rm.matches||override||drag||!visible||opened)return;
-    const b=figure.getBoundingClientRect();if(!b.height)return;
-    pitch=clamp((b.top+b.height/2-(window.innerHeight||1)*.5)*.013,-5,5);paint();
-  }
+  hero.addEventListener('pointerleave',reset,{passive:true});
   window.addEventListener('scroll',scroll,{passive:true});
-  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)scroll();}).observe(figure);
-  control.addEventListener('keydown',e=>{
-    if(!['ArrowLeft','ArrowRight','Home','Escape'].includes(e.key))return;
-    if(e.key==='Escape'){if(opened){e.preventDefault();opened=false;refreshHelp();}return;}
-    e.preventDefault();override=true;
-    yaw=e.key==='Home'?0:clamp(yaw+(e.key==='ArrowLeft'?-10:10),-29,29);
-    if(e.key==='Home')pitch=0;paint();
-  });
-  function clearHeader(){
-    const edge=(document.querySelector('body > header')?.getBoundingClientRect().bottom||0)+10;
-    figure.style.setProperty('--laptop-header-clearance',edge+'px');
-    const active=document.activeElement;
-    if(figure.contains(active)){
-      const top=active.getBoundingClientRect().top;
-      if(top<edge)scrollBy({top:top-edge,behavior:'instant'});
-    }
-  }
-  figure.addEventListener('focusin',()=>requestAnimationFrame(clearHeader));
-  window.addEventListener('resize',()=>requestAnimationFrame(clearHeader),{passive:true});
-  clearHeader();
-  prev.addEventListener('click',()=>showCase(requested-1));
-  next.addEventListener('click',()=>showCase(requested+1));
+  window.addEventListener('resize',scroll,{passive:true});
+  if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)scroll();else reset();}).observe(hero);
+  for(const media of [reduce,desktop]) if(media.addEventListener) media.addEventListener('change',()=>{reset();scroll()});
   scroll();
 })();
 </script>

@@ -434,6 +434,22 @@ main #du-an,main #thu-vien,.hero-photo,.about .photo,.collab-panel,.collab-list 
   .featured-info p,:is(#du-an,#thu-vien) .card small,.collab-list span { line-height:1.55; }
 }
 .card:hover .go,.card:focus-visible .go { background:var(--green); color:#fff; border-color:var(--green); }
+
+.featured-card { padding-bottom:10px; }
+.featured-card:first-child .featured-visual { display:grid; place-items:center; }
+.featured-card:first-child img { aspect-ratio:4/3; }
+.featured-info p { font-size:1.04rem; line-height:1.6; }
+.video-shelf { padding-block:clamp(36px,6vw,70px) 16px; }
+.video-samples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(22px,3vw,38px); margin-top:22px; }
+.video-sample { display:flex; flex-direction:column; gap:9px; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:12px; }
+.video-sample img { width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#fff; border:1px solid var(--line); }
+.video-sample strong { font-size:1.01rem; font-weight:800; line-height:1.45; }
+.video-sample span { margin-top:auto; color:var(--green); font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+.video-links,.skill-evidence { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:16px; }
+#toolkit { scroll-margin-top:90px; }
+.skill-evidence a { display:inline-flex; align-items:center; min-height:44px; border:1px solid var(--green); border-radius:99px; padding:4px 14px; color:var(--green); font-weight:800; }
+.toolkit-course { margin-top:14px; color:var(--muted); font-weight:600; }
+@media(max-width:700px) { .video-samples { grid-template-columns:1fr; gap:28px; } .featured-card:first-child img { aspect-ratio:1; } }
 </style>
 </head>
 <body>
@@ -458,10 +474,18 @@ main #du-an,main #thu-vien,.hero-photo,.about .photo,.collab-panel,.collab-list 
 <section id="du-an" class="wrap">
   <p class="kicker rv">Tuyển tập 2022 — 2026</p>
   <div class="work-intro"><div><h2 class="rv">Dự án <mark>nổi bật</mark></h2>
-  <p class="lead rv">Ba dự án, từ bao bì thực phẩm và nhận diện thương hiệu đến video sản phẩm.</p></div>
+  <p class="lead rv">Tác phẩm chọn lọc: thiết kế chiến dịch, bao bì và nhận diện thương hiệu.</p></div>
   <a class="section-link" href="#thu-vien">Xem tất cả dự án ↓</a></div>
   <div class="featured" id="featured"></div>
   <div class="section-next"><a class="section-link" href="#hop-tac">Xem các đơn vị mình đã làm cùng ↓</a></div>
+</section>
+
+<section id="video-youtube" class="wrap video-shelf" aria-labelledby="youtube-title">
+  <p class="kicker">Video sản phẩm</p>
+  <h2 id="youtube-title">Xem trên YouTube</h2>
+  <p class="lead">Một số video đã đăng trên kênh Giường Tủ Đẹp, trích từ dự án mình thực hiện hoặc chỉ đạo thực hiện.</p>
+  <div id="video-samples" class="video-samples"></div>
+  <div class="video-links"><a class="section-link" href="#da-giuong-tu-dep-video">Xem toàn bộ dự án →</a><a class="section-link" href="https://www.youtube.com/@giuongtudep999" target="_blank" rel="noopener noreferrer">Mở kênh Giường Tủ Đẹp ↗</a></div>
 </section>
 
 <section id="hop-tac" class="wrap collaborations" aria-labelledby="hop-tac-title">
@@ -504,8 +528,12 @@ main #du-an,main #thu-vien,.hero-photo,.about .photo,.collab-panel,.collab-list 
 </section>
 
 <section id="ky-nang" class="wrap">
-  <p class="kicker rv">Mình làm được gì</p>
-  <h2 class="rv">Kỹ năng &amp; <mark>học vấn</mark></h2>
+  <div id="toolkit">
+    <p class="kicker">Kỹ năng &amp; học tập</p>
+    <h2>Xem theo <mark>kỹ năng</mark></h2>
+    <div class="skill-evidence"><a href="#da-vicci-bao-bi">Bao bì</a><a href="#da-tra-hoa-lanh">Nhận diện</a><a href="#da-wan2care-worldcup">Thiết kế chiến dịch</a><a href="#video-youtube">Video sản phẩm</a></div>
+    <p class="toolkit-course"><strong>Google Skills:</strong> Hoàn thành khóa <a href="https://www.skills.google/course_templates/536" target="_blank" rel="noopener noreferrer">Introduction to Generative AI</a>.</p>
+  </div>
   <div class="skills" id="skills"></div>
 </section>
 
@@ -538,9 +566,9 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   $('stats').append(...[[P.length, 'dự án'], [total, 'thiết kế'], ...(clips ? [[clips, 'video sản phẩm']] : []), [C.experience.length, 'nơi đã làm']].map(([b, s]) => { const d = el('div'); d.append(el('b', '', b), el('small', '', s)); return d; }));
 
   const featured = [
-    ['vicci-bao-bi', '01 / Bao bì thực phẩm', 'Thiết kế bao bì cho các dòng sản phẩm VICCI.', 'work/vicci-bao-bi/02.jpg'],
-    ['tra-hoa-lanh', '02 / Nhận diện thương hiệu', 'Trưởng nhóm dự án nhận diện Trà Hoa Lành.', 'banners/tra-hoa-lanh-a.jpg'],
-    ['giuong-tu-dep-video', '03 / Video sản phẩm', 'Thực hiện hoặc chỉ đạo thực hiện 63 video sản phẩm nội thất.'],
+    ['wan2care-worldcup', '01 / Thiết kế chiến dịch', 'Thiết kế ấn phẩm mạng xã hội cho Wan2Care trong chiến dịch World Cup 2026.'],
+    ['vicci-bao-bi', '02 / Bao bì thực phẩm', 'Thiết kế bao bì cho các dòng sản phẩm VICCI.', 'work/vicci-bao-bi/02.jpg'],
+    ['tra-hoa-lanh', '03 / Nhận diện thương hiệu', 'Trưởng nhóm dự án nhận diện Trà Hoa Lành.', 'banners/tra-hoa-lanh-a.jpg'],
   ];
   featured.forEach(([slug, category, detail, cover]) => {
     const p = P.find(x => x.slug === slug);
@@ -558,6 +586,16 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
     }
     info.append(el('small', '', category), el('h3', '', p.title), el('p', '', detail), actions);
     card.append(photo, info); $('featured').append(card);
+  });
+
+  const furniture = P.find(p => p.slug === 'giuong-tu-dep-video');
+  const picks = (furniture?.clips || []).filter(c => c.kind !== 'short').slice(0, 3);
+  picks.forEach(c => {
+    if (!/^[A-Za-z0-9_-]{11}$/.test(c.id)) return;
+    const a = el('a', 'video-sample'); a.href = 'https://www.youtube.com/watch?v=' + c.id; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    const im = el('img'); im.src = 'https://i.ytimg.com/vi/' + c.id + '/mqdefault.jpg'; im.alt = ''; im.loading = 'lazy'; im.width = 320; im.height = 180;
+    const title = el('strong', '', c.title);
+    a.append(im, title, el('span', '', 'Xem trên YouTube ↗')); $('video-samples').append(a);
   });
 
   // polaroid dự án

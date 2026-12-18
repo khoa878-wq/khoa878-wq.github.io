@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <script>/* link cũ /?sua → trang sửa nội dung */ if (new URLSearchParams(location.search).has('sua')) location.replace('sua.html' + location.search + location.hash); else if (location.search === '?v=2') history.replaceState(null, '', './' + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>
+try { if (localStorage.getItem('khoa-portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Portfolio của Nguyễn Khoa: thiết kế nhận diện, bao bì, ấn phẩm truyền thông và video ngắn tại TP.HCM.">
 <title>Nguyễn Khoa · Graphic Designer</title>
@@ -467,13 +471,46 @@ main #du-an,main #thu-vien,.hero-photo,.about .photo,.collab-panel,.collab-list 
 #kinh-nghiem .experience-row:first-child { border-top:1px solid var(--line); }
 .experience-copy { max-width:72ch; }
 @media(max-width:620px){.about-details{grid-template-columns:1fr}.about-actions .btn{min-height:44px}#kinh-nghiem .experience-row:nth-child(n){grid-template-columns:1fr;gap:5px}}
+
+/* Sáng mặc định; chế độ tối chỉ đổi giao diện, giữ nguyên ảnh và video. */
+.theme-toggle[hidden] { display:none; }
+body > header .theme-toggle { min-width:44px; justify-content:center; font:inherit; font-size:.89rem; font-weight:800; color:var(--green); border:1px solid var(--green); cursor:pointer; }
+.theme-toggle svg { width:19px; height:19px; flex:none; }
+.theme-toggle .theme-sun { display:none; }
+:root[data-theme="dark"] .theme-toggle .theme-moon { display:none; }
+:root[data-theme="dark"] .theme-toggle .theme-sun { display:block; }
+@media(max-width:720px) { .theme-toggle #theme-text { display:none; } .top-actions .theme-toggle { padding-inline:8px; } }
+@media(max-width:380px) { .top-actions .mobile-work { display:none; } }
+::view-transition-old(root),::view-transition-new(root) { animation-duration:.22s; }
+:root[data-theme="dark"] {
+  color-scheme:dark; --surface:#111713; --paper:#111713; --ink:#f1f6f1; --muted:#c5d2c9;
+  --green:#a7e7b1; --red:#a7e7b1; --lime:#a7e7b1; --dk:#f1f6f1; --warm:#19221c; --sage:#1b2a20; --line:#45584b;
+}
+:root[data-theme="dark"] body > header { background:#111713f5; }
+:root[data-theme="dark"] :is(main #du-an,main #thu-vien,.featured-visual,.hero-photo,.about .photo,.collab-panel,.collab-list a,.note.mailnote,.video-sample img,#kinh-nghiem .slip:nth-child(n),#ky-nang .skill:nth-child(n),:is(#du-an,#thu-vien) .card .img) { background:#19221c; color:var(--ink); border-color:var(--line); }
+:root[data-theme="dark"] :is(main #thu-vien,#kinh-nghiem .slip:nth-child(n)) { background:var(--surface); }
+:root[data-theme="dark"] :is(#du-an,#thu-vien) :is(h2 mark,.featured-info h3,.featured-info .work-facts,.card strong) { color:var(--green); }
+:root[data-theme="dark"] :is(.featured-info small,.featured-info p,.card small,.skill p,.slip p,.note small,.collab-list span,.collab-lead,.lead,.about-details dd) { color:var(--muted); }
+:root[data-theme="dark"] :is(.note,.card,.slip,.skill,.photo,.polaroid-me) { color:var(--ink); }
+:root[data-theme="dark"] :is(#du-an,#thu-vien) .filters button { background:#19221c; color:var(--ink); border-color:var(--line); }
+:root[data-theme="dark"] :is(.btn.dark,.btn.dark:hover,.note .btn.dark,.note .btn.dark:hover,#thu-vien .about-cta,#thu-vien .about-cta:hover,.filters button[aria-pressed="true"],:is(#du-an,#thu-vien) .filters button[aria-pressed="true"],.case-meta .btn.dark,.card:hover .go,.card:focus-visible .go) { background:#a7e7b1; color:#142318; border-color:#a7e7b1; }
+:root[data-theme="dark"] .collab-list a:hover { background:#24342a; border-color:#a7e7b1; }
+:root[data-theme="dark"] .clip .th::after { color:#fff; }
+:root[data-theme="dark"] .card .go { border-color:var(--line); }
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="#top">Nguyễn Khoa<small>PORTFOLIO</small></a>
   <nav aria-label="Điều hướng chính"><a href="#du-an">Dự án</a><a href="#hop-tac">Hợp tác</a><a href="#gioi-thieu">Giới thiệu</a><a href="#lien-he">Liên hệ</a></nav>
-  <div class="top-actions"><a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a></div>
+  <div class="top-actions">
+    <a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a>
+    <button class="btn theme-toggle" id="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
+      <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.1A8.6 8.6 0 0 1 8.9 4 8.8 8.8 0 1 0 20 15.1Z"/></svg>
+      <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+      <span id="theme-text" aria-hidden="true">Giao diện tối</span>
+    </button>
+  </div>
 </div></header>
 
 <main id="top">
@@ -727,6 +764,34 @@ function reveal() {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin:'0px 0px -8% 0px' });
   document.querySelectorAll('.rv').forEach(x => io.observe(x));
 }
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById('theme-toggle');
+  const text = document.getElementById('theme-text');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const sync = () => {
+    const dark = root.dataset.theme === 'dark';
+    button.setAttribute('aria-pressed', String(dark));
+    text.textContent = dark ? 'Giao diện sáng' : 'Giao diện tối';
+    button.title = dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối';
+    meta.content = dark ? '#111713' : '#ffffff';
+  };
+  button.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const update = () => {
+      root.dataset.theme = next;
+      sync();
+      try { localStorage.setItem('khoa-portfolio-theme', next); } catch {}
+    };
+    if (typeof document.startViewTransition === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(update);
+    } else update();
+  });
+  sync();
+  button.hidden = false;
+})();
 </script>
 </body>
 </html>

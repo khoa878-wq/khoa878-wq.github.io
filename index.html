@@ -364,6 +364,42 @@ main #thu-vien{width:100%;margin:0;padding:clamp(38px,7vw,85px) max(16px,calc((1
 #thu-vien .about-cta:hover { background:#eaffaa; text-decoration:underline; }
 #gioi-thieu .kicker { color:#dbfa76; }
 #gioi-thieu #intro { color:#e7eddd; border-inline-start:3px solid #dbfa76; padding-inline-start:14px; }
+
+/* Nền trắng xuyên suốt; các mảng nhỏ dùng trắng ngà và xanh lá nhẹ để phân cấp. */
+:root { color-scheme:light; --paper:#ffffff; --ink:#202520; --muted:#505a50; --red:#963e32; --green:#28623b; --dk:#202520; --lime:#dbfa76; --surface:#fff; --warm:#fcfbf7; --sage:#eef6ed; --line:#d7e1d4; }
+body { background:var(--surface); color:var(--ink); }
+body > header { background:#fffffff5; border-bottom:1px solid var(--line); }
+body > header a:hover { color:var(--red); }
+.brand small { color:var(--green); }
+.hero-photo { background:#f3f7f2; border:1px solid var(--line); }
+.kicker,.hero .kicker,:is(#du-an,#thu-vien) .kicker,#gioi-thieu .kicker,.collab-panel .kicker { color:var(--red); }
+.kicker::before,:is(#du-an,#thu-vien) .kicker::before { background:currentColor; }
+h2 mark { color:var(--green); background:linear-gradient(transparent 68%,#e0efdc 68% 94%,transparent 94%); }
+main #du-an { background:var(--warm); border-block:1px solid #ebe8df; }
+main #thu-vien { background:var(--surface); border-block:1px solid var(--line); }
+:is(#du-an,#thu-vien) .lead { color:var(--muted); }
+.featured-visual,:is(#du-an,#thu-vien) .card .img { background:#f3f1e9; }
+.featured-info,.featured-card:first-child .featured-info { border-bottom-color:var(--line); }
+.collab-panel,.collab-list a:hover { background:var(--sage); border-color:#c5d9c4; color:var(--ink); }
+.collab-list a { background:var(--surface); border-color:#c5d9c4; color:var(--ink); }
+.collab-list a:hover { border-color:var(--green); }
+.collab-lead,.collab-list span { color:var(--muted); }
+.collab-list .collab-arrow { color:var(--green); }
+#gioi-thieu #intro { color:var(--ink); border-inline-start-color:#6c9b72; }
+.about .photo { background:var(--warm); border:1px solid var(--line); }
+:is(#du-an,#thu-vien) .filters button[aria-pressed="true"],.filters button[aria-pressed="true"] { background:#e6f1e4; border-color:#599069; color:#20522e; }
+.btn,.btn:hover,.btn.dark,.note .btn.dark,.note .btn.dark:hover { box-shadow:none; }
+.btn.dark,.note .btn.dark { background:var(--sage); border-color:#599069; color:#20522e; }
+#thu-vien .about-cta { background:#e6f1e4; border-color:#599069; color:#20522e; }
+#thu-vien .about-cta:hover { background:#d3e8d2; }
+#kinh-nghiem .slip:nth-child(n),#ky-nang .skill { background:var(--warm); border:1px solid var(--line); }
+#kinh-nghiem .slip:nth-child(2n),#ky-nang .skill:nth-child(2n) { background:var(--sage); }
+.note.mailnote { background:var(--sage); border:1px solid var(--line); }
+footer,.case-head,.case-nav,.case-banner { border-color:var(--line); }
+.case-head { position:static; background:transparent; }
+.case-meta a,.case-nav a:hover strong { color:var(--green); }
+.case-meta .btn.dark { color:#20522e; }
+.gallery a { background:var(--warm); box-shadow:0 4px 15px #23372212; }
 </style>
 </head>
 <body>
@@ -456,7 +492,7 @@ main #thu-vien{width:100%;margin:0;padding:clamp(38px,7vw,85px) max(16px,calc((1
 const $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const designs = p => (p.images || []).reduce((n, i) => n + (i.n || 1), 0); // ảnh lưới ghi n = số bài bên trong
-const pastel = ['var(--lime)', '#ffffff', '#cdeec0', '#f4f4ef'];
+const pastel = ['var(--warm)', 'var(--sage)'];
 fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   const P = C.projects.filter(p => !p.hidden), S = C.site;
   const total = P.reduce((n, p) => n + designs(p), 0);

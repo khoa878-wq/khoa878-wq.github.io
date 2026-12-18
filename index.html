@@ -945,9 +945,6 @@ body > header .header-language .u448-p{width:188px;top:50px;right:0;bottom:auto;
     <ul class="u448-p" role="listbox" aria-label="Ngôn ngữ phần giới thiệu" tabindex="-1">
       <li class="u448-o" role="option" lang="vi" data-code="VI" style="--i:0"><span>Tiếng Việt</span><em>VI</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
       <li class="u448-o" role="option" lang="en" data-code="EN" style="--i:1"><span>English</span><em>EN</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
-      <li class="u448-o" role="option" lang="ja" data-code="JA" style="--i:2"><span>日本語</span><em>JA</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
-      <li class="u448-o" role="option" lang="zh-Hans" data-code="ZH" style="--i:3"><span>简体中文</span><em>ZH</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
-      <li class="u448-o" role="option" lang="es" data-code="ES" style="--i:4"><span>Español</span><em>ES</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg></li>
     </ul>
   </div>
   <p class="u448-live" role="status"></p>
@@ -1003,10 +1000,7 @@ body > header .header-language .u448-p{width:188px;top:50px;right:0;bottom:auto;
 const copy=document.querySelector('#top .hero-copy.u419'),h=copy.querySelector('h1');
 const [,,sub,work,about]=[
 ['Mình','là','Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.','Xem dự án nổi bật','Về mình'],
-['I’m','','Brand identity, packaging, visual communication and short videos.','Featured work','About me'],
-['こんにちは','','ブランド開発、パッケージ、広告デザイン、ショート動画を手がけています。','主な作品','自己紹介'],
-['我是','','品牌视觉识别、包装设计、视觉传达与短视频。','精选项目','关于我'],
-['Soy','','Identidad de marca, empaques, comunicación visual y vídeos cortos.','Proyectos destacados','Sobre mí']][k];
+['I’m','','Brand identity, packaging, visual communication and short videos.','Featured work','About me']][k];
 h.setAttribute('aria-label','Nguyễn Khoa');
 copy.querySelector('.u419-sub').textContent=sub;
 copy.querySelector('.u419-p').firstChild.nodeValue=work;copy.querySelector('.u419-s').lastChild.nodeValue=about;

@@ -906,12 +906,24 @@ html body>header.u412{inset:12px max(3%,calc((100% - 1320px)/2)) auto;border-rad
 }
 @media(max-width:560px){.practice,#quy-trinh ol{grid-template-columns:1fr}.practice h3{margin-top:16px}.practice p{margin-bottom:16px}.appmarks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 8px}.appmarks span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#top .practice a,#top .card,#top .featured-card{transform:none!important}}
+/* Layout: let the work lead. Keep the existing palette and feature behaviour. */
+#top > .hero{padding-block:clamp(38px,5.5vw,76px) clamp(34px,4vw,58px)}
+#top > .hero .hero-photo{max-width:280px;justify-self:end}
+#top > #du-an{padding-block:clamp(32px,4.6vw,64px) clamp(54px,7vw,96px)}
+#top > #du-an .featured{gap:clamp(22px,3.5vw,46px)}
+#top > #video-youtube{padding-block:clamp(36px,5vw,64px)}
+@media(max-width:720px){
+  #top > .hero{padding:clamp(54px,11vw,74px) 6% 32px;gap:14px}
+  #top > .hero .hero-photo{width:clamp(108px,32vw,168px);justify-self:center}
+  #top > .hero .u419 h1{font-size:clamp(44px,12.8vw,70px)}
+  #top > #du-an .featured{row-gap:30px}
+}
 </style>
 </head>
 <body>
 <header class="u412"><div class="wrap bar">
   <a class="brand" href="#top">Nguyễn Khoa<small>PORTFOLIO</small></a>
-  <nav id="sections" aria-label="Điều hướng chính"><div><a style="--i:0" href="#gioi-thieu">Giới thiệu</a><a style="--i:1" href="#expertise">Năng lực</a><a style="--i:2" href="#kinh-nghiem">Hành trình</a><a style="--i:3" href="#so-lieu">Số liệu</a><a style="--i:4" href="#quy-trinh">Quy trình</a><a style="--i:5" href="#ky-nang">Công cụ</a><a class="small-contact" style="--i:6" href="#lien-he">Liên hệ</a></div></nav>
+  <nav id="sections" aria-label="Điều hướng chính"><div><a style="--i:0" href="#du-an">Dự án</a><a style="--i:1" href="#thu-vien">Thư viện</a><a style="--i:2" href="#gioi-thieu">Giới thiệu</a><a style="--i:3" href="#expertise">Năng lực</a><a style="--i:4" href="#kinh-nghiem">Kinh nghiệm</a><a class="small-contact" style="--i:5" href="#lien-he">Liên hệ</a></div></nav>
   <div class="top-actions">
     <a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a>
     <button class="btn theme-toggle" id="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
@@ -1051,30 +1063,6 @@ copy.querySelector('.u419-p').firstChild.nodeValue=work;copy.querySelector('.u41
   <figure class="hero-photo"><img src="images/khoa-avatar-2.jpg" alt="Chân dung Nguyễn Khoa" width="480" height="480"><figcaption>Nguyễn Khoa · 2026</figcaption></figure>
 </div>
 
-<div class="folio-band" aria-hidden="true"><div><span>Nhận diện thương hiệu ✳ Bao bì ✳ Đồ họa truyền thông ✳ Video sản phẩm ✳ </span><span>Nhận diện thương hiệu ✳ Bao bì ✳ Đồ họa truyền thông ✳ Video sản phẩm ✳ </span><span>Nhận diện thương hiệu ✳ Bao bì ✳ Đồ họa truyền thông ✳ Video sản phẩm ✳ </span></div></div>
-<section id="gioi-thieu" class="wrap about">
-  <figure class="photo rv"><span class="pin"></span><img src="images/khoa.jpg" alt="Nguyễn Khoa tại nơi làm việc" width="1000" height="1256" loading="lazy"><span>ở chỗ làm, 2026</span></figure>
-  <div class="rv">
-    <p class="kicker">Giới thiệu</p>
-    <h2>Một chút<br>về <mark>mình.</mark></h2>
-    <p class="about-role">Graphic Designer · TP.HCM</p>
-    <p class="lead" id="intro">Mình thiết kế nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn cho mạng xã hội.</p>
-    <dl class="about-details">
-      <div><dt>Trọng tâm</dt><dd>Nhận diện · Bao bì · Nội dung hình ảnh</dd></div>
-      <div><dt>Học vấn</dt><dd>Cao đẳng FPT Polytechnic · Graphic Design · 2024–2026</dd></div>
-    </dl>
-    
-    <div class="about-actions"><a class="btn dark" href="#lien-he">Liên hệ với mình</a><a class="section-link" href="#expertise">Xem năng lực ↓</a></div>
-  </div>
-</section>
-
-<section class="wrap" id="expertise"><p class="kicker">Năng lực chuyên môn</p><h2>Mình làm <mark>gì?</mark></h2>
-<div class="practice"><a href="#da-tra-hoa-lanh"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 3l7 16ZM3 15h18"/></svg>01</div><h3>Nhận diện thương hiệu</h3><p>Từ logo, kiểu chữ đến màu sắc và ứng dụng trên bộ sản phẩm trà.</p><strong>Trà Hoa Lành <span aria-hidden="true">↗</span></strong></a><a href="#da-vicci-bao-bi"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5"/></svg>02</div><h3>Thiết kế bao bì</h3><p>Sắp xếp hình ảnh, tên sản phẩm và thông tin trên từng mặt bao bì.</p><strong>VICCI <span aria-hidden="true">↗</span></strong></a><a href="#da-wan2care-worldcup"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg>03</div><h3>Thiết kế chiến dịch</h3><p>Phát triển hình ảnh chủ đạo và triển khai thành chuỗi bài đăng mạng xã hội.</p><strong>Wan2Care <span aria-hidden="true">↗</span></strong></a><a href="#da-giuong-tu-dep-video"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>04</div><h3>Sản xuất video</h3><p>Lên ý tưởng, quay tại cửa hàng và nhà khách, dựng video dọc và ngang.</p><strong>Giường Tủ Đẹp <span aria-hidden="true">↗</span></strong></a></div></section>
-<section id="kinh-nghiem" class="wrap">
-  <p class="kicker rv">Hành trình &amp; dự án</p>
-  <h2 class="rv">Dấu mốc <mark>công việc.</mark></h2>
-  <a class="section-link" href="#du-an">Đi đến dự án nổi bật ↓</a> &nbsp; <a class="section-link" href="#hop-tac">Đã hợp tác cùng ↓</a><div class="exp" id="exp"></div>
-</section>
 <section id="du-an" class="wrap">
   <p class="kicker rv">Tuyển tập 2022 — 2026</p>
   <div class="work-intro"><div><h2 class="rv">Dự án <mark>nổi bật</mark></h2>
@@ -1082,7 +1070,7 @@ copy.querySelector('.u419-p').firstChild.nodeValue=work;copy.querySelector('.u41
   <a class="section-link" href="#thu-vien">Xem tất cả dự án ↓</a></div>
   <div class="featured u439" id="featured" aria-busy="true"><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <script>(()=>{const grid=document.currentScript.previousElementSibling;const observer=new MutationObserver(()=>{if(grid.querySelector('.featured-card')||document.getElementById('board')?.textContent.includes('Không tải được dữ liệu')){observer.disconnect();grid.querySelectorAll('.u439-sk').forEach(el=>el.remove());grid.setAttribute('aria-busy','false')}});observer.observe(grid,{childList:true});document.addEventListener('DOMContentLoaded',()=>observer.observe(document.getElementById('board'),{childList:true}),{once:true})})();</script>
-  <div class="section-next"><a class="section-link" href="#hop-tac">Xem các đơn vị mình đã làm cùng ↓</a></div>
+  <div class="section-next"><a class="section-link" href="#video-youtube">Xem video dự án ↓</a></div>
 </section>
 
 <section id="video-youtube" class="wrap video-shelf" aria-labelledby="youtube-title">
@@ -1092,6 +1080,17 @@ copy.querySelector('.u419-p').firstChild.nodeValue=work;copy.querySelector('.u41
   <div id="video-samples" class="video-samples"></div>
   <div class="video-links"><a class="section-link" href="#da-giuong-tu-dep-video">Xem toàn bộ dự án →</a><a class="section-link" href="https://www.youtube.com/@giuongtudep999" target="_blank" rel="noopener noreferrer">Mở kênh Giường Tủ Đẹp ↗</a></div>
 </section>
+
+<section id="thu-vien" aria-labelledby="thu-vien-title">
+  <p class="kicker">Tuyển tập đầy đủ</p>
+  <h2 id="thu-vien-title">Thư viện dự án</h2>
+  <p class="lead">Lọc theo lĩnh vực để tìm đúng loại tác phẩm bạn muốn xem.</p>
+  <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
+  <div class="board" id="board"></div>
+  <div class="section-next"><a class="section-link about-cta" href="#hop-tac">Xem các đơn vị mình đã làm cùng ↓</a></div>
+</section>
+
+<div class="folio-band" aria-hidden="true"><div><span>Nhận diện thương hiệu ✳ Bao bì ✳ Đồ họa truyền thông ✳ Video sản phẩm ✳ </span><span>Nhận diện thương hiệu ✳ Bao bì ✳ Đồ họa truyền thông ✳ Video sản phẩm ✳ </span><span>Nhận diện thương hiệu ✳ Bao bì ✳ Đồ họa truyền thông ✳ Video sản phẩm ✳ </span></div></div>
 
 <section id="hop-tac" class="wrap collaborations" aria-labelledby="hop-tac-title">
   <div class="collab-panel">
@@ -1124,16 +1123,29 @@ rm.addEventListener('change',start);new ResizeObserver(fill).observe(mq);documen
   </div>
 </section>
 
-<section id="thu-vien" aria-labelledby="thu-vien-title">
-  <p class="kicker">Tuyển tập đầy đủ</p>
-  <h2 id="thu-vien-title">Thư viện dự án</h2>
-  <p class="lead">Lọc theo lĩnh vực để tìm đúng loại tác phẩm bạn muốn xem.</p>
-  <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
-  <div class="board" id="board"></div>
-  <div class="section-next"><a class="section-link about-cta" href="#so-lieu">Xem số liệu ↓</a></div>
+<section id="gioi-thieu" class="wrap about">
+  <figure class="photo rv"><span class="pin"></span><img src="images/khoa.jpg" alt="Nguyễn Khoa tại nơi làm việc" width="1000" height="1256" loading="lazy"><span>ở chỗ làm, 2026</span></figure>
+  <div class="rv">
+    <p class="kicker">Giới thiệu</p>
+    <h2>Một chút<br>về <mark>mình.</mark></h2>
+    <p class="about-role">Graphic Designer · TP.HCM</p>
+    <p class="lead" id="intro">Mình thiết kế nhận diện thương hiệu, bao bì, ấn phẩm truyền thông và video ngắn cho mạng xã hội.</p>
+    <dl class="about-details">
+      <div><dt>Trọng tâm</dt><dd>Nhận diện · Bao bì · Nội dung hình ảnh</dd></div>
+      <div><dt>Học vấn</dt><dd>Cao đẳng FPT Polytechnic · Graphic Design · 2024–2026</dd></div>
+    </dl>
+    
+    <div class="about-actions"><a class="btn dark" href="#lien-he">Liên hệ với mình</a><a class="section-link" href="#expertise">Xem năng lực ↓</a></div>
+  </div>
 </section>
 
-
+<section class="wrap" id="expertise"><p class="kicker">Năng lực chuyên môn</p><h2>Mình làm <mark>gì?</mark></h2>
+<div class="practice"><a href="#da-tra-hoa-lanh"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 3l7 16ZM3 15h18"/></svg>01</div><h3>Nhận diện thương hiệu</h3><p>Từ logo, kiểu chữ đến màu sắc và ứng dụng trên bộ sản phẩm trà.</p><strong>Trà Hoa Lành <span aria-hidden="true">↗</span></strong></a><a href="#da-vicci-bao-bi"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5"/></svg>02</div><h3>Thiết kế bao bì</h3><p>Sắp xếp hình ảnh, tên sản phẩm và thông tin trên từng mặt bao bì.</p><strong>VICCI <span aria-hidden="true">↗</span></strong></a><a href="#da-wan2care-worldcup"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg>03</div><h3>Thiết kế chiến dịch</h3><p>Phát triển hình ảnh chủ đạo và triển khai thành chuỗi bài đăng mạng xã hội.</p><strong>Wan2Care <span aria-hidden="true">↗</span></strong></a><a href="#da-giuong-tu-dep-video"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg>04</div><h3>Sản xuất video</h3><p>Lên ý tưởng, quay tại cửa hàng và nhà khách, dựng video dọc và ngang.</p><strong>Giường Tủ Đẹp <span aria-hidden="true">↗</span></strong></a></div></section>
+<section id="kinh-nghiem" class="wrap">
+  <p class="kicker rv">Hành trình &amp; dự án</p>
+  <h2 class="rv">Dấu mốc <mark>công việc.</mark></h2>
+  <a class="section-link" href="#du-an">Đi đến dự án nổi bật ↓</a> &nbsp; <a class="section-link" href="#hop-tac">Đã hợp tác cùng ↓</a><div class="exp" id="exp"></div>
+</section>
 
 <section id="so-lieu"><div class="wrap"><p class="kicker">Số liệu</p><h2>Portfolio qua <mark>con số.</mark></h2><div class="stats" id="stats"></div></div></section>
 <section id="quy-trinh" class="wrap"><p class="kicker">Quy trình</p><h2>Từ ý tưởng đến <mark>bàn giao.</mark></h2><ol><li><span>01</span><h3>Nhận yêu cầu</h3><p>Xác định sản phẩm, người xem, kênh đăng và định dạng bàn giao.</p></li><li><span>02</span><h3>Lên ý tưởng</h3><p>Chọn hướng hình ảnh, phác bố cục hoặc viết kịch bản cho từng cảnh.</p></li><li><span>03</span><h3>Thực hiện</h3><p>Thiết kế ấn phẩm hoặc quay, dựng và chỉnh màu video.</p></li><li><span>04</span><h3>Hoàn thiện</h3><p>Rà lại thông tin, tiếp nhận góp ý và xuất bản theo từng kích thước.</p></li></ol></section>

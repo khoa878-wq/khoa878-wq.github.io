@@ -263,9 +263,12 @@ main section[id] { scroll-margin-top:90px; }
 .featured-card:hover { box-shadow:3px 4px 0 var(--ink); }
 .featured-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:contain; background:#e8e8e0; }
 .featured-info { padding:16px; display:flex; flex-direction:column; gap:7px; flex:1; }
-.featured-info small,.featured-info p { color:var(--muted); }
-.featured-info h3 { font-size:1.12rem; line-height:1.32; }
-.featured-info span { font-weight:800; margin-top:auto; padding-top:6px; }
+.featured-info small { color:#34342f; font-size:.95rem; font-weight:800; line-height:1.4; }
+.featured-info p { color:#30302a; font-size:1rem; line-height:1.55; }
+.featured-info h3 { color:var(--ink); font-size:clamp(1.22rem,2.6vw,1.55rem); line-height:1.3; overflow-wrap:anywhere; }
+.featured-actions { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:auto; }
+.featured-actions a { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); font-size:.95rem; font-weight:800; text-underline-offset:3px; }
+.featured-visual { display:block; }
 .all-work-title { margin-top:38px; font-size:1.25rem; }
 @media(max-width:900px) { .top-actions .mobile-work { display:inline-flex; } .featured { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:620px) {
@@ -372,18 +375,26 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   fillTrack($('r2'), ['Photoshop', 'Illustrator', 'CapCut PC', 'Premiere Pro', 'After Effects', 'Cinema 4D', 'Maya', 'Canva'], '·');
 
   const featured = [
-    ['vicci-bao-bi', 'Bao bì thực phẩm', 'Thiết kế bao bì cho các dòng sản phẩm VICCI.'],
-    ['tra-hoa-lanh', 'Nhận diện thương hiệu', 'Vai trò: trưởng nhóm dự án.'],
+    ['vicci-bao-bi', 'Bao bì thực phẩm', 'Thiết kế bao bì cho các dòng sản phẩm VICCI.', 'work/vicci-bao-bi/02.jpg'],
+    ['tra-hoa-lanh', 'Nhận diện thương hiệu', 'Vai trò: trưởng nhóm dự án.', 'banners/tra-hoa-lanh-a.jpg'],
     ['giuong-tu-dep-video', 'Video sản phẩm', 'Thực hiện hoặc chỉ đạo thực hiện 63 video sản phẩm nội thất.'],
   ];
-  featured.forEach(([slug, category, detail]) => {
+  featured.forEach(([slug, category, detail, cover]) => {
     const p = P.find(x => x.slug === slug);
     if (!p) return;
-    const a = el('a', 'featured-card'); a.href = '#da-' + p.slug;
-    const im = el('img'); im.src = (p.images?.[p.cover || 0] || p.images?.[0] || {}).src || ''; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
-    const info = el('div', 'featured-info');
-    info.append(el('small', '', category), el('h3', '', p.title), el('p', '', detail), el('span', '', 'Xem dự án →'));
-    a.append(im, info); $('featured').append(a);
+    const card = el('article', 'featured-card'), path = '#da-' + p.slug;
+    const photo = el('a', 'featured-visual'); photo.href = path; photo.setAttribute('aria-label', 'Xem dự án ' + p.title);
+    const im = el('img'); const asset = cover || (p.images?.[p.cover || 0] || p.images?.[0] || {}).src;
+    if (asset) im.src = asset; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; photo.append(im);
+    const info = el('div', 'featured-info'), actions = el('div', 'featured-actions');
+    const view = el('a', '', 'Xem dự án →'); view.href = path; view.setAttribute('aria-label', 'Xem dự án ' + p.title); actions.append(view);
+    if (asset) {
+      const original = el('a', '', 'Mở ảnh gốc ↗'); original.href = asset;
+      original.target = '_blank'; original.rel = 'noopener noreferrer';
+      original.setAttribute('aria-label', 'Mở ảnh gốc: ' + p.title + ' (tab mới)'); actions.append(original);
+    }
+    info.append(el('small', '', category), el('h3', '', p.title), el('p', '', detail), actions);
+    card.append(photo, info); $('featured').append(card);
   });
 
   // polaroid dự án

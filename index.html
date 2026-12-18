@@ -1025,7 +1025,8 @@ body.viewing #case { animation-duration:var(--motion-case); }
 #top > .hero .hero-photo::before{inset:7px -8px -8px 7px;border-color:var(--line);transform:none;pointer-events:none}
 #top > .hero .hero-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 34%;border-radius:inherit;mix-blend-mode:normal;filter:none;transform:translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0) rotate(var(--portrait-r,0deg));transition:transform 180ms cubic-bezier(.22,.7,.25,1)}
 #top > .hero .u419 h1 .u419-w>span{animation:name-settle 440ms cubic-bezier(.18,.68,.22,1) calc(var(--i,0)*85ms) both;transform:none}
-@keyframes name-settle{from{opacity:.2;transform:translate3d(0,.17em,0)}to{opacity:1;transform:none}}
+@keyframes name-settle{from{opacity:1;transform:translate3d(0,.08em,0)}to{opacity:1;transform:none}}
+#top > .hero .u419 .u419-rise{animation:none;opacity:1;transform:none}
 #top #du-an .featured-card .featured-info,#top #thu-vien .card .cap{border-bottom:1px solid var(--line);padding-bottom:15px}
 #top #du-an .featured-visual,#top #thu-vien .card .img{border-radius:10px}
 @media(min-width:1000px){#top #thu-vien .board{grid-template-columns:repeat(3,minmax(0,1fr));gap:35px 28px}}
@@ -1071,6 +1072,12 @@ body.viewing #case { animation-duration:var(--motion-case); }
 const on = new URLSearchParams(location.search).get('lang') === 'en';
 const L = JSON.parse(document.getElementById('portfolio-en').textContent);
 const lookup = s => on && typeof s === 'string' && Object.hasOwn(L.ui,s) ? L.ui[s] : s;
+const transferKey='khoa-portfolio-library-transfer';
+let transfer=null;
+try {
+  const raw=sessionStorage.getItem(transferKey);
+  if(raw){sessionStorage.removeItem(transferKey);const candidate=JSON.parse(raw);if(candidate?.url===location.pathname+location.search+location.hash)transfer=candidate;}
+} catch {}
 function setLanguage(en) {
   const url = new URL(location.href);
   if (en) url.searchParams.set('lang','en');
@@ -1079,7 +1086,14 @@ function setLanguage(en) {
     try {
       const query=document.getElementById('project-query');
       const filters=[...document.querySelectorAll('#filters button')];
-      if(query && filters.length) sessionStorage.setItem('khoa-portfolio-library-transfer',JSON.stringify({q:query.value.slice(0,200),index:filters.findIndex(b=>b.getAttribute('aria-pressed')==='true')}));
+      const viewing=document.body.classList.contains('viewing');
+      const selectedClip=document.querySelector('#case [data-clip-kind][aria-pressed="true"]');
+      const libraryRect=document.getElementById('thu-vien')?.getBoundingClientRect();
+      const headerEdge=document.querySelector('body > header')?.getBoundingClientRect().bottom||0;
+      const activeLibrary=!viewing&&libraryRect&&libraryRect.top<innerHeight&&libraryRect.bottom>headerEdge;
+      const clipRect=selectedClip?.closest('.clips-h').getBoundingClientRect();
+      const activeClips=viewing&&clipRect&&clipRect.top<innerHeight&&clipRect.bottom>headerEdge;
+      sessionStorage.setItem(transferKey,JSON.stringify({url:url.pathname+url.search+url.hash,q:query?.value.slice(0,200),index:filters.findIndex(b=>b.getAttribute('aria-pressed')==='true'),clipKind:selectedClip?.dataset.clipKind,anchor:activeLibrary?'project-query':activeClips?'case-video-chooser':null}));
     } catch {}
     location.assign(url.href);
   }
@@ -1117,7 +1131,7 @@ function searchLabels(slug, facts) {
   const p = L.content.projects[slug];
   return [...facts.map(x=>L.ui[x]||x),p?.title,p?.brand,...(p?.aliases||[])].filter(Boolean);
 }
-window.portfolioLang={on,t:lookup,set:setLanguage,static:translatePage,data:translateContent,searchLabels};
+window.portfolioLang={on,t:lookup,set:setLanguage,static:translatePage,data:translateContent,searchLabels,transfer};
 })();
 </script>
 <header class="u412"><div class="wrap bar">
@@ -1265,7 +1279,7 @@ window.portfolioLang={on,t:lookup,set:setLanguage,static:translatePage,data:tran
   <p class="kicker rv">Tuyển tập 2022 — 2026</p>
   <div class="work-intro"><div><h2 class="rv"><span data-en="Featured">Dự án</span> <mark data-en="Projects">nổi bật</mark></h2>
   <p class="lead rv">Tác phẩm chọn lọc: video sản phẩm, bao bì và nhận diện thương hiệu.</p></div>
-  <a class="section-link" href="#thu-vien">Xem tất cả dự án ↓</a></div>
+  <a class="section-link" href="#thu-vien" data-show-all-projects>Xem tất cả dự án ↓</a></div>
   <div class="featured u439" id="featured" aria-busy="true"><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <script>(()=>{const grid=document.currentScript.previousElementSibling;const observer=new MutationObserver(()=>{if(grid.querySelector('.featured-card')||document.getElementById('board')?.textContent.includes(portfolioLang.t('Không tải được dữ liệu. Thử tải lại trang.'))){observer.disconnect();grid.querySelectorAll('.u439-sk').forEach(el=>el.remove());grid.setAttribute('aria-busy','false')}});observer.observe(grid,{childList:true});document.addEventListener('DOMContentLoaded',()=>observer.observe(document.getElementById('board'),{childList:true}),{once:true})})();</script>
   <div class="section-next"><a class="section-link" href="#gioi-thieu">Xem thêm về mình ↓</a></div>
@@ -1654,16 +1668,12 @@ fetch('content.json?t=' + Date.now()).then(r => {if(!r.ok) throw new Error('Cont
     return foldText([p.slug,p.title,p.brand,...(p.groups||[]),...facts,...facts.map(T),o?.title,o?.brand,...(o?.groups||[]),...portfolioLang.searchLabels(p.slug,facts)].filter(Boolean).join(' '));
   });
   let initial=0, activeGroup=C.groups[0];
-  try {
-    const transferKey='khoa-portfolio-library-transfer';
-    const prev=JSON.parse(sessionStorage.getItem(transferKey)||'null');
-    if(prev){
-      sessionStorage.removeItem(transferKey);
-      if(typeof prev.q==='string') query.value=prev.q.slice(0,200);
-      if(Number.isInteger(prev.index)&&prev.index>=0&&prev.index<C.groups.length) initial=prev.index;
-      activeGroup=C.groups[initial];
-    }
-  } catch {}
+  const prev=portfolioLang.transfer;
+  if(prev){
+    if(typeof prev.q==='string') query.value=prev.q.slice(0,200);
+    if(Number.isInteger(prev.index)&&prev.index>=0&&prev.index<C.groups.length) initial=prev.index;
+    activeGroup=C.groups[initial];
+  }
   function filterLibrary(){
     const terms = foldText(query.value).split(' ').filter(Boolean);
     let count = 0;
@@ -1684,8 +1694,12 @@ fetch('content.json?t=' + Date.now()).then(r => {if(!r.ok) throw new Error('Cont
   document.getElementById('thu-vien').addEventListener('focusin',e=>{
     if(e.target.matches('#project-query,#clear-query,#filters button')) requestAnimationFrame(()=>revealFocusedFilter(e.target));
   });
-  clearQuery.onclick = ()=>{query.value='';btns[0].click();query.focus({preventScroll:true});revealFocusedFilter(query)};
-  const btns = C.groups.map(g => { const b = el('button', '', g); const n = g === C.groups[0] ? P.length : P.filter(p => (p.groups || []).includes(g)).length; b.append(el('sup', '', n)); b.setAttribute('aria-pressed', g === activeGroup); b.onclick = () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); activeGroup = g; filterLibrary(); }; return b; });
+  clearQuery.onclick = ()=>{btns[0].click();query.focus({preventScroll:true});revealFocusedFilter(query)};
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(e.target.closest('[data-show-all-projects]'))btns[0].click();
+  });
+  const btns = C.groups.map(g => { const b = el('button', '', g); const n = g === C.groups[0] ? P.length : P.filter(p => (p.groups || []).includes(g)).length; b.append(el('sup', '', n)); b.setAttribute('aria-pressed', g === activeGroup); b.onclick = () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); activeGroup = g; if(g===C.groups[0])query.value=''; filterLibrary(); }; return b; });
   $('filters').append(...btns);
   filterLibrary();
   const sectionLinks = [...document.querySelectorAll('#sections a')];
@@ -1732,6 +1746,13 @@ fetch('content.json?t=' + Date.now()).then(r => {if(!r.ok) throw new Error('Cont
   const items=C.skills.filter(s=>!String(s.value).split(',').every(tool=>listedTools.has(tool.trim()))).map(s=>[s.name,s.value]);
   $('skills').append(...items.map(([h, v], i) => { const d = el('div', 'skill rv'); d.style.background = pastel[i % pastel.length]; d.append(el('h3', '', h), el('p', '', v)); return d; }));
   P_ = P; route(true); addEventListener('hashchange', () => route(false));
+  const returnAnchor=portfolioLang.transfer?.anchor;
+  if(returnAnchor)requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const target=$(returnAnchor);
+    if(!target?.getClientRects().length)return;
+    const edge=(document.querySelector('body > header')?.getBoundingClientRect().bottom||0)+14;
+    scrollBy({top:target.getBoundingClientRect().top-edge,behavior:'instant'});
+  }));
   reveal();
 }).catch(() => { $('board').textContent = T('Không tải được dữ liệu. Thử tải lại trang.'); });
 
@@ -1772,7 +1793,7 @@ function route(initial = false) {
   if (p) { caseOrigin=history.state?.portfolioCaseOrigin||caseOrigin; if(caseOrigin)history.replaceState({...history.state,portfolioCaseOrigin:caseOrigin},'',location.href); renderCase(p); document.body.classList.add('viewing'); document.title = p.title + ' · Nguyễn Khoa'; scrollTo({top:0,behavior:'instant'}); wasCase = true; return; }
   if(h.startsWith('da-')){
     const box=$('case'),title=el('h1','', 'Không tìm thấy dự án'), back=el('a','btn','← Tất cả dự án');
-    back.href=caseOrigin?.url||'#thu-vien'; returnToWorkLink(back);
+    back.href=caseOrigin?.url||'#thu-vien'; if(!caseOrigin)back.setAttribute('data-show-all-projects',''); returnToWorkLink(back);
     box.replaceChildren(title,el('p','lead','Liên kết này có thể đã cũ. Bạn có thể quay lại thư viện để chọn dự án khác.'),back);
     document.body.classList.add('viewing');document.title=title.textContent+' · Nguyễn Khoa';scrollTo({top:0,behavior:'instant'});wasCase=true;return;
   }
@@ -1792,6 +1813,7 @@ function renderCase(p) {
   const box = $('case'); box.replaceChildren();
   const back = el('a', 'btn', caseOrigin?(portfolioLang.on?'← Back to work':'← Quay lại vị trí trước'):'← Tất cả dự án');
   back.href=caseOrigin?.url||'#thu-vien';
+  if(!caseOrigin)back.setAttribute('data-show-all-projects','');
   returnToWorkLink(back);
   box.append(back);
   if (p.bannerImage) { const b = el('div', 'case-banner'); const im = el('img'); im.src = p.bannerImage; im.alt = 'Banner ' + p.title; b.append(im); box.append(b); }
@@ -1817,6 +1839,7 @@ function renderCase(p) {
 
 function clipBlock(p) {
   const wrap = el('div'), head = el('div', 'clips-h'), grid = el('div', 'clips');
+  head.id='case-video-chooser';
   const fmt = d => d.slice(6, 8) + '/' + d.slice(4, 6) + '/' + d.slice(0, 4);
   const shorts = p.clips.filter(c => c.kind === 'short'), longs = p.clips.filter(c => c.kind !== 'short');
   const title = el('h2'); title.innerHTML = `${p.clips.length} ${portfolioLang.on&&p.clips.length!==1?'clips':'clip'} <mark>${T('trên YouTube')}</mark>`;
@@ -1830,7 +1853,8 @@ function clipBlock(p) {
       a.append(th, el('p', '', c.title), el('time', '', fmt(c.date))); return a;
     }));
   };
-  [['Video ngắn', shorts, false], ['Video dài', longs, true]].forEach(([t, list, long], k) => { if (!list.length) return; const b = el('button', '', t); b.append(el('sup', '', list.length)); b.onclick = () => show(list, long, b); fl.append(b); if (k === 0 || !shorts.length) show(list, long, b); });
+  const currentKind=portfolioLang.transfer?.clipKind==='long'&&longs.length?'long':shorts.length?'short':'long';
+  [['Video ngắn', shorts, false], ['Video dài', longs, true]].forEach(([t, list, long]) => { if (!list.length) return; const b = el('button', '', t); b.dataset.clipKind=long?'long':'short'; b.append(el('sup', '', list.length)); b.onclick = () => show(list, long, b); fl.append(b); if(b.dataset.clipKind===currentKind)show(list, long, b); else b.setAttribute('aria-pressed','false'); });
   const left = el('div'); left.append(el('p', 'kicker', p.clipsNote || ''), title);
   head.append(left, fl); wrap.append(head, grid); return wrap;
 }

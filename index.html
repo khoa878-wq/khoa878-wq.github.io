@@ -5,6 +5,7 @@
 <script>/* link cũ /?sua → trang sửa nội dung */ if (new URLSearchParams(location.search).has('sua')) location.replace('sua.html' + location.search + location.hash); else if (location.search === '?v=2') history.replaceState(null, '', './' + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Portfolio của Nguyễn Khoa: thiết kế nhận diện, bao bì, ấn phẩm truyền thông và video ngắn tại TP.HCM.">
 <title>Nguyễn Khoa · Graphic Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -242,30 +243,76 @@ body.viewing #case { display:block; }
   .stamp { display:none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .rv { opacity:1; transform:none; } }
+
+/* Bản portfolio mới: ưu tiên đọc nhanh và thao tác trên điện thoại. */
+.hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,340px); gap:clamp(24px,6vw,88px); align-items:center; min-height:0; padding-block:clamp(48px,8vw,100px) clamp(48px,7vw,88px); }
+.hero-copy { min-width:0; }
+.hero h1 { font-size:clamp(2.65rem,8vw,7.25rem); line-height:1.12; letter-spacing:-.055em; font-weight:900; margin:8px 0 12px; }
+.hero-lead { font-size:clamp(1.05rem,2vw,1.45rem); max-width:32ch; color:var(--muted); }
+.hero-actions,.top-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.hero-actions { margin-top:25px; }
+.hero-stats { margin-top:18px; color:var(--muted); font-size:.92rem; }
+.hero-photo { position:relative; padding:10px; background:#fff; box-shadow:0 10px 30px #0002; transform:rotate(2deg); max-width:340px; }
+.hero-photo img { width:100%; height:auto; }
+.hero-photo figcaption { text-align:center; padding:8px 0 2px; color:var(--muted); font-size:.9rem; }
+.top-actions .btn,.hero-actions .btn { min-height:44px; }
+.top-actions .mobile-work { display:none; }
+main section[id] { scroll-margin-top:90px; }
+.featured { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:24px; }
+.featured-card { display:flex; flex-direction:column; text-decoration:none; background:#fff; border:1px solid var(--ink); border-radius:12px; overflow:hidden; }
+.featured-card:hover { box-shadow:3px 4px 0 var(--ink); }
+.featured-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:contain; background:#e8e8e0; }
+.featured-info { padding:16px; display:flex; flex-direction:column; gap:7px; flex:1; }
+.featured-info small,.featured-info p { color:var(--muted); }
+.featured-info h3 { font-size:1.12rem; line-height:1.32; }
+.featured-info span { font-weight:800; margin-top:auto; padding-top:6px; }
+.all-work-title { margin-top:38px; font-size:1.25rem; }
+@media(max-width:900px) { .top-actions .mobile-work { display:inline-flex; } .featured { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) {
+  .hero { grid-template-columns:1fr; padding-block:32px 54px; gap:22px; }
+  .hero-photo { width:min(54%,180px); transform:rotate(2deg); justify-self:start; }
+  .featured { grid-template-columns:1fr; }
+  .bar { gap:8px; padding-block:10px; }
+  .bar .brand { font-size:1.18rem; }
+  .top-actions { flex-wrap:nowrap; gap:6px; }
+  .top-actions .btn { padding-inline:8px; font-size:.77rem; white-space:nowrap; }
+  #du-an { padding-top:46px; }
+  .board .card.rv.on { transform:none; }
+  .board .card img { object-fit:contain; }
+  .case-banner img { object-fit:contain; }
+}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="#top">Nguyễn Khoa<small>PORTFOLIO</small></a>
-  <nav><a href="#gioi-thieu">Giới thiệu</a><a href="#du-an">Dự án</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ky-nang">Kỹ năng</a><a href="#lien-he">Liên hệ</a></nav>
-  <a class="btn" href="#lien-he">Liên hệ →</a>
+  <nav aria-label="Điều hướng chính"><a href="#du-an">Dự án</a><a href="#gioi-thieu">Giới thiệu</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#ky-nang">Kỹ năng</a><a href="#lien-he">Liên hệ</a></nav>
+  <div class="top-actions"><a class="btn mobile-work" href="#du-an">Dự án</a><a class="btn" href="#lien-he">Liên hệ</a></div>
 </div></header>
 
 <main id="top">
 <div class="hero wrap">
-  <figure class="polaroid-me"><span class="tape"></span><img src="images/khoa-avatar-2.jpg" alt="Ảnh Nguyễn Khoa" width="480" height="480"><span>Khoa, 2026</span></figure>
-  <div class="note y n1"><span class="pin"></span><b>21 dự án<br><em>416</em> thiết kế<br><em>63</em> video</b><small id="period">2022–2026</small></div>
-  <div class="note w n2"><span class="pin"></span><b>Nguyễn <em>Khoa</em></b><small>Graphic designer · TP.HCM</small></div>
-  <div class="note p n3"><span class="tape"></span>Nhận diện · bao bì · ấn phẩm · video ngắn</div>
-  <div class="note b n4"><span class="pin"></span>“Từ concept đến sản phẩm hoàn chỉnh.”<small>— mục tiêu nghề nghiệp</small></div>
-  <div>
-    <h1 class="big" aria-label="Nguyễn Khoa">Nguyễn<br>Kh<span class="dot" aria-hidden="true"></span>a</h1>
-    <p class="sub">Graphic Designer</p>
+  <div class="hero-copy">
+    <p class="kicker">Graphic Designer · TP.HCM</p>
+    <h1 id="portfolio-name">Nguyễn Khoa</h1>
+    <p class="hero-lead">Nhận diện thương hiệu, bao bì, thiết kế truyền thông và video ngắn.</p>
+    <div class="hero-actions"><a class="btn dark" href="#du-an">Xem dự án nổi bật ↓</a><a class="btn" href="#lien-he">Liên hệ</a></div>
+    <p class="hero-stats" id="hero-stats">Tuyển tập 2022–2026</p>
   </div>
-  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-family="Be Vietnam Pro" font-weight="800" font-size="11" letter-spacing="3"><textPath href="#c">PORTFOLIO • 2022–2026 • NGUYỄN KHOA •</textPath></text></svg></div>
+  <figure class="hero-photo"><span class="tape" aria-hidden="true"></span><img src="images/khoa-avatar-2.jpg" alt="Chân dung Nguyễn Khoa" width="480" height="480"><figcaption>Nguyễn Khoa · 2026</figcaption></figure>
 </div>
 <div class="ribbon" aria-hidden="true"><div class="track" id="r1"></div></div>
 <div class="ribbon lite" aria-hidden="true"><div class="track" id="r2"></div></div>
+
+<section id="du-an" class="wrap">
+  <p class="kicker rv">Tuyển tập 2022 — 2026</p>
+  <h2 class="rv">Dự án <mark>nổi bật</mark></h2>
+  <p class="lead rv">Ba dự án tiêu biểu về bao bì, nhận diện và video. Chọn một dự án để xem hình ảnh và phần việc mình đảm nhận.</p>
+  <div class="featured" id="featured"></div>
+  <h3 class="all-work-title">Tất cả dự án</h3>
+  <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
+  <div class="board" id="board"></div>
+</section>
 
 <section id="gioi-thieu" class="wrap about">
   <figure class="photo rv"><span class="pin"></span><img src="images/khoa.jpg" alt="Nguyễn Khoa tại nơi làm việc" width="1000" height="1256" loading="lazy"><span>ở chỗ làm, 2026</span></figure>
@@ -276,14 +323,6 @@ body.viewing #case { display:block; }
     <div class="chips" id="groups"></div>
     <div class="stats" id="stats"></div>
   </div>
-</section>
-
-<section id="du-an" class="wrap">
-  <p class="kicker rv">Tuyển tập 2022 — 2026</p>
-  <h2 class="rv">Dự án <mark>nổi bật</mark></h2>
-  <p class="lead rv">Bấm vào từng tấm ảnh để xem đầy đủ thiết kế, bối cảnh và hạng mục trên trang chính.</p>
-  <div class="filters" id="filters" role="group" aria-label="Lọc dự án"></div>
-  <div class="board" id="board"></div>
 </section>
 
 <section id="kinh-nghiem" class="wrap">
@@ -320,9 +359,9 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   const P = C.projects.filter(p => !p.hidden), S = C.site;
   const total = P.reduce((n, p) => n + designs(p), 0);
   const clips = P.reduce((n, p) => n + (p.clips || []).length, 0);
-  $('intro').textContent = S.intro; $('period').textContent = S.period;
+  $('intro').textContent = S.intro;
   $('mail').href = 'mailto:' + S.email; $('mail').textContent = S.email; $('be').href = S.behance;
-  document.querySelector('.n1 b').innerHTML = `${P.length} dự án<br><em>${total}</em> thiết kế` + (clips ? `<br><em>${clips}</em> video` : '');
+  $('hero-stats').textContent = `${P.length} dự án · ${total} thiết kế` + (clips ? ` · ${clips} video` : '');
   $('groups').append(...C.groups.slice(1).map(g => el('span', '', g)));
   $('stats').append(...[[P.length, 'dự án'], [total, 'thiết kế'], ...(clips ? [[clips, 'video sản phẩm']] : []), [C.experience.length, 'nơi đã làm']].map(([b, s]) => { const d = el('div'); d.append(el('b', '', b), el('small', '', s)); return d; }));
 
@@ -331,6 +370,21 @@ fetch('content.json?t=' + Date.now()).then(r => r.json()).then(C => {
   const fillTrack = (t, list, sep) => { const h = list.map(w => `<span>${w}</span><span><i>${sep}</i></span>`).join(''); t.innerHTML = h + h; };
   fillTrack($('r1'), words, '✦');
   fillTrack($('r2'), ['Photoshop', 'Illustrator', 'CapCut PC', 'Premiere Pro', 'After Effects', 'Cinema 4D', 'Maya', 'Canva'], '·');
+
+  const featured = [
+    ['vicci-bao-bi', 'Bao bì thực phẩm', 'Thiết kế bao bì cho các dòng sản phẩm VICCI.'],
+    ['tra-hoa-lanh', 'Nhận diện thương hiệu', 'Vai trò: trưởng nhóm dự án.'],
+    ['giuong-tu-dep-video', 'Video sản phẩm', 'Thực hiện hoặc chỉ đạo thực hiện 63 video sản phẩm nội thất.'],
+  ];
+  featured.forEach(([slug, category, detail]) => {
+    const p = P.find(x => x.slug === slug);
+    if (!p) return;
+    const a = el('a', 'featured-card'); a.href = '#da-' + p.slug;
+    const im = el('img'); im.src = (p.images?.[p.cover || 0] || p.images?.[0] || {}).src || ''; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
+    const info = el('div', 'featured-info');
+    info.append(el('small', '', category), el('h3', '', p.title), el('p', '', detail), el('span', '', 'Xem dự án →'));
+    a.append(im, info); $('featured').append(a);
+  });
 
   // polaroid dự án
   const rot = [-2.2, 1.6, -1, 2.4, -1.8, 1.1];
@@ -383,7 +437,7 @@ function renderCase(p) {
   if (p.socials) { const so = el('div', 'socials'); p.socials.forEach(x => { const a = el('a', 'btn', x.name + ' ↗'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; so.append(a); }); add('Kênh', so); }
   if (p.link) { const a = el('a', '', p.linkText || 'Xem thêm'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; add('Nguồn', a); }
   head.append(left, meta); box.append(head);
-  if (p.video) { const r = el('div', 'case-reel'); const v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.controls = true; v.preload = 'metadata'; v.poster = p.video.replace(/\.mp4$/, '.jpg'); v.src = p.video; v.setAttribute('aria-label', 'Clip ' + p.title); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.autoplay = true; r.append(v); box.append(r); }
+  if (p.video) { const r = el('div', 'case-reel'); const v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.controls = true; v.preload = 'none'; v.poster = p.video.replace(/\.mp4$/, '.jpg'); v.src = p.video; v.setAttribute('aria-label', 'Clip ' + p.title); r.append(v); box.append(r); }
   if (p.clips && p.clips.length) box.append(clipBlock(p));
   const g = el('div', 'gallery');
   (p.images || []).forEach((im, k) => { const a = el('a'); a.href = im.src; a.target = '_blank'; a.rel = 'noopener'; const img = el('img'); img.src = im.src; img.alt = p.title + ', thiết kế ' + (k + 1); img.loading = 'lazy'; img.decoding = 'async'; if (im.ratio) img.style.aspectRatio = im.ratio; a.append(img, el('small', '', String(k + 1).padStart(2, '0'))); g.append(a); });

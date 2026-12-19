@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com">
 <script>/* link cũ /?sua → trang sửa nội dung */ if (new URLSearchParams(location.search).has('sua')) location.replace('sua.html' + location.search + location.hash); else if (location.search === '?v=2') history.replaceState(null, '', './' + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
@@ -11,9 +12,15 @@ try { if (localStorage.getItem('khoa-portfolio-theme') !== 'light') document.doc
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Portfolio của Nguyễn Khoa: thiết kế nhận diện, bao bì, ấn phẩm truyền thông và video ngắn tại TP.HCM.">
 <title>Nguyễn Khoa · Graphic Designer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Be Vietnam Pro";src:url("assets/fonts/BeVietnamPro-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("assets/fonts/BeVietnamPro-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("assets/fonts/BeVietnamPro-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("assets/fonts/BeVietnamPro-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("assets/fonts/BeVietnamPro-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("assets/fonts/BeVietnamPro-Black.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Patrick Hand";src:url("assets/fonts/PatrickHand-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+</style>
 <!-- Trang chủ (từ 23/11/2026) kiểu "bàn làm việc giấy" (tham khảo phong cách trang TopFolio của Khoa, 23/11/2026): giấy kẻ ô, giấy note, ghim, khung polaroid.
      Toàn bộ nội dung lấy từ content.json (dự án, kinh nghiệm, kỹ năng, học vấn thật). Không dùng dự án/số liệu mẫu của TopFolio. -->
 <style>
@@ -1429,7 +1436,16 @@ function setLanguage(en) {
       const activeLibrary=!viewing&&libraryRect&&libraryRect.top<innerHeight&&libraryRect.bottom>headerEdge;
       const clipRect=selectedClip?.closest('.clips-h').getBoundingClientRect();
       const activeClips=viewing&&clipRect&&clipRect.top<innerHeight&&clipRect.bottom>headerEdge;
-      sessionStorage.setItem(transferKey,JSON.stringify({url:url.pathname+url.search+url.hash,q:query?.value.trim().replace(/\s+/gu,' ').slice(0,201),index:filters.findIndex(b=>b.getAttribute('aria-pressed')==='true'),clipKind:selectedClip?.dataset.clipKind,anchor:activeLibrary?'project-query':activeClips?'case-video-chooser':null}));
+      let origin=null;
+      const stored=history.state?.portfolioCaseOrigin;
+      if(viewing&&stored&&/^#da-[a-z0-9-]+$/.test(stored.href||'')&&typeof stored.url==='string'){
+        const source=new URL(stored.url,location.href);
+        if(source.origin===location.origin&&source.pathname===location.pathname&&!source.hash.startsWith('#da-')){
+          if(en)source.searchParams.set('lang','en');else source.searchParams.delete('lang');
+          origin={...stored,url:source.pathname+source.search+source.hash};
+        }
+      }
+      sessionStorage.setItem(transferKey,JSON.stringify({url:url.pathname+url.search+url.hash,q:query?.value.trim().replace(/\s+/gu,' ').slice(0,201),index:filters.findIndex(b=>b.getAttribute('aria-pressed')==='true'),origin,clipKind:selectedClip?.dataset.clipKind,anchor:activeLibrary?'project-query':activeClips?'case-video-chooser':null}));
     } catch {}
     location.assign(url.href);
   }
@@ -1619,7 +1635,6 @@ window.portfolioLang={on,t:lookup,set:setLanguage,static:translatePage,data:tran
   <p class="lead rv work-selection"><span data-en="Product videos, marketing design and brand identity.">Video sản phẩm, ấn phẩm truyền thông và nhận diện thương hiệu.</span></p></div>
   <a class="section-link" href="#thu-vien" data-show-all-projects>Xem tất cả dự án →</a></div>
   <div class="featured u439" id="featured" aria-busy="true"><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="u439-sk" aria-hidden="true"><i></i><i></i><i></i></div></div>
-<script>(()=>{const grid=document.currentScript.previousElementSibling;const observer=new MutationObserver(()=>{if(grid.querySelector('.featured-card')||document.getElementById('board')?.textContent.includes(portfolioLang.t('Không tải được dữ liệu. Thử tải lại trang.'))){observer.disconnect();grid.querySelectorAll('.u439-sk').forEach(el=>el.remove());grid.setAttribute('aria-busy','false')}});observer.observe(grid,{childList:true});document.addEventListener('DOMContentLoaded',()=>observer.observe(document.getElementById('board'),{childList:true}),{once:true})})();</script>
 </section>
 
 <section id="gioi-thieu" class="wrap about">
@@ -1908,7 +1923,7 @@ const T = portfolioLang.t;
 portfolioLang.static();
 const nkPages={top:['hero','so-lieu'],'du-an':['du-an','video-youtube'],'gioi-thieu':['gioi-thieu'],'kinh-nghiem':['kinh-nghiem','hop-tac'],expertise:['expertise','quy-trinh','ky-nang'],'thu-vien':['thu-vien'],'cau-hoi-thuong-gap':['cau-hoi-thuong-gap'],'lien-he':['lien-he']};
 function nkShow(hash){
- const page=Object.keys(nkPages).find(key=>key===hash||nkPages[key].includes(hash))||'top';
+ const page=hash==='toolkit'?'expertise':Object.keys(nkPages).find(key=>key===hash||nkPages[key].includes(hash))||'top';
  const ids=nkPages[page];
  for(const h of document.querySelectorAll('#top>section h2')){
    if(h.closest('section').id===ids[0] && h===document.getElementById(ids[0])?.querySelector('h2')){
@@ -2030,6 +2045,9 @@ async function beginPortfolioLoad(manual=false){
     showPortfolioStatus('Có lỗi khi mở dữ liệu dự án. Bạn có thể thử tải lại.',
       'Something went wrong while opening project data. Please try again.',true);
   }finally{
+    const featuredGrid=$('featured');
+    featuredGrid.querySelectorAll('.u439-sk').forEach(el=>el.remove());
+    featuredGrid.setAttribute('aria-busy','false');
     portfolioLoading=false;
     portfolioRetry.disabled=false;
   }
@@ -2129,9 +2147,9 @@ function renderPortfolio(raw) {
   const searchAliases = [
     [/\bp\s+s\b/g,'ps'], [/\b3\s+d\b/g,'3d'],
     [/\bwan\s*2\s*care\b/g,'wan2care'],
-    [/\b(?:bao bi|packaging|packagin)\b/g,'packaging'],
+    [/\b(?:bao\s*bi|packaging|packagin)\b/g,'packaging'],
     [/\b(?:nhan dien thuong hieu|brand identity|branding)\b/g,'branding'],
-    [/\b(?:video ngan|short form videos?|short videos?|youtube shorts)\b/g,'shortvideo'],
+    [/\b(?:video ngan|short\s*form videos?|short videos?|youtube shorts)\b/g,'shortvideo'],
     [/\bphotosop\b/g,'photoshop'], [/\bdesgin\b/g,'design'], [/\bvidoe\b/g,'video']
   ];
   const normalizeLibraryText = value => searchAliases.reduce((s,[from,to])=>s.replace(from,to),searchFold(value));
@@ -2154,7 +2172,8 @@ function renderPortfolio(raw) {
       const names=[o.slug,o.title,o.brand,tr.title,tr.brand,...(tr.aliases||[])].filter(Boolean);
       const categories=[...(o.groups||[]),...(tr.groups||[])].filter(g=>!['video 3d','video and 3d'].includes(searchFold(g)));
       const fields=[...names,...categories,...facts,o.description,tr.description,
-        ...(o.scope||[]),...(tr.scope||[])];
+        ...(o.scope||[]),...(tr.scope||[]),
+        ...(o.clips||[]).flatMap(c=>[c.title,tr.clipTitles?.[c.id]])];
       return [o.slug,{
         exact:new Set(fields.flatMap(v=>[...wordsOf(v),...searchFold(v).split(' ').filter(Boolean)])),
         names:new Set(names.flatMap(wordsOf)),
@@ -2169,10 +2188,15 @@ function renderPortfolio(raw) {
     const result=(slugs,mode='exact')=>({slugs:new Set(slugs),mode});
     if(!rawValue)return result(candidates);
     if(rawValue.length>200)return result([],'too-long');
-    const tokens=wordsOf(rawValue);
+    const foldedTokens=wordsOf(rawValue);
+    const tokens=foldedTokens.some(t=>!['for','the','of','cho','cua'].includes(t))
+      ? foldedTokens.filter(t=>!['for','the','of','cho','cua'].includes(t)):foldedTokens;
     if(!tokens.length)return result([]);
     const compact=tokens.join('');
     const terms=[...new Set(tokens)];
+    if(terms.includes('bi')&&terms.length>1&&!terms.includes('bao')&&!terms.includes('packaging')&&terms.some(t=>candidates.some(slug=>index.get(slug)?.names.has(t)))){
+      terms.splice(terms.indexOf('bi'),1,'packaging');
+    }
     if(terms.includes('bao')&&terms.includes('bi')){
       terms.splice(terms.indexOf('bao'),1);
       terms.splice(terms.indexOf('bi'),1);
@@ -2195,6 +2219,7 @@ function renderPortfolio(raw) {
       if(!entry)return false;
       const misses=terms.filter(term=>!entry.exact.has(term));
       if(misses.length!==1)return false;
+      if(terms.length===1&&misses[0].length<5)return false;
       return matchingTerms(misses[0],entry) ||
         (terms.length===1&&compact.length>=7&&[...entry.compact].some(x=>nearToken(compact,x)));
     });
@@ -2289,16 +2314,31 @@ function renderPortfolio(raw) {
 
 // ===== Xem chi tiết dự án ngay trong trang (link #da-<slug>) =====
 let P_ = [], wasCase = false, caseOrigin = null;
+if(portfolioLang.transfer?.origin){
+  const candidate=portfolioLang.transfer.origin;
+  try {
+    const parsed=new URL(candidate.url,location.href);
+    if(parsed.origin===location.origin&&parsed.pathname===location.pathname&&/^#da-[a-z0-9-]+$/.test(candidate.href)&&Number.isFinite(candidate.top)&&Number.isInteger(candidate.index))caseOrigin=candidate;
+  }catch{}
+}
 const baseTitle = document.title;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function currentPortfolioURL(){ return location.pathname+location.search+location.hash; }
+document.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||document.body.classList.contains('viewing'))return;
+  const a=event.target.closest('a[href^="#"]');
+  if(!a||a.target||a.hash===location.hash||a.hash.startsWith('#da-'))return;
+  try{
+    history.replaceState({...history.state,portfolioScroll:{url:currentPortfolioURL(),top:scrollY,left:scrollX}},'',location.href);
+  }catch{}
+});
 document.getElementById('top').addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const link=e.target.closest('a[href^="#da-"]');
   if(!link||link.target||document.body.classList.contains('viewing')) return;
   const href=link.getAttribute('href');
   const peers=[...document.querySelectorAll('#top a[href^="#da-"]')].filter(a=>a.getAttribute('href')===href);
-  const record={url:currentPortfolioURL(),top:window.scrollY,left:window.scrollX,href,index:peers.indexOf(link)};
+  const record={url:currentPortfolioURL(),top:window.scrollY,left:window.scrollX,offset:link.getBoundingClientRect().top,href,index:peers.indexOf(link)};
   caseOrigin=record;
   history.replaceState({...history.state,portfolioReturn:record},'',location.href);
 });
@@ -2321,19 +2361,26 @@ function returnToWorkLink(link) {
 function restoreWorkOrigin(record){
   const anchor=[...document.querySelectorAll('#top a[href^="#da-"]')].filter(a=>a.getAttribute('href')===record.href)[record.index];
   if(anchor?.getClientRects().length)anchor.focus({preventScroll:true});
-  scrollTo({top:record.top,left:record.left,behavior:'instant'});
+  const hasAnchor=anchor?.getClientRects().length&&Number.isFinite(record.offset);
+  const top=hasAnchor?window.scrollY+anchor.getBoundingClientRect().top-record.offset:record.top;
+  scrollTo({top,left:record.left,behavior:'instant'});
+}
+function focusCaseHeading(initial) {
+  if(initial)return;
+  const heading=document.querySelector('#case h1');
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
 }
 function route(initial = false) {
   let h=location.hash.slice(1);
   try { h=decodeURIComponent(h); } catch {}
   if(h.startsWith('da-'))document.querySelectorAll('#sections a').forEach(a=>a.removeAttribute('aria-current'));
   const p = h.startsWith('da-') && P_.find(x => 'da-' + x.slug === h);
-  if (p) { caseOrigin=history.state?.portfolioCaseOrigin||caseOrigin; if(caseOrigin)history.replaceState({...history.state,portfolioCaseOrigin:caseOrigin},'',location.href); renderCase(p); document.body.classList.add('viewing'); document.title = p.title + ' · Nguyễn Khoa'; scrollTo({top:0,behavior:'instant'}); wasCase = true; return; }
+  if (p) { caseOrigin=history.state?.portfolioCaseOrigin||caseOrigin; if(caseOrigin)history.replaceState({...history.state,portfolioCaseOrigin:caseOrigin},'',location.href); renderCase(p); document.body.classList.add('viewing'); document.title = p.title + ' · Nguyễn Khoa'; scrollTo({top:0,behavior:'instant'}); focusCaseHeading(initial); wasCase = true; return; }
   if(h.startsWith('da-')){
     const box=$('case'),title=el('h1','',portfolioLang.on?'Project not found':'Không tìm thấy dự án'), back=el('a','btn',projectBackLabel(caseOrigin,portfolioLang.on));
     back.href=caseOrigin?.url||'#thu-vien'; if(!caseOrigin)back.setAttribute('data-show-all-projects',''); returnToWorkLink(back);
     box.replaceChildren(title,el('p','lead',portfolioLang.on?'This link may be outdated. Choose another project from the library.':'Liên kết này có thể đã cũ. Bạn có thể quay lại thư viện để chọn dự án khác.'),back);
-    document.body.classList.add('viewing');document.title=title.textContent+' · Nguyễn Khoa';scrollTo({top:0,behavior:'instant'});wasCase=true;return;
+    document.body.classList.add('viewing');document.title=title.textContent+' · Nguyễn Khoa';scrollTo({top:0,behavior:'instant'});focusCaseHeading(initial);wasCase=true;return;
   }
   document.body.classList.remove('viewing'); document.title = baseTitle;
   $('case').replaceChildren();
@@ -2342,8 +2389,17 @@ function route(initial = false) {
   const saved=history.state?.portfolioReturn;
   if(wasCase&&saved?.url===currentPortfolioURL()) restoreWorkOrigin(saved);
   else {
-    scrollTo({top:0,behavior:'instant'});
-    const dest=document.querySelector('#top>.nk-first');
+    const first=document.querySelector('#top>.nk-first');
+    const requested=h&&h!=='top'?document.getElementById(h):null;
+    const nested=requested&&requested!==first&&requested.getClientRects().length?requested:null;
+    const historyScroll=history.state?.portfolioScroll;
+    if(historyScroll?.url===currentPortfolioURL()&&Number.isFinite(historyScroll.top)){
+      scrollTo({top:historyScroll.top,left:historyScroll.left,behavior:'instant'});
+    }else if(nested){
+      const edge=(document.querySelector('body > header')?.getBoundingClientRect().bottom||0)+14;
+      scrollBy({top:nested.getBoundingClientRect().top-edge,behavior:'instant'});
+    }else scrollTo({top:0,behavior:'instant'});
+    const dest=nested||first;
     if(dest&&!initial){dest.tabIndex=-1;dest.style.outline="none";dest.focus({preventScroll:true});}
   }
   wasCase = false;

@@ -1920,6 +1920,16 @@ document.addEventListener('DOMContentLoaded',()=>{const mail=document.getElement
 <script>
 const $ = id => document.getElementById(id);
 const T = portfolioLang.t;
+document.addEventListener('error',event=>{
+  const img=event.target;
+  if(!(img instanceof HTMLImageElement)||!img.closest('.gallery,.case-banner,.featured-visual,.video-sample,.clip,.card')||img.dataset.failed)return;
+  img.dataset.failed='true';
+  if(img.closest('.case-banner')){img.parentElement.hidden=true;return;}
+  const label=document.createElement('span');
+  label.textContent=portfolioLang.on?'Preview unavailable':'Không tải được ảnh xem trước';
+  label.style.cssText='display:block;padding:12px;color:var(--ink);background:var(--surface);font-size:14px;line-height:1.5';
+  img.replaceWith(label);
+},true);
 portfolioLang.static();
 const nkPages={top:['hero','so-lieu'],'du-an':['du-an','video-youtube'],'gioi-thieu':['gioi-thieu'],'kinh-nghiem':['kinh-nghiem','hop-tac'],expertise:['expertise','quy-trinh','ky-nang'],'thu-vien':['thu-vien'],'cau-hoi-thuong-gap':['cau-hoi-thuong-gap'],'lien-he':['lien-he']};
 function nkShow(hash){
@@ -2057,7 +2067,7 @@ function renderPortfolio(raw) {
   const C = portfolioLang.data(raw);
   if(!portfolioLang.on)for(const project of C.projects){
     for(const clip of project.clips||[]) if(/sồi nga hiện đại đẹp quận 12/i.test(clip.title))clip.title='Combo giường ngủ và tủ quần áo gỗ sồi Nga hiện đại tại Quận 12 | Giường Tủ Đẹp';
-    if(project.brand==='Assignment Quay & dựng phim')project.brand='Bài tập quay và dựng phim';
+    project.brand=(project.brand||'').replace('Assignment Quay & dựng phim','Bài tập quay và dựng phim').replace('Ấn phẩm sản phẩm','Ấn phẩm quảng bá sản phẩm').replace('Thiết kế thương hiệu và Marketing','Thiết kế thương hiệu và tiếp thị');
   }
   const P = C.projects.filter(p => !p.hidden), S = C.site;
   const total = new Set(P.flatMap(p=>(p.images||[]).map(i=>i.src)).filter(Boolean)).size;
@@ -2088,7 +2098,7 @@ function renderPortfolio(raw) {
     const p = P.find(x => x.slug === slug);
     if (!p) return;
     const card = el('article', 'featured-card'), path = '#da-' + p.slug;
-    const photo = el('a', 'featured-visual'); photo.href = path; photo.tabIndex=-1;photo.setAttribute('aria-hidden','true'); photo.setAttribute('aria-label', T('Xem dự án') + ' ' + p.title);
+    const photo = el('a', 'featured-visual'); photo.href = path; photo.tabIndex=-1; photo.setAttribute('aria-label', (portfolioLang.on?'Preview: ':'Ảnh xem trước: ') + p.title);
     const im = el('img'); const asset = cover || (p.images?.[p.cover || 0] || p.images?.[0] || {}).src;
     if (asset) im.src = asset; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; photo.append(im);
     const info = el('div', 'featured-info'), actions = el('div', 'featured-actions');
@@ -2175,6 +2185,7 @@ function renderPortfolio(raw) {
         ...(o.scope||[]),...(tr.scope||[]),
         ...(o.clips||[]).flatMap(c=>[c.title,tr.clipTitles?.[c.id]])];
       return [o.slug,{
+        groupNames:new Set([...(o.groups||[]),...(tr.groups||[])].map(searchFold)),
         exact:new Set(fields.flatMap(v=>[...wordsOf(v),...searchFold(v).split(' ').filter(Boolean)])),
         names:new Set(names.flatMap(wordsOf)),
         compact:new Set(names.map(n=>wordsOf(n).join('')).filter(Boolean))
@@ -2188,6 +2199,10 @@ function renderPortfolio(raw) {
     const result=(slugs,mode='exact')=>({slugs:new Set(slugs),mode});
     if(!rawValue)return result(candidates);
     if(rawValue.length>200)return result([],'too-long');
+    const category=searchFold(rawValue).replace(/^video (and |va )?3 d$/,'video 3d').replace(/^video (and|va) 3d$/,'video 3d');
+    if(category==='all'||category==='tat ca')return result(candidates);
+    if(category && [...index.values()].some(entry=>entry.groupNames.has(category)))
+      return result(candidates.filter(slug=>index.get(slug)?.groupNames.has(category)));
     const foldedTokens=wordsOf(rawValue);
     const tokens=foldedTokens.some(t=>!['for','the','of','cho','cua'].includes(t))
       ? foldedTokens.filter(t=>!['for','the','of','cho','cua'].includes(t)):foldedTokens;
@@ -2272,6 +2287,16 @@ function renderPortfolio(raw) {
   });
   const btns = C.groups.map(g => { const b = el('button', '', g); const n = g === C.groups[0] ? P.length : P.filter(p => (p.groups || []).includes(g)).length; b.setAttribute('aria-label',g+', '+n+' '+T('dự án')); b.append(el('sup', '', n)); b.setAttribute('aria-pressed', g === activeGroup); b.onclick = () => { btns.forEach(x => x.setAttribute('aria-pressed', x === b)); activeGroup = g; if(g===C.groups[0])query.value=''; filterLibrary(); }; return b; });
   $('filters').append(...btns);
+  window.addEventListener('hashchange',()=>{
+    if(location.hash!=='#thu-vien')return;
+    const saved=history.state?.portfolioLibrary;
+    if(saved){
+      activeGroup=C.groups[saved.index]||C.groups[0];
+      query.value=saved.q||'';
+      btns.forEach((b,i)=>b.setAttribute('aria-pressed',C.groups[i]===activeGroup));
+    }
+    filterLibrary();
+  });
   filterLibrary();
 
 
@@ -2338,7 +2363,7 @@ document.getElementById('top').addEventListener('click',e=>{
   if(!link||link.target||document.body.classList.contains('viewing')) return;
   const href=link.getAttribute('href');
   const peers=[...document.querySelectorAll('#top a[href^="#da-"]')].filter(a=>a.getAttribute('href')===href);
-  const record={url:currentPortfolioURL(),top:window.scrollY,left:window.scrollX,offset:link.getBoundingClientRect().top,href,index:peers.indexOf(link)};
+  const record={url:currentPortfolioURL(),library:history.state?.portfolioLibrary,top:window.scrollY,left:window.scrollX,offset:link.getBoundingClientRect().top,href,index:peers.indexOf(link)};
   caseOrigin=record;
   history.replaceState({...history.state,portfolioReturn:record},'',location.href);
 });
@@ -2354,7 +2379,7 @@ function returnToWorkLink(link) {
     if(!caseOrigin||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     e.preventDefault();
     const record=caseOrigin;
-    history.pushState({...history.state,portfolioReturn:record},'',record.url);
+    history.pushState({portfolioLibrary:record.library||history.state?.portfolioLibrary,portfolioReturn:record},'',record.url);
     route(false);
   });
 }
@@ -2375,7 +2400,7 @@ function route(initial = false) {
   try { h=decodeURIComponent(h); } catch {}
   if(h.startsWith('da-'))document.querySelectorAll('#sections a').forEach(a=>a.removeAttribute('aria-current'));
   const p = h.startsWith('da-') && P_.find(x => 'da-' + x.slug === h);
-  if (p) { caseOrigin=history.state?.portfolioCaseOrigin||caseOrigin; if(caseOrigin)history.replaceState({...history.state,portfolioCaseOrigin:caseOrigin},'',location.href); renderCase(p); document.body.classList.add('viewing'); document.title = p.title + ' · Nguyễn Khoa'; scrollTo({top:0,behavior:'instant'}); focusCaseHeading(initial); wasCase = true; return; }
+  if (p) { caseOrigin=history.state?.portfolioCaseOrigin||caseOrigin; if(caseOrigin)history.replaceState({...history.state,portfolioLibrary:caseOrigin.library||history.state?.portfolioLibrary,portfolioCaseOrigin:caseOrigin},'',location.href); renderCase(p); document.body.classList.add('viewing'); document.title = p.title + ' · Nguyễn Khoa'; scrollTo({top:0,behavior:'instant'}); focusCaseHeading(initial); wasCase = true; return; }
   if(h.startsWith('da-')){
     const box=$('case'),title=el('h1','',portfolioLang.on?'Project not found':'Không tìm thấy dự án'), back=el('a','btn',projectBackLabel(caseOrigin,portfolioLang.on));
     back.href=caseOrigin?.url||'#thu-vien'; if(!caseOrigin)back.setAttribute('data-show-all-projects',''); returnToWorkLink(back);
@@ -2421,7 +2446,7 @@ function renderCase(p) {
   const chips = el('div', 'chips'); (p.scope || []).forEach(x => chips.append(el('span', '', x))); add('Hạng mục', chips);
   add('Ảnh dự án', document.createTextNode(String(imageCount(p))));
   if (p.clips) add('Video sản phẩm', document.createTextNode(p.clips.length + (portfolioLang.on && p.clips.length !== 1 ? ' clips · ' : ' clip · ') + (p.clipsNote || '')));
-  if (p.socials) { const so = el('div', 'socials'); p.socials.forEach(x => { const a = el('a', 'btn', x.name + ' ↗'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; so.append(a); }); add('Kênh', so); }
+  if (p.socials?.length) { const so = el('div', 'socials'); p.socials.forEach(x => { const a = el('a', 'btn', x.name + ' ↗'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; so.append(a); }); add('Kênh', so); }
   if (p.link) { const a = el('a', '', p.linkText || 'Xem thêm'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; add('Nguồn', a); }
   head.append(left, meta); box.append(head);
   if (p.video) { const r = el('div', 'case-reel'); const v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.controls = true; v.preload = 'none'; v.poster = p.video.replace(/\.mp4$/, '.jpg'); v.src = p.video; v.setAttribute('aria-label', 'Clip ' + p.title); r.append(v); box.append(r); }

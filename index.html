@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <script>
-try { if (localStorage.getItem('khoa-portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+try { if (localStorage.getItem('khoa-portfolio-theme') !== 'light') document.documentElement.dataset.theme = 'dark'; } catch {}
 </script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Portfolio của Nguyễn Khoa: thiết kế nhận diện, bao bì, ấn phẩm truyền thông và video ngắn tại TP.HCM.">
@@ -1160,6 +1160,37 @@ body.viewing #case { animation-duration:var(--motion-case); }
 #portfolio-data-status p{margin:0 0 8px}
 #portfolio-data-status button{font:inherit;cursor:pointer;padding:6px 12px;border:1px solid currentColor;border-radius:8px;color:inherit;background:transparent}
 #portfolio-offline-overview ul{margin:8px 0 0;padding-inline-start:1.3em}
+</style>
+<style id="khoa-editorial">
+html:root[data-theme=dark]{--paper:#0c0d0e;--surface:#17181a;--ink:#f7f5ef;--muted:#c4c4c0;--line:#343637;--wash:#202224;--sage:#252928;--green:#c3dfce}
+html[data-theme=dark] body>header.u412{background:rgba(15,16,17,.92)!important;border:1px solid #ffffff20;box-shadow:none}
+html #top>.hero.wrap{box-shadow:none;border-radius:0;border-bottom:1px solid var(--line);padding:clamp(30px,5vw,82px) 3%;gap:28px;background:var(--paper)}
+html:root[data-theme=dark] #top>.hero.wrap{background:radial-gradient(ellipse at 29% 50%,#242726,transparent 55%),var(--paper)!important}
+#top>.hero.wrap .hero-track,#top>.hero.wrap .orbit-card{display:none}
+#top>.hero.wrap .hero-stage .hero-photo.hero-photo-3d{width:min(100%,448px);overflow:hidden;border-radius:4px;background:linear-gradient(145deg,#c6ccc6,#788582)}
+#top>.hero.wrap .hero-stage .hero-photo img{inset:0;width:100%;height:100%;object-fit:contain;filter:grayscale(.82)}
+#top>.hero.wrap .hero-copy h1,#top>section h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;line-height:1.13}
+#top>.hero.wrap .hero-copy h1 span{font-family:inherit;font-weight:inherit}
+#top>.hero.wrap .hero-copy h1 .ln+.ln{font-style:italic;padding-right:.09em}
+#top>.hero.wrap .folio-edition{letter-spacing:.16em;font-size:11px;color:var(--muted)}
+@media(min-width:940px){
+#top>.hero.wrap{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;gap:6%}
+#top>.hero.wrap .hero-stage{grid-area:1/1}
+#top>.hero.wrap .hero-copy{grid-area:1/2;text-align:left;align-items:flex-start}
+#top>.hero.wrap .hero-copy h1{text-align:left;font-size:clamp(76px,7.8vw,118px)}
+#top>.hero.wrap .hero-copy h1 .ln{display:block;margin:0}
+#top>.hero.wrap .hero-copy .u419-sub{margin-inline:0;max-width:43ch;text-align:left}
+#top>.hero.wrap .hero-copy .u419-ctas{justify-content:flex-start;flex-wrap:wrap}
+}
+@media(max-width:939px){#top>.hero.wrap .hero-stage{width:min(85%,370px)}}
+@media(prefers-reduced-motion:no-preference){
+#top>.hero.wrap .hero-stage{animation:khoa-open .95s cubic-bezier(.2,.7,.2,1) both}
+@keyframes khoa-open{from{clip-path:inset(8% 0 75%);opacity:.4}to{clip-path:inset(0);opacity:1}}
+@media(hover:hover){#top>.hero.wrap .hero-stage .hero-photo img{transition:filter .55s,scale .75s}#top>.hero.wrap .hero-stage:hover .hero-photo img{filter:none;scale:1.035}}
+@supports(animation-timeline:view()){
+#top>section h2{animation-name:khoa-heading;animation-duration:auto;animation-timing-function:linear;animation-timeline:view();animation-range:entry 0% entry 100%}
+@keyframes khoa-heading{from{translate:0 14px;opacity:.65}to{translate:0 0;opacity:1}}
+}}
 </style>
 </head>
 <body>

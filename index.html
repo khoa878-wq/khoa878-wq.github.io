@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com">
@@ -10,6 +10,7 @@
 try { if (localStorage.getItem('khoa-portfolio-theme') !== 'light') document.documentElement.dataset.theme = 'dark'; } catch {}
 </script>
 <meta name="robots" content="noindex,nofollow">
+<meta name="google" content="notranslate">
 <meta name="description" content="Portfolio của Nguyễn Khoa: thiết kế nhận diện, bao bì, ấn phẩm truyền thông và video ngắn tại TP.HCM.">
 <title>Nguyễn Khoa · Graphic Designer</title>
 <style>
@@ -2193,6 +2194,7 @@ function renderPortfolio(raw) {
     [/\bp\s+s\b/g,'ps'], [/\b3\s+d\b/g,'3d'],
     [/\bwan\s*2\s*care\b/g,'wan2care'], [/\bworld\s*cup\b/g,'worldcup'],
     [/\b(?:bao\s*bi|packaging|packagin)\b/g,'packaging'],
+    [/\b(?:giai tri|entertainment)\b/g,'entertainment'],
     [/\b(?:nhan dien thuong hieu|brand identity|branding)\b/g,'branding'],
     [/\b(?:video ngan|short\s*form videos?|short videos?|youtube shorts)\b/g,'shortvideo'],
     [/\bphotosop\b/g,'photoshop'], [/\bdesgin\b/g,'design'], [/\bvidoe\b/g,'video']
